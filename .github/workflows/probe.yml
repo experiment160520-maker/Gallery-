@@ -1,0 +1,18 @@
+name: probe-versions
+on:
+  push:
+    branches: [claude/gallery-app]
+    paths: [.github/workflows/probe.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List latest stable library versions
+        run: |
+          g() { curl -sfL "https://dl.google.com/android/maven2/$1/maven-metadata.xml" | grep -o '<version>[^<]*' | cut -d'>' -f2 | grep -E '^[0-9.]+$' | sort -V | tail -1; }
+          c() { curl -sfL "https://repo1.maven.org/maven2/$1/maven-metadata.xml" | grep -o '<version>[^<]*' | cut -d'>' -f2 | grep -E '^[0-9.]+$' | sort -V | tail -1; }
+          out=""
+          for a in com/android/tools/build/gradle androidx/compose/compose-bom androidx/activity/activity-compose androidx/core/core-ktx androidx/lifecycle/lifecycle-process androidx/media3/media3-exoplayer androidx/exifinterface/exifinterface androidx/biometric/biometric androidx/fragment/fragment-ktx androidx/datastore/datastore-preferences androidx/test/runner androidx/test/ext/junit androidx/test/rules androidx/test/uiautomator/uiautomator; do out="$out $a=$(g $a)"; done
+          for a in io/coil-kt/coil3/coil-compose me/saket/telephoto/zoomable-image-coil3 org/jetbrains/kotlin/kotlin-gradle-plugin org/jetbrains/kotlinx/kotlinx-coroutines-android junit/junit; do out="$out $a=$(c $a)"; done
+          echo "::notice title=versions::$out"
+          echo "::notice title=sdk::$(ls $ANDROID_HOME/platforms | tr '\n' ' ')"
