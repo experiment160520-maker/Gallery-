@@ -10,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -60,8 +61,8 @@ class GalleryTheme(
     val icons: IconSet,
     val surfaceAlpha: Float,
 ) {
-    val shape: Shape get() = if (cut) CutCornerShape(topStart = corner, bottomEnd = corner) else RoundedCornerShape(corner)
-    val thumbShape: Shape get() = if (cut) CutCornerShape(topStart = thumbCorner, bottomEnd = thumbCorner) else RoundedCornerShape(thumbCorner)
+    val shape: CornerBasedShape get() = if (cut) CutCornerShape(topStart = corner, bottomEnd = corner) else RoundedCornerShape(corner)
+    val thumbShape: CornerBasedShape get() = if (cut) CutCornerShape(topStart = thumbCorner, bottomEnd = thumbCorner) else RoundedCornerShape(thumbCorner)
 }
 
 val Themes = listOf(
