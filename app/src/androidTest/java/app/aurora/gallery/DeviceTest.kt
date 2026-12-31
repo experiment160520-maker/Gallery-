@@ -1,0 +1,168 @@
+package app.aurora.gallery
+
+import android.content.ContentValues
+import android.content.Context
+import android.net.Uri
+import android.os.Environment
+import android.os.ParcelFileDescriptor
+import android.provider.MediaStore
+import android.util.Log
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import app.aurora.gallery.core.*
+import app.aurora.gallery.data.*
+import app.aurora.gallery.security.SecurityStore
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.io.File
+
+internal val context: Context get() = InstrumentationRegistry.getInstrumentation().targetContext
+
+internal fun shell(command: String): String =
+    ParcelFileDescriptor.AutoCloseInputStream(InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(command))
+        .use { String(it.readBytes()) }
+
+/** PIN security using the real Android Keystore. */
+@RunWith(AndroidJUnit4::class)
+class SecurityDeviceTest {
+    private lateinit var store: SecurityStore
+    private val folder = Uri.parse("content://com.android.externalstorage.documents/tree/primary%3APictures%2FDecoy")
+
+    @Before
+    fun fresh() {
+        context.getSharedPreferences("security_test", 0).edit().clear().commit()
+        store = SecurityStore(context, "security_test")
+    }
+
+    private fun profile(pin: String) = (store.unlock(pin) as? SecurityStore.Attempt.Success)?.profile
+
+    @Test
+    fun twoPinsOpenTwoProfiles() {
+        store.createPrimary("246810")
+        assertNull(store.setDecoy("135790", folder))
+        assertEquals(Profile.PRIMARY, profile("246810"))
+        assertEquals(Profile.DECOY, profile("135790"))
+        assertTrue(store.unlock("000000") is SecurityStore.Attempt.Wrong)
+    }
+
+    @Test
+    fun pinsCannotMatch() {
+        store.createPrimary("246810")
+        assertNotNull(store.setDecoy("246810", folder))
+        assertNull(store.setDecoy("135790", folder))
+        assertNotNull(store.changePrimary("246810", "135790"))
+        assertNull(store.changePrimary("246810", "999999"))
+        assertEquals(Profile.PRIMARY, profile("999999"))
+    }
+
+    @Test
+    fun pinsAreNotStoredAndAttemptsAreLimited() {
+        store.createPrimary("246810")
+        store.setDecoy("135790", folder)
+        val stored = context.getSharedPreferences("security_test", 0).all.values.joinToString()
+        assertFalse(stored.contains("246810"))
+        assertFalse(stored.contains("135790"))
+        repeat(5) { store.unlock("000000") }
+        assertTrue(store.unlock("246810") is SecurityStore.Attempt.Wait)
+        // A new instance, as after an app restart, still waits.
+        assertTrue(SecurityStore(context, "security_test").waitMs() > 0)
+    }
+
+    @Test
+    fun vaultKeyNeedsTheMainPinAndSurvivesRecovery() {
+        val code = store.createPrimary("246810")
+        store.setDecoy("135790", folder)
+        val key = store.vaultKey("246810").first!!
+        assertNull(store.vaultKey("135790").first)
+        assertTrue(store.recover(code, "112233") is SecurityStore.Attempt.Success)
+        assertArrayEquals(key, store.vaultKey("112233").first)
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
+class VaultDeviceTest {
+    @Test
+    fun importVerifyRestoreDelete() = runBlocking {
+        val data = VaultCrypto.randomBytes(3 * 1024 * 1024 + 17)
+        val uri = MediaJobs.insertCopy(context, "vault_source.jpg", "image/jpeg", "Pictures/VaultTest/", 1000) { it.write(data) }
+        val item = MediaItem(1, uri.toString(), "vault_source.jpg", "image/jpeg", data.size.toLong(), 1000, 1000, 1, 1, 0, "t", "t", "", "Pictures/VaultTest/")
+        val dir = File(context.cacheDir, "vault_test").apply { deleteRecursively() }
+        val key = VaultCrypto.randomBytes(32)
+        val vault = Vault(context, key, dir)
+        vault.import(item)
+        val entry = vault.list().single()
+        assertArrayEquals(data, vault.bytes(entry))
+        // The original is untouched and nothing readable is stored.
+        assertArrayEquals(data, context.contentResolver.openInputStream(uri)!!.use { it.readBytes() })
+        assertTrue(dir.listFiles()!!.none { String(it.readBytes(), Charsets.ISO_8859_1).contains("vault_source") })
+        // A wrong key sees nothing.
+        assertTrue(Vault(context, VaultCrypto.randomBytes(32), dir).list().isEmpty())
+        vault.restore(entry)
+        vault.delete(entry)
+        assertTrue(vault.list().isEmpty())
+        // An interrupted import leaves only a .part file, which is cleared on the next unlock.
+        File(dir, "half.enc.part").writeText("x")
+        Vault(context, key, dir)
+        assertFalse(File(dir, "half.enc.part").exists())
+        context.contentResolver.delete(uri, null, null)
+        Unit
+    }
+}
+
+/** Real shared storage on the device, with timing. */
+@RunWith(AndroidJUnit4::class)
+class FileOpsDeviceTest {
+    @Test
+    fun moveCopyTrashRestoreManyFiles() {
+        shell("appops set ${context.packageName} MANAGE_EXTERNAL_STORAGE allow")
+        Thread.sleep(1000)
+        assertTrue(Environment.isExternalStorageManager())
+        val root = File(Environment.getExternalStorageDirectory(), "AuroraTest").apply { deleteRecursively() }
+        val source = File(root, "source").apply { mkdirs() }
+        val target = File(root, "target").apply { mkdirs() }
+        val count = 3000
+        val files = (1..count).map { File(source, "file$it.jpg").apply { writeText("content $it") } }
+        val engine = fileEngine(context)
+
+        fun <T> timed(label: String, block: () -> T): T {
+            val start = System.nanoTime()
+            val result = block()
+            Log.i("AURORA_PERF", "$label $count files: ${(System.nanoTime() - start) / 1_000_000} ms")
+            return result
+        }
+        assertEquals(count, timed("move") { engine.transfer(files, target, move = true) }.succeeded)
+        assertEquals(count, target.list()!!.size)
+        assertEquals(count, timed("copy") { engine.transfer(target.listFiles()!!.toList(), source, move = false) }.succeeded)
+        assertEquals(count, timed("trash") { engine.trash(target.listFiles()!!.toList()) }.succeeded)
+        val entries = engine.listTrash().filter { it.original.startsWith(target.path) }
+        assertEquals(count, entries.size)
+        assertEquals(count, timed("restore") { engine.restore(entries) }.succeeded)
+        assertEquals("content 7", File(target, "file7.jpg").readText())
+        assertEquals(count, timed("trash-again") { engine.trash(target.listFiles()!!.toList()) }.succeeded)
+        engine.purge(engine.listTrash().filter { it.original.startsWith(root.path) })
+        root.deleteRecursively()
+    }
+
+    @Test
+    fun loadLargeLibraryFromMediaStore() = runBlocking {
+        val resolver = context.contentResolver
+        val values = Array(2000) { i ->
+            ContentValues().apply {
+                put(MediaStore.MediaColumns.DISPLAY_NAME, "bulk$i.jpg")
+                put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg")
+                put(MediaStore.MediaColumns.RELATIVE_PATH, "Pictures/Bulk/")
+            }
+        }
+        val uris = values.map { resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, it)!! }
+        uris.forEach { uri -> resolver.openOutputStream(uri)!!.use { it.write(1) } }
+        val start = System.nanoTime()
+        var found = 0
+        MediaStoreSource(context).load { found = it.size }
+        Log.i("AURORA_PERF", "MediaStore load of $found items: ${(System.nanoTime() - start) / 1_000_000} ms")
+        assertTrue(found >= 2000)
+        uris.forEach { resolver.delete(it, null, null) }
+    }
+}
