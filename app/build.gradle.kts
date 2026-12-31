@@ -8,7 +8,9 @@ val keystorePath: String? = System.getenv("SIGNING_KEYSTORE_FILE")
 
 android {
     namespace = "app.aurora.gallery"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "app.aurora.gallery"
