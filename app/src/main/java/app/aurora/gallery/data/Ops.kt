@@ -146,6 +146,19 @@ private fun summary(verb: String, report: FileEngine.Report): Pair<String, List<
     return parts.joinToString(" · ") to report.failures.map { "${File(it.first).name}: ${it.second}" }
 }
 
+/**
+ * The exact bytes of a library item. Without this, Android hands out a copy with the location
+ * data removed, which would silently lose it in a vault import or a copy.
+ */
+fun openOriginal(context: Context, item: MediaItem): java.io.InputStream {
+    if (item.path.isNotEmpty() && hasAllFiles) return File(item.path).inputStream()
+    var uri = Uri.parse(item.uri)
+    val allowed = context.checkSelfPermission(android.Manifest.permission.ACCESS_MEDIA_LOCATION) ==
+        android.content.pm.PackageManager.PERMISSION_GRANTED
+    if (allowed && uri.authority == MediaStore.AUTHORITY) uri = MediaStore.setRequireOriginal(uri)
+    return context.contentResolver.openInputStream(uri) ?: throw java.io.IOException("Cannot read the file")
+}
+
 /** Tells the media library about changed paths, in chunks. */
 fun rescan(context: Context, paths: List<String>) {
     paths.chunked(500).forEach { MediaScannerConnection.scanFile(context, it.toTypedArray(), null, null) }
@@ -194,7 +207,7 @@ object MediaJobs {
                 progress(i, items.size, item.name)
                 runCatching {
                     insertCopy(context, item.name, item.mime, relativePath, item.dateMs) { out ->
-                        context.contentResolver.openInputStream(Uri.parse(item.uri))!!.use { it.copyTo(out, 1 shl 20) }
+                        openOriginal(context, item).use { it.copyTo(out, 1 shl 20) }
                     }
                 }.onSuccess { ok++ }.onFailure { problems += "${item.name}: ${it.message}" }
             }

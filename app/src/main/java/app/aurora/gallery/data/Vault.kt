@@ -2,7 +2,6 @@ package app.aurora.gallery.data
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.net.Uri
 import app.aurora.gallery.core.MediaItem
 import app.aurora.gallery.core.VaultCrypto
 import org.json.JSONObject
@@ -99,12 +98,11 @@ class Vault(
         check(!closed) { "Vault is locked" }
         check(context.noBackupFilesDir.usableSpace > item.size + (64L shl 20)) { "Not enough free space" }
         val id = UUID.randomUUID().toString()
-        val uri = Uri.parse(item.uri)
         var hash = ByteArray(0)
         var size = 0L
         try {
             writeAtomically(content(id)) { out ->
-                context.contentResolver.openInputStream(uri)!!.use { hash = VaultCrypto.encrypt(key, it, out) }
+                openOriginal(context, item).use { hash = VaultCrypto.encrypt(key, it, out) }
             }
             VaultCrypto.Reader(content(id), key).use {
                 size = it.length

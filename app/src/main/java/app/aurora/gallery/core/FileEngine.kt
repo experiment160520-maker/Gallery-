@@ -292,7 +292,13 @@ class FileEngine(private val volumeRoots: List<File>) {
                     file to "${UUID.randomUUID()}_$safe"
                 }
                 // One synced write covers the whole batch, which keeps large deletes fast.
-                FileOutputStream(File(dir, INDEX), true).use { out ->
+                val index = File(dir, INDEX)
+                val torn = index.length() > 0 && java.io.RandomAccessFile(index, "r").use {
+                    it.seek(it.length() - 1)
+                    it.read() != '\n'.code
+                }
+                FileOutputStream(index, true).use { out ->
+                    if (torn) out.write('\n'.code)
                     val text = planned.joinToString("") { (file, id) -> "$id\t$now\t${escape(file.absolutePath)}\n" }
                     out.write(text.toByteArray())
                     out.fd.sync()
@@ -331,6 +337,11 @@ class FileEngine(private val volumeRoots: List<File>) {
                     known[id] = TrashEntry(id, unescape(parts[2]), parts[1].toLongOrNull() ?: 0, file)
                 }
             }
+        }
+        // A file with no record is still shown, so it can be rescued.
+        dir.listFiles()?.filter { it.name != INDEX && it.name != ".nomedia" && it.name !in known }?.forEach { file ->
+            val name = file.name.substringAfter('_')
+            known[file.name] = TrashEntry(file.name, File(volume, "Download/Recovered/$name").path, file.lastModified(), file)
         }
         known.values.toList()
     }.sortedByDescending { it.time }

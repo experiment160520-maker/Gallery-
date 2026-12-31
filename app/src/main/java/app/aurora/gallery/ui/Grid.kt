@@ -324,7 +324,7 @@ fun SelectionBar(actions: Actions, visible: List<MediaItem>) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton({ session.selected = emptySet() }) { Icon(Icons.Rounded.Close, "Stop selecting") }
                 Column(Modifier.weight(1f)) {
-                    Text("${selected.size} selected", style = MaterialTheme.typography.titleMedium)
+                    Text("${items.size} selected", style = MaterialTheme.typography.titleMedium)
                     Text(formatSize(items.sumOf { it.size }), style = MaterialTheme.typography.bodySmall)
                 }
                 IconButton({ session.selected = selected + visible.map { it.id } }) { Icon(Icons.Rounded.SelectAll, "Select all") }

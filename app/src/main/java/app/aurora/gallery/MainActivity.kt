@@ -112,7 +112,8 @@ class MainActivity : FragmentActivity() {
             Build.VERSION.SDK_INT >= 33 -> arrayOf(Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO)
             else -> arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
         }
-        permissions.launch(names)
+        // Needed to keep location data intact when copying or encrypting.
+        permissions.launch(names + Manifest.permission.ACCESS_MEDIA_LOCATION)
     }
 
     fun requestPermission(name: String) {

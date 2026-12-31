@@ -72,6 +72,16 @@ class SecurityDeviceTest {
     }
 
     @Test
+    fun decoyPinDoesNotResetTheGuessCounter() {
+        store.createPrimary("246810")
+        store.setDecoy("135790", folder)
+        repeat(4) { store.unlock("000000") }
+        assertEquals(Profile.DECOY, profile("135790"))
+        store.unlock("000000")
+        assertTrue(store.waitMs() > 0)
+    }
+
+    @Test
     fun vaultKeyNeedsTheMainPinAndSurvivesRecovery() {
         val code = store.createPrimary("246810")
         store.setDecoy("135790", folder)

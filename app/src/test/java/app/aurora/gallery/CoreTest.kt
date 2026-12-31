@@ -218,6 +218,18 @@ class FileEngineTest {
         assertTrue(b.exists())
     }
 
+    @Test fun tornTrashRecordHidesNothing() {
+        val v = volume("v")
+        val engine = FileEngine(listOf(v))
+        engine.trash(listOf(v.file("a.txt")))
+        File(v, "${FileEngine.TRASH}/${FileEngine.INDEX}").appendText("half-written")
+        File(v, "${FileEngine.TRASH}/orphan_lost.txt").writeText("x")
+        engine.trash(listOf(v.file("b.txt")))
+        val names = engine.listTrash().map { File(it.original).name }.sorted()
+        assertEquals(listOf("a.txt", "b.txt", "lost.txt"), names)
+        assertEquals(3, engine.restore(engine.listTrash()).succeeded)
+    }
+
     @Test fun renameRules() {
         val v = volume("v")
         val engine = FileEngine(listOf(v))

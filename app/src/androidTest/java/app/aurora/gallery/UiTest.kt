@@ -34,11 +34,15 @@ class UiTest {
         shell("screencap -p /data/local/tmp/shots/$name.png")
     }
 
-    private fun find(selector: BySelector, timeout: Long = 40_000): UiObject2 =
-        device.wait(Until.findObject(selector), timeout) ?: run {
-            shot("failure")
-            throw AssertionError("Not found: $selector")
-        }
+    private fun find(selector: BySelector, timeout: Long = 40_000): UiObject2 {
+        val end = System.currentTimeMillis() + timeout
+        do {
+            device.findObject(By.textContains("isn't responding"))?.let { device.findObject(By.text("Wait"))?.click() }
+            device.wait(Until.findObject(selector), 2000)?.let { return it }
+        } while (System.currentTimeMillis() < end)
+        shot("failure")
+        throw AssertionError("Not found: $selector")
+    }
 
     private fun tap(text: String) = find(By.text(text)).click()
     private fun tapDesc(text: String) = find(By.desc(text)).click()

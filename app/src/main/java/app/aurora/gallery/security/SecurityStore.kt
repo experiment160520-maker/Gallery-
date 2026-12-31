@@ -109,14 +109,14 @@ class SecurityStore(private val context: Context, fileName: String = "security")
 
     /** Runs a check with rate limiting. commit() makes sure a force-stop cannot undo a counted failure. */
     @Synchronized
-    private fun <T> limited(check: () -> T?): Pair<T?, Long> {
+    private fun <T> limited(clears: (T) -> Boolean = { true }, check: () -> T?): Pair<T?, Long> {
         val now = SystemClock.elapsedRealtime()
         val current = lockout()
         val waiting = LockoutPolicy.remaining(current, now, bootId)
         if (waiting > 0) return null to waiting
         val result = check()
         if (result != null) {
-            prefs.edit().remove(FAILS).remove(UNTIL).remove(BOOT).commit()
+            if (clears(result)) prefs.edit().remove(FAILS).remove(UNTIL).remove(BOOT).commit()
             return result to 0L
         }
         val next = LockoutPolicy.onFailure(current, now, bootId)
@@ -133,7 +133,8 @@ class SecurityStore(private val context: Context, fileName: String = "security")
         }
     }
 
-    fun unlock(pin: String): Attempt = outcome(limited {
+    /** The decoy PIN does not reset the counter, or it could be used to keep guessing the main PIN. */
+    fun unlock(pin: String): Attempt = outcome(limited<Profile>(clears = { it == Profile.PRIMARY }) {
         gate.match(pin, record(PRIMARY), if (hasDecoy) record(DECOY) else null)
     }) { Attempt.Success(it) }
 

@@ -421,8 +421,8 @@ private fun AlbumCard(actions: Actions, album: Album, modifier: Modifier = Modif
             })
             DropdownMenuItem({ Text("Select everything inside") }, {
                 menu = false
-                actions.session.selected = actions.session.library.value.items.filter { it.bucketId == album.id }.mapTo(HashSet()) { it.id }
                 state.push(Screen.AlbumView(album.id, album.name))
+                actions.session.selected = actions.session.library.value.items.filter { it.bucketId == album.id }.mapTo(HashSet()) { it.id }
             })
             DropdownMenuItem({ Text("Details") }, {
                 menu = false

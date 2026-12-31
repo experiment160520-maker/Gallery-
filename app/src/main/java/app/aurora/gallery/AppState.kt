@@ -71,11 +71,14 @@ class AppState(private val context: Context, val security: SecurityStore) {
     }
 
     fun push(screen: Screen) {
+        if (screen !is Screen.Viewer && screen !is Screen.Editor) session?.selected = emptySet()
         screens.add(screen)
     }
 
     fun pop() {
-        if (screens.isNotEmpty()) screens.removeAt(screens.lastIndex)
+        val top = screens.lastOrNull() ?: return
+        if (top !is Screen.Viewer && top !is Screen.Editor) session?.selected = emptySet()
+        screens.removeAt(screens.lastIndex)
     }
 
     /** Call before opening a system dialog, picker or another app on purpose. */

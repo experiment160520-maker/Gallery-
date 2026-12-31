@@ -385,7 +385,7 @@ fun VideoPlayer(
                     }) { Text(if (loopA == null) "A-B loop" else if (loopB == null) "Set B" else "Clear A-B") }
                     TrackMenu("Audio", tracks, C.TRACK_TYPE_AUDIO, player) { touch() }
                     TrackMenu("Subtitles", tracks, C.TRACK_TYPE_TEXT, player) { touch() }
-                    if (video.factory == null) TextButton({
+                    if (video.factory == null && actions.session.primary) TextButton({
                         activity.pickDocument(arrayOf("*/*")) { load(it) }
                     }) { Text("Load subtitle file") }
                     TextButton({ player.pause(); seekBy(-33); show("Frame back") }) { Text("‹ Frame") }
