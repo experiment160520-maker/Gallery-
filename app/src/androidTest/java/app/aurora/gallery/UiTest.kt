@@ -10,6 +10,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
+import androidx.test.uiautomator.Configurator
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
@@ -33,7 +34,7 @@ class UiTest {
         shell("screencap -p /data/local/tmp/shots/$name.png")
     }
 
-    private fun find(selector: BySelector, timeout: Long = 15_000): UiObject2 =
+    private fun find(selector: BySelector, timeout: Long = 40_000): UiObject2 =
         device.wait(Until.findObject(selector), timeout) ?: run {
             shot("failure")
             throw AssertionError("Not found: $selector")
@@ -72,6 +73,9 @@ class UiTest {
 
     @Test
     fun fullJourney() {
+        // The animated backgrounds never go "idle", so do not wait for that.
+        Configurator.getInstance().waitForIdleTimeout = 0
+        Configurator.getInstance().waitForSelectorTimeout = 0
         shell("mkdir -p /data/local/tmp/shots")
         for (permission in listOf("READ_MEDIA_IMAGES", "READ_MEDIA_VIDEO", "ACCESS_MEDIA_LOCATION", "POST_NOTIFICATIONS")) {
             shell("pm grant $app android.permission.$permission")

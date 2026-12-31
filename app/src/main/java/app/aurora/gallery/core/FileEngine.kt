@@ -47,15 +47,26 @@ class FileEngine(private val volumeRoots: List<File>) {
 
     private val roots = volumeRoots.map { it.canonicalFile }
 
+    /** Resolving a path is slow on phone storage, so each parent folder is resolved once per job. */
+    private val folders = HashMap<String, String>()
+
+    private fun canonical(file: File): File {
+        val absolute = file.absoluteFile
+        val parent = absolute.parent
+        val name = absolute.name
+        if (parent == null || name == "." || name == ".." || Files.isSymbolicLink(absolute.toPath())) return absolute.canonicalFile
+        return File(folders.getOrPut(parent) { File(parent).canonicalPath }, name)
+    }
+
     fun volumeOf(file: File): File? {
-        val path = file.canonicalPath
+        val path = canonical(file).path
         return roots.firstOrNull { path == it.path || path.startsWith(it.path + File.separator) }
     }
 
     /** Returns null when the file may be changed, or the reason it may not. */
     fun refusal(file: File): String? {
         if (Files.isSymbolicLink(file.toPath())) return "Links are not changed"
-        val canonical = file.canonicalFile
+        val canonical = canonical(file)
         val volume = volumeOf(canonical) ?: return "Outside your storage"
         if (canonical == volume) return "This is a whole storage drive"
         val top = canonical.path.removePrefix(volume.path + File.separator).substringBefore(File.separatorChar)
@@ -76,8 +87,8 @@ class FileEngine(private val volumeRoots: List<File>) {
     }
 
     private fun isInside(child: File, parent: File): Boolean {
-        val c = child.canonicalPath.lowercase()
-        val p = parent.canonicalPath.lowercase()
+        val c = canonical(child).path.lowercase()
+        val p = canonical(parent).path.lowercase()
         return c == p || c.startsWith(p + File.separator)
     }
 
@@ -94,6 +105,7 @@ class FileEngine(private val volumeRoots: List<File>) {
         cancelled: () -> Boolean = { false },
         progress: (Progress) -> Unit = {},
     ): Report {
+        folders.clear()
         val tally = Tally()
         if (!destination.isDirectory || volumeOf(destination) == null || refusesAsTarget(destination)) {
             return Report(0, 0, listOf(destination.path to "This folder cannot receive files"), false, emptyList())
@@ -118,7 +130,7 @@ class FileEngine(private val volumeRoots: List<File>) {
                     reason != null -> fail(tally, source, reason)
                     source.isDirectory && isInside(destination, source) ->
                         fail(tally, source, "A folder cannot go inside itself")
-                    move && source.canonicalFile.parentFile == destination.canonicalFile -> tally.skipped++
+                    move && canonical(source).parentFile == canonical(destination) -> tally.skipped++
                     else -> transferOne(source, destination, move, cancelled, tally)
                 }
             } catch (e: Cancelled) {
@@ -134,7 +146,7 @@ class FileEngine(private val volumeRoots: List<File>) {
 
     private fun refusesAsTarget(dir: File): Boolean {
         val volume = volumeOf(dir) ?: return true
-        val canonical = dir.canonicalFile
+        val canonical = canonical(dir)
         return canonical != volume && refusal(canonical) != null
     }
 
@@ -227,6 +239,7 @@ class FileEngine(private val volumeRoots: List<File>) {
 
     /** Renames in place. Returns the new file. */
     fun rename(source: File, newName: String): File {
+        folders.clear()
         refusal(source)?.let { throw IOException(it) }
         require(newName.isNotBlank() && '/' !in newName && '\u0000' !in newName && newName != "." && newName != "..") {
             "That name is not allowed"
@@ -257,6 +270,7 @@ class FileEngine(private val volumeRoots: List<File>) {
         cancelled: () -> Boolean = { false },
         progress: (Progress) -> Unit = {},
     ): Report {
+        folders.clear()
         val tally = Tally()
         var stopped = false
         var done = 0

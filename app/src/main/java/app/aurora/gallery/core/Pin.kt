@@ -53,7 +53,11 @@ class PinHasher(
         MessageDigest.isEqual(pepper(Kdf.derive(pin.toCharArray(), record.salt, record.iterations)), record.hash)
 
     companion object {
-        const val DEFAULT_ITERATIONS = 310_000
+        /**
+         * Protection against offline guessing comes mainly from the Keystore pepper, so this is set
+         * to keep unlocking quick on modest phones.
+         */
+        const val DEFAULT_ITERATIONS = 120_000
     }
 }
 
@@ -67,9 +71,15 @@ object PinRules {
 
 /** Decides which profile a PIN opens. Both records are always checked to keep timing even. */
 class PinGate(private val hasher: PinHasher) {
+    // Used when there is no decoy, so that the time taken does not reveal whether one exists.
+    private val dummy = PinRecord(ByteArray(16), ByteArray(32), PinHasher.DEFAULT_ITERATIONS)
+
     fun match(pin: String, primary: PinRecord?, decoy: PinRecord?): Profile? {
+        // Both checks run at the same time, so unlocking takes as long as one check.
+        val second = java.util.concurrent.FutureTask { hasher.verify(pin, decoy ?: dummy) }
+        Thread(second).start()
         val p = primary != null && hasher.verify(pin, primary)
-        val d = decoy != null && hasher.verify(pin, decoy)
+        val d = second.get() && decoy != null
         return when {
             p -> Profile.PRIMARY
             d -> Profile.DECOY
