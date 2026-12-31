@@ -7,3 +7,4 @@ local.properties
 *.pem
 .idea/
 *.iml
+app/src/androidTest/assets/sample_clip.mp4

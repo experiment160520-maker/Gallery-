@@ -94,6 +94,11 @@ class UiTest {
         for (i in 1..12) picture("SECRET_holiday_$i", "DCIM/Camera/", colors[i % 6], colors[(i + 2) % 6], i)
         for (i in 1..6) picture("public_flower_$i", "Pictures/DecoyFolder/", colors[(i + 3) % 6], colors[i % 6], i * 3)
 
+        // Added by the test itself so the player step does not depend on the emulator's media scanner.
+        MediaJobs.insertCopy(context, "ui_clip.mp4", "video/mp4", "Movies/", System.currentTimeMillis()) { out ->
+            InstrumentationRegistry.getInstrumentation().context.assets.open("sample_clip.mp4").use { it.copyTo(out) }
+        }
+
         // First run: create the main PIN.
         launch()
         find(By.text("Welcome to Aurora Gallery"))

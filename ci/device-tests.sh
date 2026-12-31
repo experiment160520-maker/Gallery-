@@ -3,6 +3,8 @@
 set -x
 mkdir -p ci-out/shots
 ffmpeg -loglevel error -f lavfi -i testsrc2=size=640x360:rate=30 -f lavfi -i sine=frequency=440 -t 8 -pix_fmt yuv420p -shortest sample.mp4
+mkdir -p app/src/androidTest/assets
+cp sample.mp4 app/src/androidTest/assets/sample_clip.mp4
 adb shell mkdir -p /sdcard/Movies
 adb push sample.mp4 /sdcard/Movies/sample_clip.mp4
 adb shell content call --uri content://media --method scan_volume --arg external_primary
