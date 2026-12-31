@@ -2,6 +2,8 @@
 # Runs inside the emulator step of GitHub Actions.
 set -x
 mkdir -p ci-out/shots
+# The emulator's own apps sometimes freeze; their popup would cover the app under test.
+adb shell settings put global hide_error_dialogs 1
 ffmpeg -loglevel error -f lavfi -i testsrc2=size=640x360:rate=30 -f lavfi -i sine=frequency=440 -t 8 -pix_fmt yuv420p -shortest sample.mp4
 mkdir -p app/src/androidTest/assets
 cp sample.mp4 app/src/androidTest/assets/sample_clip.mp4
