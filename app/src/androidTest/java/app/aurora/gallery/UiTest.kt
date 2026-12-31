@@ -44,7 +44,14 @@ class UiTest {
         throw AssertionError("Not found: $selector")
     }
 
-    private fun tap(text: String) = find(By.text(text)).click()
+    /** Taps a label, scrolling down a little if it is below the screen. */
+    private fun tap(text: String) {
+        repeat(3) {
+            if (device.wait(Until.hasObject(By.text(text)), 5000)) return find(By.text(text)).click()
+            device.swipe(device.displayWidth / 2, device.displayHeight * 3 / 4, device.displayWidth / 2, device.displayHeight / 3, 30)
+        }
+        find(By.text(text)).click()
+    }
     private fun tapDesc(text: String) = find(By.desc(text)).click()
 
     private fun enterPin(title: String, pin: String) {

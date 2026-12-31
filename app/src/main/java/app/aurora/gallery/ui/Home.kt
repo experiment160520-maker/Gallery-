@@ -23,6 +23,8 @@ import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -90,14 +92,22 @@ fun MainScreen(session: Session) {
 
     Box(Modifier.fillMaxSize()) {
         val look = LocalLook.current
+        // Keeps the chosen tab and scroll position while another screen is on top.
+        val kept = rememberSaveableStateHolder()
         AnimatedContent(
             targetState = state.screens.lastOrNull(),
             transitionSpec = { screenTransition(look.theme, look.motion) },
             label = "screen",
         ) { screen ->
-            if (screen == null) Home(actions, library)
+            if (screen == null) kept.SaveableStateProvider("home") { Home(actions, library) }
             else Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background.copy(alpha = 0.55f))) {
-                ScreenContent(actions, library, screen)
+                val key = when (screen) {
+                    is Screen.AlbumView -> "album:${screen.bucketId}"
+                    Screen.Videos, Screen.Favorites, Screen.Recent, Screen.Settings -> screen.toString()
+                    else -> null
+                }
+                if (key == null) ScreenContent(actions, library, screen)
+                else kept.SaveableStateProvider(key) { ScreenContent(actions, library, screen) }
             }
         }
         // File job progress can name files, so it is only ever shown in the main profile.
@@ -200,7 +210,7 @@ private fun Home(actions: Actions, library: Library) {
     val layout = session.prefs.layout.value
     val tabs = if (layout == "cinema") listOf(Tab.HOME, Tab.PHOTOS, Tab.ALBUMS, Tab.FAVORITES, Tab.MORE)
     else listOf(Tab.PHOTOS, Tab.ALBUMS, Tab.VIDEOS, Tab.FAVORITES, Tab.MORE)
-    var tabName by remember(layout) { mutableStateOf(tabs.first().name) }
+    var tabName by rememberSaveable(layout) { mutableStateOf(tabs.first().name) }
     val tab = tabs.firstOrNull { it.name == tabName } ?: tabs.first()
     val select: (Tab) -> Unit = {
         session.selected = emptySet()
