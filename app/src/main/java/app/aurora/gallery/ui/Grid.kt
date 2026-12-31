@@ -124,6 +124,7 @@ fun MediaGrid(
                 }
                 .pointerInput(Unit) {
                     var anchor = -1
+                    var last = -1
                     var base = emptySet<Long>()
                     fun cellAt(position: Offset): Row.Cell? =
                         state.indexAt(position)?.let { latestRows.getOrNull(it - headerCount) as? Row.Cell }
@@ -132,6 +133,7 @@ fun MediaGrid(
                             cellAt(position)?.let { cell ->
                                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                                 anchor = cell.index
+                                last = cell.index
                                 base = session.selected
                                 session.selected = base + cell.item.id
                             }
@@ -144,7 +146,8 @@ fun MediaGrid(
                                     change.position.y > size.height - edge -> 28f
                                     else -> 0f
                                 }
-                                cellAt(change.position)?.let {
+                                cellAt(change.position)?.takeIf { it.index != last }?.let {
+                                    last = it.index
                                     session.selected = Selection.range(latestOrder, base, anchor, it.index, true)
                                 }
                             }

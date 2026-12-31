@@ -247,7 +247,7 @@ class FileEngine(private val volumeRoots: List<File>) {
         val target = File(source.parentFile, newName)
         if (target.name == source.name) return source
         if (newName.equals(source.name, ignoreCase = true)) {
-            val temp = freeName(source.parentFile!!, "$PART_PREFIX${UUID.randomUUID()}")
+            val temp = freeName(source.parentFile!!, "${source.name}.renaming")
             Files.move(source.toPath(), temp.toPath())
             try {
                 Files.move(temp.toPath(), target.toPath())

@@ -85,6 +85,7 @@ class MainActivity : FragmentActivity() {
 
     override fun onResume() {
         super.onResume()
+        state.onResumed()
         permissionTick++
     }
 

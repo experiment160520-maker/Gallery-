@@ -160,9 +160,22 @@ class FileOpsDeviceTest {
         uris.forEach { uri -> resolver.openOutputStream(uri)!!.use { it.write(1) } }
         val start = System.nanoTime()
         var found = 0
-        MediaStoreSource(context).load { found = it.size }
+        MediaStoreSource(context).load(false) { found = it.size }
         Log.i("AURORA_PERF", "MediaStore load of $found items: ${(System.nanoTime() - start) / 1_000_000} ms")
         assertTrue(found >= 2000)
-        uris.forEach { resolver.delete(it, null, null) }
+
+        // A refresh after deleting must shrink the list in a library larger than one page.
+        val session = Session(context, Profile.PRIMARY, MediaStoreSource(context), Prefs(context, "reload_test"))
+        fun await(size: Int) {
+            val end = System.currentTimeMillis() + 20_000
+            while (session.library.value.all.size != size && System.currentTimeMillis() < end) Thread.sleep(100)
+            assertEquals(size, session.library.value.all.size)
+        }
+        await(found)
+        uris.take(100).forEach { resolver.delete(it, null, null) }
+        session.reload()
+        await(found - 100)
+        session.close()
+        uris.drop(100).forEach { resolver.delete(it, null, null) }
     }
 }

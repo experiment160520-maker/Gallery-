@@ -97,6 +97,8 @@ class Session(
 
     /** Called again when permissions change or bulk work finishes. */
     fun reload() {
+        // A job that finishes after the profile was locked must not wake it up again.
+        if (!scope.isActive) return
         stopWatching()
         stopWatching = source.watch { if (!OpsCenter.running) load() }
         load()
@@ -106,10 +108,10 @@ class Session(
         loadJob?.cancel()
         loadJob = scope.launch(Dispatchers.IO) {
             runCatching {
-                source.load { list ->
+                // The quick first page is only wanted when nothing is on screen yet.
+                source.load(quickFirst = raw.value == null) { list ->
                     ensureActive()
-                    // Keep the full list on screen while a refresh is still on its first page.
-                    if (list.size >= (raw.value?.size ?: 0) || list.size < 600) raw.value = list
+                    raw.value = list
                 }
             }.onFailure { if (raw.value == null) raw.value = emptyList() }
         }

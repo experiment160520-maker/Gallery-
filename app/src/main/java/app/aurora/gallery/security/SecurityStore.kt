@@ -166,6 +166,21 @@ class SecurityStore(private val context: Context, fileName: String = "security")
         else VaultCrypto.unwrapWithSecret(pin, Keystore.open(bytes(VAULT_PIN)!!))
     }
 
+    /** Replaces the recovery code. Returns null if [pin] is not the main PIN. */
+    fun newRecoveryCode(pin: String): Pair<String?, Long> {
+        val (master, wait) = vaultKey(pin)
+        if (master == null) return null to wait
+        val code = VaultCrypto.newRecoveryCode()
+        check(
+            prefs.edit()
+                .putString(RECOVERY, hasher.create(code).encode())
+                .putString(VAULT_CODE, b64(Keystore.seal(VaultCrypto.wrapWithSecret(code, master))))
+                .commit()
+        )
+        master.fill(0)
+        return code to 0L
+    }
+
     fun changePrimary(oldPin: String, newPin: String): String? {
         if (!PinRules.isValid(newPin)) return "Use ${PinRules.MIN} to ${PinRules.MAX} digits"
         record(DECOY)?.let { if (hasher.verify(newPin, it)) return "Choose a different PIN" }
@@ -210,6 +225,9 @@ class SecurityStore(private val context: Context, fileName: String = "security")
     fun testDecoy(pin: String): Boolean = record(DECOY)?.let { hasher.verify(pin, it) } ?: false
 
     fun disableDecoy() {
+        decoyFolder?.let {
+            runCatching { context.contentResolver.releasePersistableUriPermission(it, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+        }
         prefs.edit().remove(DECOY).remove(DECOY_URI).commit()
     }
 

@@ -227,6 +227,7 @@ fun SecurityScreen(actions: Actions) = Scroll("Security", actions) {
     var changed by remember { mutableIntStateOf(0) }
     var creating by remember { mutableStateOf(false) }
     var changing by remember { mutableStateOf(false) }
+    var renewing by remember { mutableStateOf(false) }
     val tick = activity.permissionTick
     if (creating) {
         Box(Modifier.height(720.dp)) { CreatePinFlow { creating = false; changed++ } }
@@ -236,11 +237,16 @@ fun SecurityScreen(actions: Actions) = Scroll("Security", actions) {
         ChangePin(actions) { changing = false }
         return@Scroll
     }
+    if (renewing) {
+        NewRecoveryCode(actions) { renewing = false }
+        return@Scroll
+    }
     key(changed, tick) {
         Section("PIN and lock") {
             if (!security.hasPin) Link("Create a PIN", "Turns on app lock, private vault and decoy gallery") { creating = true }
             else {
                 Link("Change main PIN", "You need the current PIN") { changing = true }
+                Link("New recovery code", "If you lost the old one. The old code stops working.") { renewing = true }
                 Toggle(
                     "Lock the app", if (security.hasDecoy) "Always on while the decoy gallery is enabled." else "Ask for the PIN when opening the app.",
                     security.appLock, enabled = !security.hasDecoy,
@@ -275,6 +281,32 @@ fun SecurityScreen(actions: Actions) = Scroll("Security", actions) {
                 Modifier.padding(14.dp), style = MaterialTheme.typography.bodySmall,
             )
         }
+    }
+}
+
+@Composable
+private fun NewRecoveryCode(actions: Actions, onDone: () -> Unit) {
+    val security = actions.activity.state.security
+    val scope = rememberCoroutineScope()
+    var code by remember { mutableStateOf<String?>(null) }
+    var error by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        val shown = code
+        if (shown == null) PinPad("Current PIN", error = error, busy = busy) { pin ->
+            busy = true
+            scope.launch {
+                val (result, wait) = withContext(Dispatchers.Default) { security.newRecoveryCode(pin) }
+                busy = false
+                code = result
+                if (result == null) error = if (wait > 0) "Too many attempts. Wait ${waitText(wait)}." else "Wrong PIN"
+            }
+        } else {
+            Text("Write this on paper now. It is shown only once.")
+            Spacer(Modifier.height(12.dp))
+            Text(shown.chunked(4).joinToString("  "), style = MaterialTheme.typography.headlineSmall)
+        }
+        TextButton(onDone) { Text(if (code == null) "Cancel" else "I have written it down") }
     }
 }
 
@@ -331,7 +363,7 @@ fun DecoyScreen(actions: Actions) = Scroll("Decoy gallery", actions) {
         val chosen = folder ?: return@produceState
         value = withContext(Dispatchers.IO) {
             var n = 0
-            FolderSource(activity, chosen).load { n = it.size }
+            FolderSource(activity, chosen).load(false) { n = it.size }
             n
         }
     }

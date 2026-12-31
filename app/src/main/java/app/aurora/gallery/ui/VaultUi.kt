@@ -179,15 +179,23 @@ fun VaultScreen(actions: Actions) {
     fun restore() {
         val items = chosen
         selected = emptySet()
-        OpsCenter.run(activity, "Restoring from vault", { actions.session.reload() }) { cancelled, progress ->
+        val job = vault.fork()
+        val started = OpsCenter.run(activity, "Restoring from vault", {
+            job.close()
+            actions.session.reload()
+        }) { cancelled, progress ->
             val problems = mutableListOf<String>()
             var ok = 0
             for ((i, entry) in items.withIndex()) {
                 if (cancelled()) break
                 progress(i, items.size, entry.name)
-                runCatching { vault.restore(entry) }.onSuccess { ok++ }.onFailure { problems += "${entry.name}: ${it.message}" }
+                runCatching { job.restore(entry) }.onSuccess { ok++ }.onFailure { problems += "${entry.name}: ${it.message}" }
             }
             "Restored $ok to Pictures/Restored and Movies/Restored" to problems
+        }
+        if (!started) {
+            job.close()
+            activity.toast("Another job is still running")
         }
     }
 

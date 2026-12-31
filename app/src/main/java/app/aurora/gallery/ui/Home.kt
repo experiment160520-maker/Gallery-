@@ -169,9 +169,15 @@ fun Empty(title: String, detail: String = "") {
 
 /** A grid over any list of items, with its own selection bar. */
 @Composable
-fun Timeline(actions: Actions, items: List<MediaItem>, grouped: Boolean = true, header: (@Composable () -> Unit)? = null) {
+fun Timeline(
+    actions: Actions,
+    items: List<MediaItem>,
+    grouped: Boolean = true,
+    header: (@Composable () -> Unit)? = null,
+    prepared: List<app.aurora.gallery.core.Row>? = null,
+) {
     val prefs = actions.session.prefs
-    val rows = remember(items, prefs.groupBy.value, prefs.sortBy.value) {
+    val rows = prepared ?: remember(items, prefs.groupBy.value, prefs.sortBy.value) {
         MediaQueries.rows(items, prefs.sortBy.value, if (grouped) prefs.groupBy.value else GroupBy.NONE)
     }
     Column {
@@ -206,8 +212,8 @@ private fun Home(actions: Actions, library: Library) {
         if (library.loading) Box(Modifier.fillMaxSize(), Alignment.Center) { Loader() }
         else when (tab) {
             Tab.HOME -> CinemaHome(actions, library)
-            Tab.PHOTOS -> if (layout == "float") Timeline(actions, library.items, header = { BigTitle("Photos", "${library.items.size} items") })
-            else Timeline(actions, library.items)
+            Tab.PHOTOS -> if (layout == "float") Timeline(actions, library.items, header = { BigTitle("Photos", "${library.items.size} items") }, prepared = library.rows)
+            else Timeline(actions, library.items, prepared = library.rows)
             Tab.ALBUMS -> AlbumsGrid(actions, library)
             Tab.VIDEOS -> Timeline(actions, remember(library.items) { library.items.filter { it.isVideo } })
             Tab.FAVORITES -> FavoritesGrid(actions, library)

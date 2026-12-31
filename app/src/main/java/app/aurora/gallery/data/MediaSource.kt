@@ -16,8 +16,8 @@ import app.aurora.gallery.core.MediaItem
 
 /** Where a profile's pictures come from. Each profile gets its own instance and nothing else. */
 interface MediaSource {
-    /** Calls [emit] with a quick first page, then with the complete list. */
-    suspend fun load(emit: (List<MediaItem>) -> Unit)
+    /** Calls [emit] with the complete list, optionally preceded by a quick first page. */
+    suspend fun load(quickFirst: Boolean, emit: (List<MediaItem>) -> Unit)
 
     /** Returns a function that stops watching. */
     fun watch(onChange: () -> Unit): () -> Unit
@@ -27,10 +27,13 @@ interface MediaSource {
 class MediaStoreSource(private val context: Context) : MediaSource {
     private val collection: Uri = MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL)
 
-    override suspend fun load(emit: (List<MediaItem>) -> Unit) {
-        val first = query(FIRST_PAGE)
-        emit(first)
-        if (first.size == FIRST_PAGE) emit(query(0))
+    override suspend fun load(quickFirst: Boolean, emit: (List<MediaItem>) -> Unit) {
+        if (quickFirst) {
+            val first = query(FIRST_PAGE)
+            emit(first)
+            if (first.size < FIRST_PAGE) return
+        }
+        emit(query(0))
     }
 
     private fun query(limit: Int): List<MediaItem> {
@@ -41,7 +44,7 @@ class MediaStoreSource(private val context: Context) : MediaSource {
         )
         val args = Bundle().apply {
             putString(ContentResolver.QUERY_ARG_SQL_SELECTION, "media_type IN (1,3)")
-            putString(ContentResolver.QUERY_ARG_SQL_SORT_ORDER, "COALESCE(datetaken, date_added * 1000) DESC")
+            putString(ContentResolver.QUERY_ARG_SQL_SORT_ORDER, "COALESCE(datetaken, date_modified * 1000) DESC")
             if (limit > 0) putInt(ContentResolver.QUERY_ARG_LIMIT, limit)
         }
         val out = ArrayList<MediaItem>()
@@ -55,7 +58,7 @@ class MediaStoreSource(private val context: Context) : MediaSource {
                 val isVideo = c.getInt(14) == 3
                 val base = if (isVideo) MediaStore.Video.Media.EXTERNAL_CONTENT_URI else MediaStore.Images.Media.EXTERNAL_CONTENT_URI
                 val modified = c.getLong(5) * 1000
-                val taken = c.getLong(4).takeIf { it > 0 } ?: (c.getLong(6) * 1000).takeIf { it > 0 } ?: modified
+                val taken = c.getLong(4).takeIf { it > 0 } ?: modified.takeIf { it > 0 } ?: (c.getLong(6) * 1000)
                 out.add(
                     MediaItem(
                         id = id,
@@ -106,7 +109,7 @@ class MediaStoreSource(private val context: Context) : MediaSource {
  * folder picker. It never queries MediaStore.
  */
 class FolderSource(private val context: Context, private val tree: Uri) : MediaSource {
-    override suspend fun load(emit: (List<MediaItem>) -> Unit) {
+    override suspend fun load(quickFirst: Boolean, emit: (List<MediaItem>) -> Unit) {
         emit(runCatching { read() }.getOrDefault(emptyList()))
     }
 

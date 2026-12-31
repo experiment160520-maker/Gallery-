@@ -77,6 +77,7 @@ class UiTest {
         Configurator.getInstance().waitForIdleTimeout = 0
         Configurator.getInstance().waitForSelectorTimeout = 0
         shell("mkdir -p /data/local/tmp/shots")
+        shell("settings put secure immersive_mode_confirmations confirmed")
         for (permission in listOf("READ_MEDIA_IMAGES", "READ_MEDIA_VIDEO", "ACCESS_MEDIA_LOCATION", "POST_NOTIFICATIONS")) {
             shell("pm grant $app android.permission.$permission")
         }

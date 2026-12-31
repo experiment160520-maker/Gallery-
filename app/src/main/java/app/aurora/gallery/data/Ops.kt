@@ -95,7 +95,7 @@ object OpsCenter {
             } finally {
                 if (wake.isHeld) wake.release()
                 running = false
-                app.stopService(Intent(app, OpsService::class.java))
+                OpsService.active?.stopSelf()
                 withContext(Dispatchers.Main) { onDone() }
             }
         }
@@ -107,6 +107,11 @@ object OpsCenter {
 class OpsService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
+    override fun onDestroy() {
+        active = null
+        super.onDestroy()
+    }
+
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val manager = getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(NotificationChannel("files", "File operations", NotificationManager.IMPORTANCE_LOW))
@@ -117,8 +122,14 @@ class OpsService : Service() {
             .setOngoing(true)
             .build()
         startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+        active = this
         if (!OpsCenter.running) stopSelf()
         return START_NOT_STICKY
+    }
+
+    companion object {
+        @Volatile
+        var active: OpsService? = null
     }
 
     override fun onTimeout(startId: Int, fgsType: Int) {

@@ -96,6 +96,10 @@ class AppState(private val context: Context, val security: SecurityStore) {
         vault = null
     }
 
+    fun onResumed() {
+        if (leftAt == 0L) external = false
+    }
+
     fun onForeground() {
         val wasExternal = external
         external = false

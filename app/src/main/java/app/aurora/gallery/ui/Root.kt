@@ -36,7 +36,7 @@ val LocalActivity = staticCompositionLocalOf<MainActivity> { error("No activity"
 fun Root(activity: MainActivity) {
     val state = activity.state
     val session = state.session
-    val appPrefs = remember { Prefs(activity, "primary") }
+    val appPrefs = remember(session) { Prefs(activity, "primary") }
     // The lock screen follows the main look; an open session uses its own settings.
     val prefs = session?.prefs ?: appPrefs
     val scrolling = remember { mutableStateOf(false) }
