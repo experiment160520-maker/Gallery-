@@ -11,6 +11,10 @@ adb shell content call --uri content://media --method scan_volume --arg external
 adb logcat -c
 ./gradlew connectedDebugAndroidTest --stacktrace > ci-out/device-tests.log 2>&1
 status=$?
+# Show which test failed in the job page itself, so it can be read from a phone.
+if [ $status -ne 0 ]; then
+  grep -E 'FAILED|Error:|Exception|UiTest.kt|DeviceTest.kt|What went wrong' -A2 ci-out/device-tests.log | head -80
+fi
 adb pull /data/local/tmp/shots ci-out/ || true
 adb logcat -d -s AURORA_PERF:I > ci-out/perf.log
 adb logcat -d -b crash > ci-out/crash.log
