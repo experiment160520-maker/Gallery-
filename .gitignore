@@ -1,0 +1,10 @@
+.gradle/
+build/
+local.properties
+*.apk
+*.jks
+*.keystore
+*.pem
+.idea/
+*.iml
+app/src/androidTest/assets/sample_clip.mp4

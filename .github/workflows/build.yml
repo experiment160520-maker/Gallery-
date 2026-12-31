@@ -1,0 +1,97 @@
+name: Build and test
+
+on:
+  push:
+    branches-ignore: [ci-output]
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HAS_KEY: ${{ secrets.SIGNING_KEYSTORE_B64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare your signing key (if you added the secrets)
+        if: env.HAS_KEY == 'true'
+        env:
+          KEY: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+          PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          echo "$KEY" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/signing.p12"
+          echo "SIGNING_KEYSTORE_FILE=$RUNNER_TEMP/signing.p12" >> "$GITHUB_ENV"
+          echo "SIGNING_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
+
+      - name: Unit tests, static analysis, build
+        run: |
+          mkdir -p ci-out
+          set -o pipefail
+          ./gradlew testDebugUnitTest lintDebug assembleRelease assembleDebug --stacktrace 2>&1 | tee ci-out/build.log
+
+      - name: Check the app cannot use the internet
+        run: |
+          AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt2 | sort -V | tail -1)
+          $AAPT dump permissions app/build/outputs/apk/release/app-release.apk | tee ci-out/permissions.txt
+          ! grep -q 'android.permission.INTERNET' ci-out/permissions.txt
+
+      - name: Dependency report
+        run: ./gradlew app:dependencies --configuration releaseRuntimeClasspath > ci-out/dependencies.txt
+
+      - name: Name the APK
+        run: cp app/build/outputs/apk/release/app-release.apk AuroraGallery.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AuroraGallery-APK
+          path: AuroraGallery.apk
+
+      - name: Allow the emulator to use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
+      - name: Tests on an Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: false
+          script: ci/device-tests.sh
+
+      - name: Publish a release (main branch, with your own signing key)
+        if: success() && github.ref == 'refs/heads/main' && env.HAS_KEY == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v1.0.$GITHUB_RUN_NUMBER" AuroraGallery.apk --title "Aurora Gallery 1.0.$GITHUB_RUN_NUMBER" --notes "Download AuroraGallery.apk on your phone."
+
+      # Logs and screenshots go to a separate branch so they can be viewed without downloading.
+      - name: Save logs and screenshots
+        if: always() && github.ref != 'refs/heads/main'
+        run: |
+          [ -d ci-out ] || exit 0
+          cp -r app/build/test-results/testDebugUnitTest ci-out/unit-results 2>/dev/null || true
+          cp app/build/reports/lint-results-debug.txt ci-out/ 2>/dev/null || true
+          echo "commit $GITHUB_SHA run $GITHUB_RUN_NUMBER" > ci-out/run.txt
+          cd ci-out && git init -q -b ci-output && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "output of run $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" ci-output
