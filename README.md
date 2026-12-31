@@ -11,7 +11,7 @@ A private, offline photo and video gallery for Android 11 and newer.
 
 1. Open this repository in your phone's browser (not the GitHub app) and **sign in**.
 2. Tap **Actions**, then the newest **Build and test** run that has a file at the bottom. A green tick means every test passed. Do not install from a run with a red cross.
-3. Scroll to **Artifacts** and tap **AuroraGallery-APK**. A `.zip` file downloads.
+3. Scroll to **Artifacts** and tap **AuroraGallery-APK**. A `.zip` file downloads. (GitHub deletes these after 90 days; use **Run workflow** or ask for a new build if none is left.)
 4. Open your **Files** app, go to **Downloads**, tap the zip and choose **Extract**.
 5. Tap **AuroraGallery.apk**. If Android asks, allow your Files app to **install unknown apps**, then go back and tap **Install**. You can switch that permission off again afterwards.
 
