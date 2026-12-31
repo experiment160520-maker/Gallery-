@@ -133,7 +133,11 @@ class UiTest {
         find(By.text("Dimensions"))
         shot("05_details")
         device.pressBack()
+        // A second back sent while the panel is still closing is swallowed by its window.
+        device.wait(Until.gone(By.text("Dimensions")), 10_000)
+        Thread.sleep(1000)
         device.pressBack()
+        if (!device.wait(Until.hasObject(By.text("Videos")), 5000)) device.pressBack()
 
         // Video player.
         tap("Videos")
