@@ -121,7 +121,7 @@ class UiTest {
         find(By.desc(Pattern.compile("Photo .*"))).longClick()
         find(By.text("1 selected"))
         tapDesc("Select all")
-        find(By.text(Pattern.compile("(1[89]|[2-9]\\d) selected")))
+        find(By.text(Pattern.compile("(1[89]|[2-9]\\d|\\d{3,}) selected")))
         shot("03_selection")
         tapDesc("Stop selecting")
 

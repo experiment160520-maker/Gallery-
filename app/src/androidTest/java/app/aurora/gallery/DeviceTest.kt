@@ -164,10 +164,16 @@ class FileOpsDeviceTest {
                 put(MediaStore.MediaColumns.DISPLAY_NAME, "bulk$i.jpg")
                 put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg")
                 put(MediaStore.MediaColumns.RELATIVE_PATH, "Pictures/Bulk/")
+                // Same as the app: a pending row cannot be touched by the media scanner while it is written.
+                put(MediaStore.MediaColumns.IS_PENDING, 1)
             }
         }
         val uris = values.map { resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, it)!! }
-        uris.forEach { uri -> resolver.openOutputStream(uri)!!.use { it.write(1) } }
+        val published = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
+        uris.forEach { uri ->
+            resolver.openOutputStream(uri)!!.use { it.write(1) }
+            resolver.update(uri, published, null, null)
+        }
         val start = System.nanoTime()
         var found = 0
         MediaStoreSource(context).load(false) { found = it.size }
