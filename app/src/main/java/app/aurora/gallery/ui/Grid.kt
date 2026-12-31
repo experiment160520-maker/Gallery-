@@ -27,6 +27,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -42,7 +43,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
 import kotlin.math.roundToInt
 
 private fun LazyGridState.indexAt(position: Offset): Int? = layoutInfo.visibleItemsInfo.firstOrNull { info ->
@@ -204,6 +204,7 @@ private fun MediaCell(actions: Actions, item: MediaItem, favorite: Boolean, list
     val theme = LocalLook.current.theme
     val selecting by remember { derivedStateOf { session.selected.isNotEmpty() } }
     val selected by remember(item.id) { derivedStateOf { item.id in session.selected } }
+    val locale = LocalConfiguration.current.locales[0]
     val scale by animateFloatAsState(if (selected) 0.84f else 1f, spring(dampingRatio = 0.55f, stiffness = 500f), label = "select")
     val colors = MaterialTheme.colorScheme
     val description = "${if (item.isVideo) "Video" else "Photo"} ${item.name}"
@@ -249,7 +250,7 @@ private fun MediaCell(actions: Actions, item: MediaItem, favorite: Boolean, list
         Column(Modifier.weight(1f)) {
             Text(item.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
             Text(
-                "${formatSize(item.size)} · ${item.bucketName} · " + SimpleDateFormat("d MMM yyyy", Locale.getDefault()).format(Date(item.dateMs)),
+                "${formatSize(item.size)} · ${item.bucketName} · " + SimpleDateFormat("d MMM yyyy", locale).format(Date(item.dateMs)),
                 style = MaterialTheme.typography.bodySmall, maxLines = 1,
             )
         }
@@ -267,6 +268,7 @@ private fun FastScroller(state: LazyGridState, rows: List<Row>, headerCount: Int
         derivedStateOf { state.firstVisibleItemIndex.toFloat() / (rows.size + headerCount).coerceAtLeast(1) }
     }
     val latest by rememberUpdatedState(rows)
+    val locale = LocalConfiguration.current.locales[0]
     BoxWithConstraints(modifier.fillMaxHeight().padding(vertical = 8.dp).width(if (dragging) 200.dp else 28.dp)) {
         val track = constraints.maxHeight.toFloat()
         val thumb = with(androidx.compose.ui.platform.LocalDensity.current) { 52.dp.toPx() }
@@ -275,7 +277,7 @@ private fun FastScroller(state: LazyGridState, rows: List<Row>, headerCount: Int
             val row = rows.getOrNull((fraction * rows.size).toInt().coerceIn(0, rows.lastIndex))
             val item = (row as? Row.Cell)?.item
             val label = if (row is Row.Header) row.title
-            else item?.let { SimpleDateFormat("MMM yyyy", Locale.getDefault()).format(Date(it.dateMs)) }.orEmpty()
+            else item?.let { SimpleDateFormat("MMM yyyy", locale).format(Date(it.dateMs)) }.orEmpty()
             Text(
                 label, color = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.offset { IntOffset(0, (shown * (track - thumb)).roundToInt()) }
