@@ -106,7 +106,7 @@ fun VideoPlayer(
     var jumping by remember { mutableStateOf(false) }
     var listing by remember { mutableStateOf(false) }
     var details by remember { mutableStateOf<List<String>?>(null) }
-    var size by remember { mutableStateOf(0 to 0) }
+    var videoSize by remember { mutableStateOf(0 to 0) }
     val next by rememberUpdatedState(onNext)
 
     val player = remember {
@@ -161,7 +161,7 @@ fun VideoPlayer(
             }
 
             override fun onVideoSizeChanged(value: VideoSize) {
-                size = value.width to value.height
+                videoSize = value.width to value.height
             }
 
             override fun onPlayerError(error: PlaybackException) {
@@ -196,7 +196,7 @@ fun VideoPlayer(
         onDispose { owner.lifecycle.removeObserver(observer) }
     }
     // Picture-in-picture would show content outside the lock, so it is off unless chosen.
-    LaunchedEffect(isPlaying, prefs.allowPip.value, size) { activity.setPip(prefs.allowPip.value && isPlaying && video.item != null, size.first, size.second) }
+    LaunchedEffect(isPlaying, prefs.allowPip.value, videoSize) { activity.setPip(prefs.allowPip.value && isPlaying && video.item != null, videoSize.first, videoSize.second) }
 
     LaunchedEffect(Unit) {
         while (true) {

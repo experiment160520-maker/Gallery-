@@ -284,7 +284,7 @@ private fun Compare(actions: Actions, first: MediaItem, second: MediaItem, onClo
     Box(Modifier.fillMaxSize().background(Color.Black).systemBarsPadding()) {
         Column(Modifier.fillMaxSize()) {
             for (photo in listOf(first, second)) Box(Modifier.weight(1f).fillMaxWidth().padding(2.dp)) {
-                ZoomableAsyncImage(Uri.parse(photo.uri), photo.name, actions.session.imageLoader, Modifier.fillMaxSize())
+                ZoomableAsyncImage(Uri.parse(photo.uri), photo.name, Modifier.fillMaxSize(), imageLoader = actions.session.imageLoader)
                 Text(
                     "${photo.name} · ${formatSize(photo.size)}" + if (photo.width > 0) " · ${photo.width}×${photo.height}" else "",
                     color = Color.White, style = MaterialTheme.typography.labelSmall, maxLines = 1,
