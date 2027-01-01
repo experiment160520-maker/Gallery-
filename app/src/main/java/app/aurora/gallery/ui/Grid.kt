@@ -184,7 +184,7 @@ fun MediaGrid(
                         actions, row.item,
                         favorite = row.item.id in favorites,
                         list = list,
-                        px = if (columns <= 2) 512 else if (columns <= 4) 384 else 256,
+                        px = if (columns <= 2) 720 else if (columns <= 3) 512 else if (columns <= 5) 384 else 256,
                         onClick = {
                             if (session.selected.isNotEmpty()) session.selected = Selection.toggle(session.selected, row.item.id)
                             else onOpen(row.index)
@@ -221,6 +221,7 @@ private fun MediaCell(actions: Actions, item: MediaItem, favorite: Boolean, list
             }.clip(theme.thumbShape).background(colors.surfaceVariant.copy(alpha = 0.6f))
                 .then(if (selected) Modifier.border(3.dp, Brush.sweepGradient(listOf(colors.primary, colors.secondary, colors.primary)), theme.thumbShape) else Modifier),
         ) {
+            if (item.isVideo) Icon(Icons.Rounded.Movie, null, Modifier.align(Alignment.Center).size(32.dp), tint = colors.onSurfaceVariant)
             AsyncImage(
                 model = Thumb(item, px),
                 imageLoader = session.imageLoader,

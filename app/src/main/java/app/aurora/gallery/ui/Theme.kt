@@ -39,7 +39,7 @@ import androidx.compose.ui.unit.dp
 import app.aurora.gallery.data.Prefs
 import kotlin.math.*
 
-enum class Backdrop { AURORA, OBSIDIAN, OCEAN, CYBER, SAKURA, FOREST, SUNSET, GLASS }
+enum class Backdrop { AURORA, OBSIDIAN, OCEAN, CYBER, SAKURA, FOREST, SUNSET, GLASS, GALAXY, RAIN, LAVA, SNOW, MATRIX, FIREWORKS }
 enum class IconSet { ROUNDED, OUTLINED, SHARP, FILLED }
 
 class Palette(
@@ -113,6 +113,42 @@ val Themes = listOf(
         Palette(0xFFA9C7FF, 0xFFFFB4E6, 0xFF0C1020, 0xFF2A3352, 0xFF3D486E, 0xFFF5F7FF),
         Palette(0xFF3659A8, 0xFF9B3A7F, 0xFFEEF1FA, 0xFFFFFFFF, 0xFFDCE2F4, 0xFF111729),
         30.dp, false, 14.dp, 4.dp, FontFamily.SansSerif, IconSet.OUTLINED, 0.48f,
+    ),
+    GalleryTheme(
+        "galaxy", "Galaxy Drift", "A turning spiral and shooting stars", Backdrop.GALAXY,
+        Palette(0xFFC7A6FF, 0xFF7FD4FF, 0xFF05030F, 0xFF130E28, 0xFF221A45, 0xFFF1ECFF),
+        Palette(0xFF5B3FB5, 0xFF0A6C94, 0xFFF5F2FF, 0xFFFFFFFF, 0xFFE6DFFA, 0xFF150F2E),
+        20.dp, false, 12.dp, 3.dp, FontFamily.SansSerif, IconSet.ROUNDED, 0.78f,
+    ),
+    GalleryTheme(
+        "rain", "Neon Rain", "City lights through falling rain", Backdrop.RAIN,
+        Palette(0xFF6CF0FF, 0xFFFF6FAE, 0xFF060A14, 0xFF101829, 0xFF1C2944, 0xFFE8F4FF),
+        Palette(0xFF006A78, 0xFFAD2D66, 0xFFEFF4FA, 0xFFFFFFFF, 0xFFDAE5F2, 0xFF0A1422),
+        10.dp, true, 6.dp, 2.dp, FontFamily.SansSerif, IconSet.SHARP, 0.8f,
+    ),
+    GalleryTheme(
+        "lava", "Lava Lamp", "Slow warm blobs that rise and merge", Backdrop.LAVA,
+        Palette(0xFFFF8A4C, 0xFFFF4D8D, 0xFF17060A, 0xFF2A0D14, 0xFF431721, 0xFFFFEDE6),
+        Palette(0xFFB23B00, 0xFFA81C55, 0xFFFFF3EE, 0xFFFFFFFF, 0xFFFFDDD0, 0xFF2A0A04),
+        34.dp, false, 18.dp, 4.dp, FontFamily.SansSerif, IconSet.FILLED, 0.8f,
+    ),
+    GalleryTheme(
+        "snow", "Arctic Snow", "Drifting flakes over ice", Backdrop.SNOW,
+        Palette(0xFFB5E3FF, 0xFFD9F3FF, 0xFF0A1420, 0xFF14243A, 0xFF213956, 0xFFF2F9FF),
+        Palette(0xFF1A5C8A, 0xFF3C6E7E, 0xFFF0F8FF, 0xFFFFFFFF, 0xFFDCEBF7, 0xFF0B1B2B),
+        16.dp, false, 8.dp, 3.dp, FontFamily.SansSerif, IconSet.OUTLINED, 0.82f,
+    ),
+    GalleryTheme(
+        "matrix", "Digital Matrix", "Columns of falling code light", Backdrop.MATRIX,
+        Palette(0xFF39FF88, 0xFFB6FF6A, 0xFF010702, 0xFF07150B, 0xFF0F2616, 0xFFDFFFEA),
+        Palette(0xFF0A6B2F, 0xFF486A00, 0xFFF0F8F1, 0xFFFFFFFF, 0xFFD9ECDD, 0xFF04170A),
+        4.dp, true, 2.dp, 2.dp, FontFamily.Monospace, IconSet.SHARP, 0.86f,
+    ),
+    GalleryTheme(
+        "fireworks", "Firework Night", "Bursts of colour in a dark sky", Backdrop.FIREWORKS,
+        Palette(0xFFFFD166, 0xFF7BDFF2, 0xFF08061A, 0xFF151131, 0xFF241E4E, 0xFFFFF7E8),
+        Palette(0xFF7A5300, 0xFF00677A, 0xFFFBF7EF, 0xFFFFFFFF, 0xFFF0E6CF, 0xFF1A1405),
+        26.dp, false, 10.dp, 3.dp, FontFamily.SansSerif, IconSet.ROUNDED, 0.8f,
     ),
 )
 
@@ -223,6 +259,12 @@ fun ThemeBackdrop(modifier: Modifier = Modifier, theme: GalleryTheme = LocalLook
             Backdrop.FOREST -> forest(path, t, primary, secondary, strength, density)
             Backdrop.SUNSET -> sunset(path, t, primary, secondary, strength)
             Backdrop.GLASS -> glass(t, primary, secondary, strength)
+            Backdrop.GALAXY -> galaxy(t, primary, secondary, strength, density)
+            Backdrop.RAIN -> rain(t, primary, secondary, strength, density)
+            Backdrop.LAVA -> lava(t, primary, secondary, strength)
+            Backdrop.SNOW -> snow(t, primary, secondary, strength, density)
+            Backdrop.MATRIX -> matrix(t, primary, secondary, strength, density)
+            Backdrop.FIREWORKS -> fireworks(t, primary, secondary, strength, density)
         }
     }
 }
@@ -366,6 +408,102 @@ private fun DrawScope.glass(t: Float, a: Color, b: Color, s: Float) {
     }
 }
 
+private fun DrawScope.galaxy(t: Float, a: Color, b: Color, s: Float, density: Float) {
+    val core = Offset(size.width * 0.5f, size.height * 0.38f)
+    drawCircle(Brush.radialGradient(listOf(a.copy(alpha = 0.3f * s), Color.Transparent), core, size.width * 0.7f), size.width * 0.7f, core)
+    for (i in 0 until (170 * density).toInt()) {
+        val far = hash(i, 1)
+        val angle = (i % 3) * 2.094f + far * 5f + t * (0.05f + (1f - far) * 0.09f) + hash(i, 2) * 0.5f
+        val radius = far * size.width * 0.85f
+        val at = Offset(core.x + cos(angle) * radius, core.y + sin(angle) * radius * 0.6f)
+        drawCircle(lerp(a, b, far).copy(alpha = (0.35f + hash(i, 3) * 0.5f) * s), 1.5f + hash(i, 4) * 3f, at)
+    }
+    for (i in 0..2) {
+        val f = (t * 0.16f + hash(i, 7)) % 1f
+        if (f < 0.35f) {
+            val head = Offset(size.width * (hash(i, 8) + f * 1.6f - 0.3f), size.height * (hash(i, 9) * 0.5f + f * 0.7f))
+            val tail = head - Offset(140f, 62f)
+            drawLine(Brush.linearGradient(listOf(Color.Transparent, b.copy(alpha = (1f - f / 0.35f) * s)), tail, head), tail, head, 4f)
+        }
+    }
+}
+
+private fun DrawScope.rain(t: Float, a: Color, b: Color, s: Float, density: Float) {
+    for (i in 0..5) {
+        val center = Offset(hash(i, 11) * size.width, size.height * (0.65f + hash(i, 12) * 0.3f))
+        val pulse = 0.75f + 0.25f * sin(t * (0.7f + hash(i, 13)) + i)
+        drawCircle(Brush.radialGradient(listOf((if (i % 2 == 0) a else b).copy(alpha = 0.22f * pulse * s), Color.Transparent), center, size.width * 0.3f), size.width * 0.3f, center)
+    }
+    for (i in 0 until (90 * density).toInt()) {
+        val y = (hash(i, 2) + t * (0.5f + hash(i, 5) * 0.5f)).mod(1.15f) * size.height - size.height * 0.08f
+        val x = hash(i, 1) * size.width * 1.2f - y * 0.18f
+        val length = 20f + hash(i, 3) * 40f
+        drawLine((if (i % 5 == 0) b else a).copy(alpha = (0.18f + hash(i, 4) * 0.3f) * s), Offset(x, y), Offset(x - length * 0.18f, y + length), 2f)
+    }
+}
+
+private fun DrawScope.lava(t: Float, a: Color, b: Color, s: Float) {
+    for (i in 0..8) {
+        val rise = (hash(i, 2) + t * (0.015f + hash(i, 3) * 0.03f) * (if (i % 2 == 0) 1 else -1)).mod(1.4f) - 0.2f
+        val center = Offset(size.width * (hash(i, 1) + 0.09f * sin(t * 0.3f + i)), size.height * (1f - rise))
+        val radius = size.width * (0.16f + hash(i, 4) * 0.2f) * (1f + 0.12f * sin(t * 0.8f + i * 2))
+        val color = lerp(a, b, hash(i, 5))
+        drawCircle(Brush.radialGradient(listOf(color.copy(alpha = 0.5f * s), color.copy(alpha = 0.25f * s), Color.Transparent), center, radius), radius, center)
+    }
+}
+
+private fun DrawScope.snow(t: Float, a: Color, b: Color, s: Float, density: Float) {
+    drawRect(Brush.verticalGradient(listOf(Color.Transparent, a.copy(alpha = 0.18f * s))))
+    for (i in 0 until (80 * density).toInt()) {
+        val depth = hash(i, 3)
+        val y = (hash(i, 2) + t * (0.02f + depth * 0.06f)).mod(1.05f) * size.height
+        val x = (hash(i, 1) * size.width + sin(t * (0.5f + hash(i, 4)) + i) * (12f + depth * 30f))
+        val r = 2f + depth * 6f
+        if (i % 7 == 0) for (arm in 0..2) rotate(arm * 60f + t * 20f, Offset(x, y)) {
+            drawLine(b.copy(alpha = 0.7f * s), Offset(x - r * 2, y), Offset(x + r * 2, y), 2f)
+        } else drawCircle(b.copy(alpha = (0.2f + depth * 0.5f) * s), r, Offset(x, y))
+    }
+}
+
+private fun DrawScope.matrix(t: Float, a: Color, b: Color, s: Float, density: Float) {
+    val cell = 34f
+    val columns = (size.width / cell).toInt()
+    val rows = (size.height / cell).toInt() + 1
+    for (column in 0 until columns) {
+        if (hash(column, 9) > 0.35f + 0.5f * density) continue
+        val head = ((hash(column, 2) + t * (0.08f + hash(column, 3) * 0.17f)) % 1f * (rows + 14)).toInt()
+        for (tail in 0..13) {
+            val row = head - tail
+            if (row < 0 || row > rows) continue
+            val flicker = 0.6f + 0.4f * sin(t * 9f + column * 3.1f + row * 1.7f)
+            drawRect(
+                (if (tail == 0) b else a).copy(alpha = (1f - tail / 14f) * 0.5f * flicker * s),
+                Offset(column * cell + 8f, row * cell), Size(8f + hash(column + row, 6) * 10f, 20f),
+            )
+        }
+    }
+}
+
+private fun DrawScope.fireworks(t: Float, a: Color, b: Color, s: Float, density: Float) {
+    for (burst in 0..3) {
+        val time = t * 0.28f + burst * 0.27f
+        val life = time - floor(time)
+        val round = floor(time).toInt() + burst * 31
+        val center = Offset(size.width * (0.15f + hash(round, 1) * 0.7f), size.height * (0.12f + hash(round, 2) * 0.5f))
+        val color = listOf(a, b, Color(0xFFFF6B9D), Color(0xFF9BF6A0))[round % 4]
+        val reach = size.width * 0.28f * (1f - (1f - life) * (1f - life))
+        val fade = (1f - life) * s
+        for (i in 0 until (36 * density).toInt()) {
+            val angle = i * 6.2832f / (36 * density).toInt() + hash(round, 3)
+            val spread = reach * (0.6f + hash(i, round % 17) * 0.4f)
+            val fall = Offset(0f, life * life * 90f)
+            val end = center + Offset(cos(angle) * spread, sin(angle) * spread) + fall
+            val start = center + Offset(cos(angle) * spread * 0.82f, sin(angle) * spread * 0.82f) + fall
+            drawLine(color.copy(alpha = 0.8f * fade), start, end, 3f)
+        }
+    }
+}
+
 /** A panel in the theme's own style. */
 @Composable
 fun Panel(modifier: Modifier = Modifier, shape: Shape = LocalLook.current.theme.shape, content: @Composable ColumnScope.() -> Unit) {
@@ -411,11 +549,11 @@ fun Loader(modifier: Modifier = Modifier) {
         val t = clock.floatValue
         val r = size.minDimension / 2
         when (look.theme.backdrop) {
-            Backdrop.CYBER -> for (i in 0..3) {
+            Backdrop.CYBER, Backdrop.MATRIX -> for (i in 0..3) {
                 val alpha = 0.25f + 0.75f * max(0f, sin(t * 6f - i * 0.9f))
                 drawRect(if (i % 2 == 0) a.copy(alpha = alpha) else b.copy(alpha = alpha), Offset(i * size.width / 4 + 3, size.height / 3), Size(size.width / 4 - 6, size.height / 3))
             }
-            Backdrop.OCEAN, Backdrop.FOREST -> for (i in 0..2) {
+            Backdrop.OCEAN, Backdrop.FOREST, Backdrop.RAIN, Backdrop.FIREWORKS -> for (i in 0..2) {
                 val f = (t * 0.7f + i / 3f) % 1f
                 drawCircle(if (i == 1) b else a, r * f, center, alpha = 1f - f, style = Stroke(5f))
             }
@@ -435,12 +573,12 @@ fun screenTransition(theme: GalleryTheme, motion: Int): ContentTransform {
     if (motion == 0) return fadeIn(tween(0)) togetherWith fadeOut(tween(0))
     val soft = spring<Float>(dampingRatio = 0.8f, stiffness = 380f)
     return when (theme.backdrop) {
-        Backdrop.AURORA, Backdrop.GLASS -> (fadeIn(tween(260)) + scaleIn(soft, initialScale = 0.93f)) togetherWith fadeOut(tween(160))
-        Backdrop.OBSIDIAN -> fadeIn(tween(220)) togetherWith fadeOut(tween(220))
+        Backdrop.AURORA, Backdrop.GLASS, Backdrop.GALAXY, Backdrop.LAVA -> (fadeIn(tween(260)) + scaleIn(soft, initialScale = 0.93f)) togetherWith fadeOut(tween(160))
+        Backdrop.OBSIDIAN, Backdrop.SNOW -> fadeIn(tween(220)) togetherWith fadeOut(tween(220))
         Backdrop.OCEAN -> (slideInVertically(tween(330, easing = FastOutSlowInEasing)) { it / 7 } + fadeIn(tween(280))) togetherWith fadeOut(tween(180))
-        Backdrop.CYBER -> (slideInHorizontally(tween(180, easing = LinearOutSlowInEasing)) { it / 4 } + fadeIn(tween(120))) togetherWith
+        Backdrop.CYBER, Backdrop.MATRIX, Backdrop.RAIN -> (slideInHorizontally(tween(180, easing = LinearOutSlowInEasing)) { it / 4 } + fadeIn(tween(120))) togetherWith
             (slideOutHorizontally(tween(160)) { -it / 5 } + fadeOut(tween(120)))
-        Backdrop.SAKURA -> (scaleIn(spring(dampingRatio = 0.6f, stiffness = 300f), initialScale = 0.88f) + fadeIn(tween(240))) togetherWith fadeOut(tween(180))
+        Backdrop.SAKURA, Backdrop.FIREWORKS -> (scaleIn(spring(dampingRatio = 0.6f, stiffness = 300f), initialScale = 0.88f) + fadeIn(tween(240))) togetherWith fadeOut(tween(180))
         Backdrop.FOREST -> (expandVertically(tween(300)) + fadeIn(tween(300))) togetherWith fadeOut(tween(200))
         Backdrop.SUNSET -> (slideInVertically(tween(380)) { -it / 10 } + fadeIn(tween(380))) togetherWith
             (slideOutVertically(tween(240)) { it / 10 } + fadeOut(tween(200)))

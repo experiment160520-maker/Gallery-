@@ -12,8 +12,10 @@ import android.view.WindowManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.*
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -27,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -45,6 +48,8 @@ import app.aurora.gallery.R
 import app.aurora.gallery.core.MediaItem as GalleryItem
 import app.aurora.gallery.core.formatDuration
 import app.aurora.gallery.data.MediaJobs
+import app.aurora.gallery.data.Thumb
+import coil3.compose.AsyncImage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -66,6 +71,8 @@ fun VideoPlayer(
     onClose: () -> Unit,
     onPrevious: (() -> Unit)? = null,
     onNext: (() -> Unit)? = null,
+    playlist: List<GalleryItem> = emptyList(),
+    onSelect: (GalleryItem) -> Unit = {},
 ) {
     val activity = actions.activity
     val prefs = actions.session.prefs
@@ -90,6 +97,17 @@ fun VideoPlayer(
     var sleepMinutes by remember { mutableIntStateOf(0) }
     var hint by remember { mutableStateOf("") }
     var scrub by remember { mutableStateOf<Float?>(null) }
+    var holding by remember { mutableStateOf(false) }
+    var mirrored by remember { mutableStateOf(false) }
+    var turned by remember { mutableIntStateOf(0) }
+    var boost by remember { mutableIntStateOf(0) }
+    var enhancer by remember { mutableStateOf<android.media.audiofx.LoudnessEnhancer?>(null) }
+    var menu by remember { mutableStateOf(false) }
+    var jumping by remember { mutableStateOf(false) }
+    var listing by remember { mutableStateOf(false) }
+    var details by remember { mutableStateOf<List<String>?>(null) }
+    var size by remember { mutableStateOf(0 to 0) }
+    val next by rememberUpdatedState(onNext)
 
     val player = remember {
         ExoPlayer.Builder(context)
@@ -138,6 +156,14 @@ fun VideoPlayer(
                 tracks = value
             }
 
+            override fun onPlaybackStateChanged(state: Int) {
+                if (state == Player.STATE_ENDED && prefs.autoNext.value) next?.invoke()
+            }
+
+            override fun onVideoSizeChanged(value: VideoSize) {
+                size = value.width to value.height
+            }
+
             override fun onPlayerError(error: PlaybackException) {
                 failure = "This video can't be played on this phone (${error.errorCodeName}). Try “Open with another app”."
             }
@@ -153,7 +179,8 @@ fun VideoPlayer(
         val brightness = activity.window.attributes.screenBrightness
         onDispose {
             if (video.item != null) prefs.savePosition(video.id, if (player.currentPosition > player.duration - 3000) 0 else player.currentPosition)
-            activity.pipAllowed = false
+            activity.setPip(false)
+            runCatching { enhancer?.release() }
             activity.requestedOrientation = orientation
             activity.window.attributes = activity.window.attributes.apply { screenBrightness = brightness }
             player.removeListener(listener)
@@ -169,7 +196,7 @@ fun VideoPlayer(
         onDispose { owner.lifecycle.removeObserver(observer) }
     }
     // Picture-in-picture would show content outside the lock, so it is off unless chosen.
-    LaunchedEffect(isPlaying, prefs.allowPip.value) { activity.pipAllowed = prefs.allowPip.value && isPlaying && video.item != null }
+    LaunchedEffect(isPlaying, prefs.allowPip.value, size) { activity.setPip(prefs.allowPip.value && isPlaying && video.item != null, size.first, size.second) }
 
     LaunchedEffect(Unit) {
         while (true) {
@@ -189,8 +216,8 @@ fun VideoPlayer(
             delay(200)
         }
     }
-    LaunchedEffect(controls, touched, isPlaying) {
-        if (controls && isPlaying) {
+    LaunchedEffect(controls, touched, isPlaying, menu) {
+        if (controls && isPlaying && !menu) {
             delay(4000)
             controls = false
         }
@@ -208,8 +235,10 @@ fun VideoPlayer(
             factory = { (LayoutInflater.from(it).inflate(R.layout.player, null) as PlayerView).also { view -> view.player = player } },
             update = { it.resizeMode = SCALES[scaleMode].second },
             modifier = Modifier.fillMaxSize().graphicsLayer {
-                scaleX = zoom
-                scaleY = zoom
+                rotationZ = turned.toFloat()
+                val fit = if (turned % 180 != 0) minOf(this.size.width / this.size.height, this.size.height / this.size.width) else 1f
+                scaleX = zoom * fit * if (mirrored) -1f else 1f
+                scaleY = zoom * fit
             },
         )
         // Gesture layer: tap for controls, double-tap to seek or pause, hold for 2x,
@@ -230,15 +259,16 @@ fun VideoPlayer(
                             }
                         },
                         onPress = {
-                            val boost = scope.launch {
+                            val faster = scope.launch {
                                 delay(500)
-                                if (!locked) {
-                                    player.setPlaybackSpeed(2f)
-                                    show("2× while held")
+                                if (!locked && player.isPlaying) {
+                                    player.setPlaybackSpeed(prefs.holdSpeed.value / 100f)
+                                    holding = true
                                 }
                             }
                             tryAwaitRelease()
-                            boost.cancel()
+                            faster.cancel()
+                            holding = false
                             player.setPlaybackSpeed(prefs.videoSpeed.value / 100f)
                         },
                         onLongPress = {},
@@ -295,7 +325,12 @@ fun VideoPlayer(
                 },
         )
 
-        if (hint.isNotEmpty()) Text(
+        // A small marker at the very top edge, so the picture stays clear while sped up.
+        if (holding && !activity.inPip) Text(
+            "${prefs.holdSpeed.value / 100f}× ▶▶", color = Color.White.copy(alpha = 0.75f), style = MaterialTheme.typography.labelSmall,
+            modifier = Modifier.align(Alignment.TopCenter).padding(top = 6.dp),
+        )
+        if (hint.isNotEmpty() && !activity.inPip) Text(
             hint, color = Color.White, style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.align(Alignment.Center).background(Color.Black.copy(alpha = 0.65f), LocalLook.current.theme.shape).padding(18.dp, 10.dp),
         )
@@ -314,6 +349,9 @@ fun VideoPlayer(
             Row(Modifier.fillMaxWidth().background(Color.Black.copy(alpha = 0.55f)).statusBarsPadding(), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClose) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Close player", tint = Color.White) }
                 Text(video.title, Modifier.weight(1f), color = Color.White, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                if (video.item != null && prefs.allowPip.value) IconButton({ activity.enterPip() }) {
+                    Icon(Icons.Rounded.PictureInPictureAlt, "Picture in picture", tint = Color.White)
+                }
                 IconButton({ locked = true }) { Icon(Icons.Rounded.LockOpen, "Lock controls", tint = Color.White) }
                 IconButton({
                     muted = !muted
@@ -323,6 +361,41 @@ fun VideoPlayer(
                     activity.requestedOrientation = if (activity.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE)
                         ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT else ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                 }) { Icon(Icons.Rounded.ScreenRotation, "Rotate screen", tint = Color.White) }
+                Box {
+                    IconButton({ menu = true; touch() }) { Icon(Icons.Rounded.MoreVert, "More video options", tint = Color.White) }
+                    DropdownMenu(menu, { menu = false }) {
+                        @Composable
+                        fun entry(label: String, run: () -> Unit) = DropdownMenuItem({ Text(label) }, { menu = false; touch(); run() })
+                        if (playlist.size > 1) entry("Video list") { listing = true }
+                        entry("Jump to time") { jumping = true }
+                        entry(if (prefs.autoNext.value) "Play next automatically: on" else "Play next automatically: off") { prefs.autoNext.value = !prefs.autoNext.value }
+                        entry("Hold speed: ${prefs.holdSpeed.value / 100f}×") {
+                            prefs.holdSpeed.value = listOf(150, 200, 300).let { it[(it.indexOf(prefs.holdSpeed.value) + 1) % it.size] }
+                        }
+                        entry(if (mirrored) "Mirror: on" else "Mirror: off") { mirrored = !mirrored }
+                        entry("Turn picture 90°") { turned = (turned + 90) % 360 }
+                        entry("Volume boost: ${listOf("off", "medium", "high")[boost]}") {
+                            val to = (boost + 1) % 3
+                            runCatching {
+                                val effect = enhancer ?: android.media.audiofx.LoudnessEnhancer(player.audioSessionId).also { enhancer = it }
+                                effect.setTargetGain(to * 600)
+                                effect.setEnabled(to > 0)
+                                boost = to
+                            }.onFailure { show("Volume boost is not available on this phone") }
+                        }
+                        entry("Reset zoom and picture") { zoom = 1f; mirrored = false; turned = 0; scaleMode = 0 }
+                        if (video.item != null) entry("Share") { scope.launch { actions.share(listOf(video.item)) } }
+                        entry("Video details") {
+                            details = listOfNotNull(
+                                video.title,
+                                player.videoFormat?.let { "Picture: ${it.width} × ${it.height}, ${it.sampleMimeType?.substringAfter('/')}" },
+                                player.videoFormat?.frameRate?.takeIf { it > 0 }?.let { "Frames per second: ${"%.1f".format(it)}" },
+                                player.audioFormat?.let { "Sound: ${it.sampleMimeType?.substringAfter('/')}, ${it.channelCount} channels" },
+                                "Length: ${formatDuration(player.duration.coerceAtLeast(0))}",
+                            )
+                        }
+                    }
+                }
             }
 
             Row(Modifier.align(Alignment.Center), Arrangement.spacedBy(18.dp), Alignment.CenterVertically) {
@@ -406,13 +479,53 @@ fun VideoPlayer(
                         prefs.seekSeconds.value = listOf(5, 10, 30).let { it[(it.indexOf(prefs.seekSeconds.value) + 1) % it.size] }
                         touch()
                     }) { Text("Skip: ${prefs.seekSeconds.value}s") }
-                    if (video.item != null && prefs.allowPip.value) TextButton({
-                        runCatching { activity.enterPictureInPictureMode(android.app.PictureInPictureParams.Builder().build()) }
-                    }) { Text("Pop out") }
+                    if (video.item != null && prefs.allowPip.value) TextButton({ activity.enterPip() }) { Text("Pop out") }
                 }
             }
         }
     }
+
+    if (listing) VideoList(actions, playlist, video.id, { listing = false; onSelect(it) }) { listing = false }
+    if (jumping) TextEntry("Jump to time (minutes:seconds)", formatDuration(position), "Go", { jumping = false }) {
+        jumping = false
+        val to = parseTime(it)
+        if (to == null) actions.activity.toast("Type a time like 1:30") else player.seekTo(to.coerceIn(0, maxOf(player.duration, 0)))
+    }
+    details?.let { lines ->
+        AlertDialog(
+            onDismissRequest = { details = null },
+            title = { Text("Video details") },
+            text = { Column { for (line in lines) Text(line) } },
+            confirmButton = { TextButton({ details = null }) { Text("Close") } },
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun VideoList(actions: Actions, videos: List<GalleryItem>, current: Long, select: (GalleryItem) -> Unit, dismiss: () -> Unit) {
+    ModalBottomSheet(onDismissRequest = dismiss) {
+        LazyColumn(Modifier.fillMaxWidth()) {
+            items(videos.size, key = { videos[it].id }) { i ->
+                val video = videos[i]
+                ListItem(
+                    headlineContent = { Text(video.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) },
+                    supportingContent = { Text((if (video.id == current) "Playing · " else "") + formatDuration(video.durationMs)) },
+                    leadingContent = {
+                        AsyncImage(Thumb(video, 256), null, actions.session.imageLoader, Modifier.size(72.dp, 48.dp), contentScale = ContentScale.Crop)
+                    },
+                    modifier = Modifier.clickable { select(video) },
+                )
+            }
+        }
+    }
+}
+
+/** Reads "90", "1:30" or "1:02:03". */
+private fun parseTime(text: String): Long? {
+    val parts = text.trim().split(':').map { it.toLongOrNull() ?: return null }
+    if (parts.isEmpty() || parts.size > 3 || parts.any { it < 0 }) return null
+    return parts.fold(0L) { total, part -> total * 60 + part } * 1000
 }
 
 @Composable

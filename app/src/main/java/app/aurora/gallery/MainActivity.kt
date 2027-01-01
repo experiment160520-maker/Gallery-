@@ -37,6 +37,30 @@ class MainActivity : FragmentActivity() {
 
     /** Set by the video player while it can continue in a small window. */
     var pipAllowed = false
+        private set
+    private var pipShape = android.util.Rational(16, 9)
+
+    private fun pipParams(): PictureInPictureParams {
+        val params = PictureInPictureParams.Builder().setAspectRatio(pipShape)
+        if (Build.VERSION.SDK_INT >= 31) params.setAutoEnterEnabled(pipAllowed)
+        return params.build()
+    }
+
+    fun setPip(allowed: Boolean, width: Int = 0, height: Int = 0) {
+        pipAllowed = allowed
+        // Android refuses windows flatter or taller than about 2.39 to 1.
+        if (width > 0 && height > 0) {
+            val ratio = (width.toFloat() / height).coerceIn(0.43f, 2.38f)
+            pipShape = android.util.Rational((ratio * 1000).toInt(), 1000)
+        }
+        runCatching { setPictureInPictureParams(pipParams()) }
+    }
+
+    fun enterPip() {
+        if (runCatching { enterPictureInPictureMode(pipParams()) }.getOrDefault(false) != true) {
+            toast("Picture in picture is off for this app in Android's settings")
+        }
+    }
 
     private var onPicked: ((Uri) -> Unit)? = null
     private var onApproved: (() -> Unit)? = null
@@ -173,6 +197,7 @@ class MainActivity : FragmentActivity() {
         val info = BiometricPrompt.PromptInfo.Builder()
             .setTitle(title)
             .setNegativeButtonText("Use PIN")
+            .setConfirmationRequired(false)
             .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
             .build()
         if (cipher != null) prompt.authenticate(info, BiometricPrompt.CryptoObject(cipher)) else prompt.authenticate(info)
@@ -180,7 +205,7 @@ class MainActivity : FragmentActivity() {
 
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
-        if (pipAllowed) runCatching { enterPictureInPictureMode(PictureInPictureParams.Builder().build()) }
+        if (pipAllowed && Build.VERSION.SDK_INT < 31) runCatching { enterPictureInPictureMode(pipParams()) }
     }
 
     override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: android.content.res.Configuration) {

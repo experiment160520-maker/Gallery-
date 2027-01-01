@@ -53,6 +53,7 @@ import app.aurora.gallery.Screen
 import app.aurora.gallery.core.MediaItem
 import app.aurora.gallery.core.formatDuration
 import app.aurora.gallery.core.formatSize
+import app.aurora.gallery.data.MediaJobs
 import app.aurora.gallery.data.Thumb
 import app.aurora.gallery.data.hasAllFiles
 import app.aurora.gallery.data.loadThumbnail
@@ -107,6 +108,23 @@ fun ViewerScreen(actions: Actions, initial: List<MediaItem>, start: Int) {
     var playing by remember { mutableStateOf(false) }
     var rotation by remember(item.id) { mutableIntStateOf(0) }
     var mirrored by remember(item.id) { mutableStateOf(false) }
+    var flipped by remember(item.id) { mutableStateOf(false) }
+    var bright by remember { mutableStateOf(false) }
+    var sideways by remember { mutableStateOf(false) }
+    var comparing by remember { mutableStateOf(false) }
+    var jumping by remember { mutableStateOf(false) }
+    var converting by remember { mutableStateOf(false) }
+
+    DisposableEffect(bright) {
+        val before = activity.window.attributes.screenBrightness
+        if (bright) activity.window.attributes = activity.window.attributes.apply { screenBrightness = 1f }
+        onDispose { if (bright) activity.window.attributes = activity.window.attributes.apply { screenBrightness = before } }
+    }
+    DisposableEffect(sideways) {
+        val before = activity.requestedOrientation
+        if (sideways) activity.requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        onDispose { if (sideways) activity.requestedOrientation = before }
+    }
 
     LaunchedEffect(item.id) { session.prefs.recordView(item.id) }
     SystemBars(activity, !chrome || slideshow || playing)
@@ -128,8 +146,15 @@ fun ViewerScreen(actions: Actions, initial: List<MediaItem>, start: Int) {
                 onClose = { playing = false },
                 onPrevious = videoFrom(index, -1)?.let { i -> { scope.launch { pager.scrollToPage(i) }; Unit } },
                 onNext = videoFrom(index, 1)?.let { i -> { scope.launch { pager.scrollToPage(i) }; Unit } },
+                playlist = items.filter { it.isVideo },
+                onSelect = { chosen -> scope.launch { pager.scrollToPage(items.indexOf(chosen).coerceAtLeast(0)) } },
             )
         }
+        return
+    }
+
+    if (comparing) {
+        Compare(actions, item, items.getOrNull(pager.currentPage + 1) ?: items[(pager.currentPage - 1).coerceAtLeast(0)]) { comparing = false }
         return
     }
 
@@ -145,7 +170,7 @@ fun ViewerScreen(actions: Actions, initial: List<MediaItem>, start: Int) {
                     rotationZ = turned.toFloat()
                     val fit = if (turned % 180 != 0) ratio else 1f
                     scaleX = fit * if (mirrored && shown.id == item.id) -1f else 1f
-                    scaleY = fit
+                    scaleY = fit * if (flipped && shown.id == item.id) -1f else 1f
                 }
                 if (shown.isVideo) Box(transform.clickable { chrome = !chrome }, Alignment.Center) {
                     AsyncImage(Thumb(shown, 1024), shown.name, session.imageLoader, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
@@ -179,7 +204,21 @@ fun ViewerScreen(actions: Actions, initial: List<MediaItem>, start: Int) {
                         fun entry(label: String, run: () -> Unit) = DropdownMenuItem({ Text(label) }, { menu = false; run() })
                         entry("Details") { info = true }
                         entry("Mirror view") { mirrored = !mirrored }
+                        entry("Flip upside down") { flipped = !flipped }
                         entry("Touch lock") { locked = true }
+                        entry(if (bright) "Normal brightness" else "Full brightness") { bright = !bright }
+                        entry(if (sideways) "Screen: normal" else "Screen: sideways") { sideways = !sideways }
+                        if (!item.isVideo && items.size > 1) entry("Compare with next") { comparing = true }
+                        if (items.size > 1) entry("Go to number") { jumping = true }
+                        if (items.size > 1) entry("Random") { scope.launch { pager.scrollToPage(items.indices.random()) } }
+                        entry("Go to album") {
+                            state.pop()
+                            state.push(Screen.AlbumView(item.bucketId, item.bucketName))
+                        }
+                        entry("Copy file name") {
+                            activity.getSystemService(android.content.ClipboardManager::class.java)
+                                .setPrimaryClip(android.content.ClipData.newPlainText("File name", item.name))
+                        }
                         entry("Share without location") { scope.launch { actions.share(listOf(item), true) } }
                         entry("Open with another app") {
                             activity.open(Intent(Intent.ACTION_VIEW).setDataAndType(Uri.parse(item.uri), item.mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
@@ -189,6 +228,7 @@ fun ViewerScreen(actions: Actions, initial: List<MediaItem>, start: Int) {
                         }
                         if (session.primary) {
                             entry("Rename") { actions.ask = Ask.Rename(item) }
+                            if (!item.isVideo && !item.isGif) entry("Save as another format or size") { converting = true }
                             entry("Move") { actions.ask = Ask.Transfer(listOf(item), true) }
                             entry("Copy") { actions.ask = Ask.Transfer(listOf(item), false) }
                             if (state.security.hasPin) entry("Add to private vault") { actions.ask = Ask.ToVault(listOf(item)) }
@@ -196,7 +236,7 @@ fun ViewerScreen(actions: Actions, initial: List<MediaItem>, start: Int) {
                                 session.prefs.setCover(item.bucketId, item.id)
                                 session.refreshView()
                             }
-                            if (hasAllFiles && item.path.isNotEmpty()) entry("Show in file panels") { state.push(Screen.Files(java.io.File(item.path).parentFile)) }
+                            if (hasAllFiles && item.path.isNotEmpty()) entry("Show in dual gallery") { state.push(Screen.Files(java.io.File(item.path).parentFile)) }
                         }
                     }
                 }
@@ -230,6 +270,86 @@ fun ViewerScreen(actions: Actions, initial: List<MediaItem>, start: Int) {
         ) { Icon(Icons.Rounded.Lock, null, tint = MaterialTheme.colorScheme.onPrimary) }
     }
     if (info) InfoSheet(actions, item) { info = false }
+    if (jumping) TextEntry("Go to number (1 to ${items.size})", "${pager.currentPage + 1}", "Go", { jumping = false }) { text ->
+        jumping = false
+        text.trim().toIntOrNull()?.let { n -> scope.launch { pager.scrollToPage((n - 1).coerceIn(0, items.lastIndex)) } }
+    }
+    if (converting) ConvertDialog(actions, item) { converting = false }
+}
+
+/** Two photos at once, each zoomed on its own. */
+@Composable
+private fun Compare(actions: Actions, first: MediaItem, second: MediaItem, onClose: () -> Unit) {
+    BackHandler { onClose() }
+    Box(Modifier.fillMaxSize().background(Color.Black).systemBarsPadding()) {
+        Column(Modifier.fillMaxSize()) {
+            for (photo in listOf(first, second)) Box(Modifier.weight(1f).fillMaxWidth().padding(2.dp)) {
+                ZoomableAsyncImage(Uri.parse(photo.uri), photo.name, actions.session.imageLoader, Modifier.fillMaxSize())
+                Text(
+                    "${photo.name} · ${formatSize(photo.size)}" + if (photo.width > 0) " · ${photo.width}×${photo.height}" else "",
+                    color = Color.White, style = MaterialTheme.typography.labelSmall, maxLines = 1,
+                    modifier = Modifier.align(Alignment.BottomStart).background(Color.Black.copy(alpha = 0.6f)).padding(4.dp),
+                )
+            }
+        }
+        IconButton(onClose, Modifier.align(Alignment.TopEnd)) { Icon(Icons.Rounded.Close, "Stop comparing", tint = Color.White) }
+    }
+}
+
+private val FORMATS = listOf("JPEG" to Bitmap.CompressFormat.JPEG, "PNG" to Bitmap.CompressFormat.PNG, "WebP" to Bitmap.CompressFormat.WEBP_LOSSY)
+private val SIZES = listOf("Full size" to 0, "2048 px" to 2048, "1080 px" to 1080)
+
+@Composable
+private fun ConvertDialog(actions: Actions, item: MediaItem, onClose: () -> Unit) {
+    val activity = actions.activity
+    var format by remember { mutableIntStateOf(0) }
+    var size by remember { mutableIntStateOf(0) }
+    var busy by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    AlertDialog(
+        onDismissRequest = { if (!busy) onClose() },
+        title = { Text("Save a copy") },
+        text = {
+            Column {
+                Text("The original is not changed. The copy has no location or camera details. It goes to Pictures/Aurora Edits.")
+                Row { FORMATS.forEachIndexed { i, f -> FilterChip(format == i, { format = i }, { Text(f.first) }, Modifier.padding(end = 6.dp)) } }
+                Row { SIZES.forEachIndexed { i, s -> FilterChip(size == i, { size = i }, { Text(s.first) }, Modifier.padding(end = 6.dp)) } }
+                if (busy) Loader(Modifier.align(Alignment.CenterHorizontally))
+            }
+        },
+        confirmButton = {
+            TextButton({
+                busy = true
+                scope.launch {
+                    val saved = withContext(Dispatchers.IO) { runCatching { convert(activity, item, FORMATS[format].second, SIZES[size].second) }.isSuccess }
+                    activity.toast(if (saved) "Copy saved" else "Could not save the copy. The picture may be too large.")
+                    onClose()
+                }
+            }, enabled = !busy) { Text("Save") }
+        },
+        dismissButton = { TextButton(onClose, enabled = !busy) { Text("Cancel") } },
+    )
+}
+
+private fun convert(activity: MainActivity, item: MediaItem, format: Bitmap.CompressFormat, longest: Int) {
+    val source = android.graphics.ImageDecoder.createSource(activity.contentResolver, Uri.parse(item.uri))
+    val bitmap = android.graphics.ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+        decoder.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE
+        val side = maxOf(info.size.width, info.size.height)
+        if (longest in 1 until side) decoder.setTargetSize(
+            (info.size.width.toLong() * longest / side).toInt().coerceAtLeast(1),
+            (info.size.height.toLong() * longest / side).toInt().coerceAtLeast(1),
+        )
+    }
+    val (extension, mime) = when (format) {
+        Bitmap.CompressFormat.PNG -> "png" to "image/png"
+        Bitmap.CompressFormat.JPEG -> "jpg" to "image/jpeg"
+        else -> "webp" to "image/webp"
+    }
+    val name = item.name.substringBeforeLast('.') + (if (longest > 0) "_${longest}px" else "_copy") + ".$extension"
+    MediaJobs.insertCopy(activity, name, mime, "Pictures/Aurora Edits/", System.currentTimeMillis()) {
+        check(bitmap.compress(format, 95, it)) { "Could not encode" }
+    }
 }
 
 private fun Modifier.pointerHold(onHold: () -> Unit): Modifier =

@@ -133,7 +133,7 @@ class Session(
         /** The only place a profile is turned into data access. */
         fun open(context: Context, profile: Profile, security: SecurityStore): Session = when (profile) {
             Profile.PRIMARY -> Session(context, profile, MediaStoreSource(context), Prefs(context, "primary"))
-            Profile.DECOY -> Session(context, profile, FolderSource(context, security.decoyFolder!!), Prefs(context, "decoy"))
+            Profile.DECOY -> Session(context, profile, FolderSource(context, security.decoyFolders), Prefs(context, "decoy"))
         }
     }
 }

@@ -20,6 +20,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import kotlinx.coroutines.flow.first
 import app.aurora.gallery.MainActivity
 import app.aurora.gallery.core.PinRules
 import app.aurora.gallery.core.Profile
@@ -72,6 +75,7 @@ fun PinPad(
     error: String = "",
     busy: Boolean = false,
     onBiometric: (() -> Unit)? = null,
+    autoSubmit: Int = 0,
     onDone: (String) -> Unit,
 ) {
     var pin by remember(title) { mutableStateOf("") }
@@ -97,6 +101,11 @@ fun PinPad(
                             "del" -> IconButton({ pin = pin.dropLast(1) }) { Icon(Icons.AutoMirrored.Rounded.Backspace, "Delete digit") }
                             else -> Panel(Modifier.fillMaxSize().clip(shape).clickable(enabled = !busy) {
                                 if (pin.length < PinRules.MAX) pin += key
+                                if (autoSubmit >= PinRules.MIN && pin.length == autoSubmit) {
+                                    val entered = pin
+                                    pin = ""
+                                    onDone(entered)
+                                }
                             }) {
                                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                     Text(key, style = MaterialTheme.typography.titleLarge)
@@ -136,10 +145,15 @@ private fun LockScreen() {
             waiting = security.waitMs()
         }
     }
-    val useBiometric = if (security.biometricUnlock && !security.hasDecoy && activity.canUseBiometric) {
+    val useBiometric = if (security.biometricUnlock && activity.canUseBiometric) {
         { activity.biometric("Unlock gallery") { state.unlock(Profile.PRIMARY) } }
     } else null
-    LaunchedEffect(Unit) { useBiometric?.invoke() }
+    // Asked once, as soon as the app is really in front. A prompt shown earlier would be dropped.
+    val owner = LocalLifecycleOwner.current
+    LaunchedEffect(Unit) {
+        owner.lifecycle.currentStateFlow.first { it.isAtLeast(Lifecycle.State.RESUMED) }
+        useBiometric?.invoke()
+    }
 
     if (recovering) {
         RecoveryScreen { recovering = false }
@@ -156,6 +170,7 @@ private fun LockScreen() {
             error = if (waiting > 0) "Too many attempts. Wait ${waitText(waiting)}." else error,
             busy = busy,
             onBiometric = useBiometric,
+            autoSubmit = security.autoSubmitLength,
         ) { pin ->
             busy = true
             scope.launch {

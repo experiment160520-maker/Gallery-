@@ -104,6 +104,7 @@ fun MainScreen(session: Session) {
                 val key = when (screen) {
                     is Screen.AlbumView -> "album:${screen.bucketId}"
                     Screen.Videos, Screen.Favorites, Screen.Recent, Screen.Settings -> screen.toString()
+                    is Screen.Files -> "dual"
                     else -> null
                 }
                 if (key == null) ScreenContent(actions, library, screen)
@@ -146,7 +147,7 @@ private fun ScreenContent(actions: Actions, library: Library, screen: Screen) {
         Screen.Security -> if (primary) SecurityScreen(actions)
         Screen.Decoy -> if (primary) DecoyScreen(actions)
         Screen.VaultHome -> if (primary) VaultScreen(actions)
-        is Screen.Files -> if (primary) DualPanelScreen(actions, screen.start)
+        is Screen.Files -> if (primary) DualGalleryScreen(actions, screen.start)
         Screen.Trash -> if (primary) TrashScreen(actions)
         Screen.Duplicates -> if (primary) DuplicatesScreen(actions, library)
         Screen.Storage -> if (primary) StorageScreen(actions, library)
@@ -208,8 +209,8 @@ private fun Home(actions: Actions, library: Library) {
     val state = actions.activity.state
     val session = actions.session
     val layout = session.prefs.layout.value
-    val tabs = if (layout == "cinema") listOf(Tab.HOME, Tab.PHOTOS, Tab.ALBUMS, Tab.FAVORITES, Tab.MORE)
-    else listOf(Tab.PHOTOS, Tab.ALBUMS, Tab.VIDEOS, Tab.FAVORITES, Tab.MORE)
+    val tabs = if (layout == "cinema") listOf(Tab.ALBUMS, Tab.HOME, Tab.PHOTOS, Tab.FAVORITES, Tab.MORE)
+    else listOf(Tab.ALBUMS, Tab.PHOTOS, Tab.VIDEOS, Tab.FAVORITES, Tab.MORE)
     var tabName by rememberSaveable(layout) { mutableStateOf(tabs.first().name) }
     val tab = tabs.firstOrNull { it.name == tabName } ?: tabs.first()
     val select: (Tab) -> Unit = {
@@ -235,7 +236,7 @@ private fun Home(actions: Actions, library: Library) {
         "explorer" -> Row(Modifier.fillMaxSize().systemBarsPadding()) {
             NavigationRail(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = LocalLook.current.theme.surfaceAlpha)) {
                 for (t in tabs) NavigationRailItem(tab == t, { select(t) }, { NavIcon(t) }, label = { Text(t.title) })
-                if (session.primary) NavigationRailItem(false, { state.push(Screen.Files()) }, { Icon(icon(Glyph.FILES, LocalLook.current.theme.icons), null) }, label = { Text("Files") })
+                if (session.primary) NavigationRailItem(false, { state.push(Screen.Files()) }, { Icon(icon(Glyph.FILES, LocalLook.current.theme.icons), null) }, label = { Text("Dual") })
             }
             Column(Modifier.weight(1f)) {
                 TopRow(actions, tab.title)
@@ -438,7 +439,7 @@ private fun AlbumCard(actions: Actions, album: Album, modifier: Modifier = Modif
                 menu = false
                 actions.activity.toast("${album.relativePath.ifEmpty { album.name }} — ${album.count} items, ${formatSize(album.size)}")
             })
-            if (actions.session.primary && hasAllFiles && album.cover.path.isNotEmpty()) DropdownMenuItem({ Text("Open in file panels") }, {
+            if (actions.session.primary && hasAllFiles && album.cover.path.isNotEmpty()) DropdownMenuItem({ Text("Open in dual gallery") }, {
                 menu = false
                 state.push(Screen.Files(java.io.File(album.cover.path).parentFile))
             })
@@ -503,7 +504,7 @@ private fun MoreMenu(actions: Actions) {
         Entry("Videos", "All videos", Icons.Rounded.Movie, Screen.Videos)
         if (primary) {
             Entry("Private vault", "Encrypted photos and videos", Icons.Rounded.EnhancedEncryption, Screen.VaultHome)
-            Entry("File panels", "Two folders side by side: move and copy", Icons.Rounded.VerticalSplit, Screen.Files())
+            Entry("Dual gallery", "Two galleries at once: move and copy between them", Icons.Rounded.VerticalSplit, Screen.Files())
             Entry("Trash", "Restore or permanently delete", Icons.Rounded.DeleteOutline, Screen.Trash)
             Entry("Duplicate and similar photos", "Find, inspect, then decide", Icons.Rounded.FileCopy, Screen.Duplicates)
             Entry("Storage", "What is using your space", Icons.Rounded.PieChart, Screen.Storage)

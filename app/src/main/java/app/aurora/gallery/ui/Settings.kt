@@ -253,9 +253,9 @@ fun SecurityScreen(actions: Actions) = Scroll("Security", actions) {
                 ) { security.setAppLock(it); changed++ }
                 Toggle(
                     "Unlock with fingerprint",
-                    if (security.hasDecoy) "Off while a decoy exists, because a fingerprint always opens the main gallery."
+                    if (security.hasDecoy) "A fingerprint always opens your MAIN gallery, never the decoy. Someone could make you touch the sensor."
                     else "Anyone whose fingerprint is on this phone can open the main gallery.",
-                    security.biometricUnlock, enabled = activity.canUseBiometric && !security.hasDecoy,
+                    security.biometricUnlock, enabled = activity.canUseBiometric,
                 ) { security.setBiometricUnlock(it); changed++ }
                 Choice("Lock after leaving the app", listOf(0 to "Immediately", 30 to "30 s", 120 to "2 min", 600 to "10 min"), prefs.lockAfterSeconds.value) { prefs.lockAfterSeconds.value = it }
             }
@@ -263,7 +263,7 @@ fun SecurityScreen(actions: Actions) = Scroll("Security", actions) {
         Section("Decoy gallery") {
             Link(
                 if (security.hasDecoy) "Decoy gallery is on" else "Set up a decoy gallery",
-                "A second PIN that shows only one folder you choose",
+                "A second PIN that shows only the folders you choose",
             ) { if (security.hasPin) activity.state.push(Screen.Decoy) else activity.toast("Create a main PIN first") }
         }
         Section("Access to your files") {
@@ -355,28 +355,35 @@ fun DecoyScreen(actions: Actions) = Scroll("Decoy gallery", actions) {
     val scope = rememberCoroutineScope()
     var step by remember { mutableIntStateOf(if (security.hasDecoy) 6 else 0) }
     var pin by remember { mutableStateOf("") }
-    var folder by remember { mutableStateOf<Uri?>(null) }
+    var folders by remember { mutableStateOf(security.decoyFolders) }
+    var editing by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
-    val count by produceState<Int?>(null, folder) {
+    val count by produceState<Int?>(null, folders) {
         value = null
-        val chosen = folder ?: return@produceState
+        if (folders.isEmpty()) return@produceState
+        val chosen = folders
         value = withContext(Dispatchers.IO) {
             var n = 0
             FolderSource(activity, chosen).load(false) { n = it.size }
             n
         }
     }
+    fun name(folder: Uri) = Uri.decode(folder.lastPathSegment.orEmpty()).substringAfter(':').ifEmpty { "Storage" }
     Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         when (step) {
             0 -> {
-                Text("A second PIN opens a normal-looking gallery that contains only the folder you choose. It is read-only: nothing in it can be deleted or changed.")
+                Text("A second PIN opens a normal-looking gallery that contains only the folders you choose. It is read-only: nothing in it can be deleted or changed.")
                 Spacer(Modifier.height(10.dp))
                 Text("It hides things inside this app. It does not hide files from other apps, a computer or forensic tools. Fingerprint unlock will be switched off.")
                 Spacer(Modifier.height(16.dp))
                 ActionButton("Start", { step = 1 })
             }
-            1 -> PinPad("Create the decoy PIN", "Different from your main PIN", error) { pin = it; error = ""; step = 2 }
+            1 -> PinPad(
+                "Create the decoy PIN",
+                if (security.primaryLength > 0) "${security.primaryLength} digits, different from your main PIN" else "Different from your main PIN",
+                error,
+            ) { pin = it; error = ""; step = 2 }
             2 -> PinPad("Repeat the decoy PIN") { again ->
                 if (again == pin && PinRules.isValid(again)) step = 3
                 else {
@@ -385,32 +392,47 @@ fun DecoyScreen(actions: Actions) = Scroll("Decoy gallery", actions) {
                 }
             }
             3 -> {
-                Text("Choose the only folder the decoy gallery may show. Its subfolders are included, so pick a folder that holds nothing private.")
-                Spacer(Modifier.height(16.dp))
-                ActionButton("Choose folder", { activity.pickFolder { folder = it; step = 4 } })
+                Text("Choose the folders the decoy gallery may show. Their subfolders are included, so pick folders that hold nothing private.")
+                Spacer(Modifier.height(12.dp))
+                for (folder in folders) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(name(folder), Modifier.weight(1f))
+                    TextButton({ folders = folders - folder }) { Text("Remove") }
+                }
+                Spacer(Modifier.height(8.dp))
+                ActionButton("Add a folder", { activity.pickFolder { if (it !in folders) folders = folders + it } })
+                if (folders.isNotEmpty()) {
+                    Spacer(Modifier.height(8.dp))
+                    ActionButton("Continue", { step = 4 })
+                }
             }
             4 -> {
                 Text("Review", style = MaterialTheme.typography.titleLarge)
-                Text("Folder: ${Uri.decode(folder?.lastPathSegment.orEmpty())}")
+                for (folder in folders) Text("Folder: ${name(folder)}")
                 Text(count?.let { "$it photos and videos will be visible" } ?: "Counting…")
                 Spacer(Modifier.height(16.dp))
                 Text(error, color = MaterialTheme.colorScheme.error)
                 ActionButton("Save", {
-                    busy = true
-                    scope.launch {
-                        val problem = withContext(Dispatchers.Default) { security.setDecoy(pin, folder!!) }
-                        busy = false
-                        if (problem == null) {
-                            pin = ""
-                            error = ""
-                            step = 5
-                        } else {
-                            error = problem
-                            step = 1
+                    if (editing) {
+                        security.setDecoyFolders(folders)
+                        editing = false
+                        step = 6
+                    } else {
+                        busy = true
+                        scope.launch {
+                            val problem = withContext(Dispatchers.Default) { security.setDecoy(pin, folders) }
+                            busy = false
+                            if (problem == null) {
+                                pin = ""
+                                error = ""
+                                step = 5
+                            } else {
+                                error = problem
+                                step = 1
+                            }
                         }
                     }
                 }, enabled = !busy && count != null)
-                TextButton({ step = 3 }) { Text("Choose a different folder") }
+                TextButton({ step = 3 }) { Text("Add or remove folders") }
             }
             5 -> PinPad("Test: enter the decoy PIN", error = error, busy = busy) { entered ->
                 busy = true
@@ -428,7 +450,9 @@ fun DecoyScreen(actions: Actions) = Scroll("Decoy gallery", actions) {
                 Text("Lock the app and enter the decoy PIN to see it. Its favorites and settings are completely separate from yours.")
                 Spacer(Modifier.height(16.dp))
                 ActionButton("Lock now and try it", { activity.state.lock() })
-                TextButton({ step = 1 }) { Text("Change PIN or folder") }
+                for (folder in folders) Text("Shows: ${name(folder)}")
+                TextButton({ editing = true; step = 3 }) { Text("Add or remove folders") }
+                TextButton({ editing = false; step = 1 }) { Text("Change decoy PIN") }
                 TextButton({
                     security.disableDecoy()
                     activity.toast("Decoy gallery turned off. No files were changed.")

@@ -57,7 +57,8 @@ class UiTest {
     private fun enterPin(title: String, pin: String) {
         find(By.text(title))
         for (digit in pin) find(By.text(digit.toString())).click()
-        tap("OK")
+        // The lock screen opens by itself once the last digit of the right length is in.
+        if (title != "Gallery locked") tap("OK")
     }
 
     private fun launch() {
@@ -100,6 +101,7 @@ class UiTest {
         val colors = listOf(0xFF1B4F72, 0xFF117A65, 0xFF922B21, 0xFF6C3483, 0xFFB9770E, 0xFF1F618D).map { it.toInt() }
         for (i in 1..12) picture("SECRET_holiday_$i", "DCIM/Camera/", colors[i % 6], colors[(i + 2) % 6], i)
         for (i in 1..6) picture("public_flower_$i", "Pictures/DecoyFolder/", colors[(i + 3) % 6], colors[i % 6], i * 3)
+        for (i in 1..2) picture("public_tree_$i", "Pictures/DecoyTwo/", colors[i % 6], colors[(i + 4) % 6], i * 5)
 
         // Added by the test itself so the player step does not depend on the emulator's media scanner.
         MediaJobs.insertCopy(context, "ui_clip.mp4", "video/mp4", "Movies/", System.currentTimeMillis()) { out ->
@@ -114,6 +116,9 @@ class UiTest {
         enterPin("Create a PIN", "246810")
         enterPin("Repeat the PIN", "246810")
         find(By.text("I have written it down"), 30_000).click()
+        find(By.desc(Pattern.compile("Album .*")), 20_000)
+        shot("02_albums_first")
+        tap("Photos")
         find(By.desc(Pattern.compile("Photo .*")), 20_000)
         shot("02_classic_aurora")
 
@@ -146,16 +151,37 @@ class UiTest {
         Thread.sleep(1500)
         if (device.findObject(By.desc("Pause")) == null) device.click(device.displayWidth / 2, device.displayHeight / 3)
         shot("06_video_player")
+        tapDesc("More video options")
+        find(By.text("Jump to time"))
+        shot("06_video_options")
+        device.pressBack()
+        Thread.sleep(800)
         device.pressBack()
         device.wait(Until.hasObject(By.desc("Rotate view")), 5000)
         device.pressBack()
 
-        // Dual panel.
+        // Dual gallery: copy the camera album into a new album made in the second panel.
         tap("More")
-        tap("File panels")
-        find(By.text("Copy →"))
-        shot("07_dual_panel")
-        device.pressBack()
+        tap("Dual gallery")
+        find(By.desc("Change panel layout"))
+        shot("07_dual_albums")
+        device.findObjects(By.desc("New album here")).maxBy { it.visibleBounds.top }.click()
+        find(By.clazz("android.widget.EditText")).text = "DualCopy"
+        tap("Create")
+        find(By.desc("Album Camera")).click()
+        tapDesc("Select all in this panel")
+        find(By.text("12 selected"))
+        shot("07_dual_selected")
+        tap("Copy ↓")
+        tap("Yes")
+        val copied = java.io.File("/sdcard/Pictures/DualCopy")
+        val end = System.currentTimeMillis() + 60_000
+        while (System.currentTimeMillis() < end && (copied.list()?.count { it.startsWith("SECRET") } ?: 0) < 12) Thread.sleep(500)
+        assertEquals("Every selected photo is copied", 12, copied.list()?.count { it.startsWith("SECRET") })
+        assertEquals("Copying leaves the originals", 12, java.io.File("/sdcard/DCIM/Camera").list()?.count { it.startsWith("SECRET") })
+        Thread.sleep(2000)
+        shot("07_dual_copied")
+        tapDesc("Back")
 
         // Decoy setup through the real system folder picker.
         tap("Settings")
@@ -164,31 +190,36 @@ class UiTest {
         tap("Start")
         enterPin("Create the decoy PIN", "135790")
         enterPin("Repeat the decoy PIN", "135790")
-        tap("Choose folder")
-        pickDecoyFolder()
+        tap("Add a folder")
+        pickDecoyFolder("DecoyFolder")
+        tap("Add a folder")
+        pickDecoyFolder("DecoyTwo")
+        tap("Continue")
         find(By.text("Review"), 20_000)
-        find(By.text("6 photos and videos will be visible"), 30_000)
+        find(By.text("8 photos and videos will be visible"), 30_000)
         shot("08_decoy_review")
         tap("Save")
         enterPin("Test: enter the decoy PIN", "135790")
         find(By.text("The decoy gallery is on"), 30_000)
         tap("Lock now and try it")
 
-        // The decoy PIN shows only the chosen folder.
+        // The decoy PIN shows only the chosen folders.
         enterPin("Gallery locked", "135790")
+        find(By.desc("Album DecoyFolder"), 30_000)
+        find(By.desc("Album DecoyTwo"))
+        assertNull(device.findObject(By.desc("Album Camera")))
+        assertNull(device.findObject(By.desc("Album DualCopy")))
+        tap("Photos")
         find(By.desc("Photo public_flower_1.jpg"), 30_000)
         shot("09_decoy_gallery")
         assertNull("A private photo is visible in the decoy gallery", device.findObject(By.desc(Pattern.compile(".*SECRET.*"))))
-        tap("Albums")
-        find(By.desc("Album DecoyFolder"))
-        assertNull(device.findObject(By.desc("Album Camera")))
         tap("More")
         find(By.text("Themes and layout"))
-        for (hidden in listOf("Private vault", "File panels", "Trash", "Storage")) {
+        for (hidden in listOf("Private vault", "Dual gallery", "Trash", "Storage")) {
             assertNull("$hidden must not exist in the decoy gallery", device.findObject(By.text(hidden)))
         }
         tapDesc("Search")
-        find(By.text("6 results"))
+        find(By.text("8 results"))
         device.pressBack()
         tapDesc("Lock now")
 
@@ -196,6 +227,8 @@ class UiTest {
         enterPin("Gallery locked", "000000")
         find(By.text("Wrong PIN"), 20_000)
         enterPin("Gallery locked", "246810")
+        find(By.desc(Pattern.compile("Album .*")), 30_000)
+        tap("Photos")
         find(By.desc(Pattern.compile(".*SECRET.*")), 30_000)
 
         // Vault.
@@ -210,7 +243,7 @@ class UiTest {
 
         // Every theme, then every layout.
         context.getSharedPreferences("security", 0).edit().putBoolean("lock.app", true).commit()
-        for (theme in listOf("obsidian", "ocean", "cyber", "sakura", "forest", "sunset", "glass")) {
+        for (theme in listOf("obsidian", "ocean", "cyber", "sakura", "forest", "sunset", "glass", "galaxy", "rain", "lava", "snow", "matrix", "fireworks")) {
             setting("primary") { putString("theme", theme) }
             restart()
             shot("theme_$theme")
@@ -229,14 +262,14 @@ class UiTest {
         }
         launch()
         enterPin("Gallery locked", "246810")
-        device.wait(Until.hasObject(By.desc(Pattern.compile("(Photo|Video|Latest item).*"))), 20_000)
+        device.wait(Until.hasObject(By.desc(Pattern.compile("(Photo|Video|Latest item|Album).*"))), 20_000)
     }
 
-    private fun pickDecoyFolder() {
+    private fun pickDecoyFolder(folder: String) {
         val use = Pattern.compile("(?i)use this folder")
         device.wait(Until.hasObject(By.text(use)), 15_000)
         // Open Pictures, then the test folder. The picker may start in different places.
-        for (name in listOf("Pictures", "DecoyFolder")) {
+        for (name in listOf("Pictures", folder)) {
             var target = device.wait(Until.findObject(By.text(name)), 4000)
             if (target == null && name == "Pictures") {
                 device.findObject(By.desc(Pattern.compile("(?i)show roots")))?.click()

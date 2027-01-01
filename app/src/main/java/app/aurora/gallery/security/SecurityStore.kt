@@ -92,8 +92,13 @@ class SecurityStore(private val context: Context, fileName: String = "security")
     private fun b64(data: ByteArray) = Base64.encodeToString(data, Base64.NO_WRAP)
 
     val hasPin get() = prefs.contains(PRIMARY)
-    val hasDecoy get() = prefs.contains(DECOY) && decoyFolder != null
-    val decoyFolder: Uri? get() = prefs.getString(DECOY_URI, null)?.let { Uri.parse(it) }
+    val hasDecoy get() = prefs.contains(DECOY) && decoyFolders.isNotEmpty()
+    val decoyFolders: List<Uri> get() = prefs.getString(DECOY_URI, null)?.split('\n')?.filter { it.isNotEmpty() }?.map { Uri.parse(it) }.orEmpty()
+
+    /** Digits in each PIN, or 0 if not known yet. Used to unlock as soon as the last digit is typed. */
+    val primaryLength get() = prefs.getInt(PRIMARY_LENGTH, 0)
+    val decoyLength get() = prefs.getInt(DECOY_LENGTH, 0)
+    val autoSubmitLength get() = maxOf(primaryLength, if (hasDecoy) decoyLength else 0)
     val appLock get() = hasPin && (prefs.getBoolean(APP_LOCK, true) || hasDecoy)
     val biometricUnlock get() = hasPin && prefs.getBoolean(BIOMETRIC, false)
     val vaultBiometric get() = prefs.contains(VAULT_BIO)
@@ -136,7 +141,11 @@ class SecurityStore(private val context: Context, fileName: String = "security")
     /** The decoy PIN does not reset the counter, or it could be used to keep guessing the main PIN. */
     fun unlock(pin: String): Attempt = outcome(limited<Profile>(clears = { it == Profile.PRIMARY }) {
         gate.match(pin, record(PRIMARY), if (hasDecoy) record(DECOY) else null)
-    }) { Attempt.Success(it) }
+    }) {
+        val key = if (it == Profile.PRIMARY) PRIMARY_LENGTH else DECOY_LENGTH
+        if (prefs.getInt(key, 0) != pin.length) prefs.edit().putInt(key, pin.length).apply()
+        Attempt.Success(it)
+    }
 
     /** Creates the primary PIN and the vault key. Returns the recovery code, shown to the user once. */
     fun createPrimary(pin: String): String {
@@ -153,6 +162,7 @@ class SecurityStore(private val context: Context, fileName: String = "security")
         check(
             prefs.edit()
                 .putString(PRIMARY, hasher.create(pin).encode())
+                .putInt(PRIMARY_LENGTH, pin.length)
                 .putString(RECOVERY, hasher.create(code).encode())
                 .putString(VAULT_PIN, b64(Keystore.seal(VaultCrypto.wrapWithSecret(pin, master))))
                 .putString(VAULT_CODE, b64(Keystore.seal(VaultCrypto.wrapWithSecret(code, master))))
@@ -185,11 +195,13 @@ class SecurityStore(private val context: Context, fileName: String = "security")
     fun changePrimary(oldPin: String, newPin: String): String? {
         if (!PinRules.isValid(newPin)) return "Use ${PinRules.MIN} to ${PinRules.MAX} digits"
         record(DECOY)?.let { if (hasher.verify(newPin, it)) return "Choose a different PIN" }
+        if (hasDecoy && decoyLength > 0 && newPin.length != decoyLength) return "Use $decoyLength digits, the same as your decoy PIN"
         val (master, wait) = vaultKey(oldPin)
         if (master == null) return if (wait > 0) "Too many attempts. Try later." else "Current PIN is wrong"
         check(
             prefs.edit()
                 .putString(PRIMARY, hasher.create(newPin).encode())
+                .putInt(PRIMARY_LENGTH, newPin.length)
                 .putString(VAULT_PIN, b64(Keystore.seal(VaultCrypto.wrapWithSecret(newPin, master))))
                 .commit()
         )
@@ -213,23 +225,39 @@ class SecurityStore(private val context: Context, fileName: String = "security")
         }) { Attempt.Success(Profile.PRIMARY) }
     }
 
-    fun setDecoy(pin: String, folder: Uri): String? {
+    fun setDecoy(pin: String, folder: Uri): String? = setDecoy(pin, listOf(folder))
+
+    fun setDecoy(pin: String, folders: List<Uri>): String? {
         if (!hasPin) return "Set the main PIN first"
         if (!PinRules.isValid(pin)) return "Use ${PinRules.MIN} to ${PinRules.MAX} digits"
+        if (folders.isEmpty()) return "Choose at least one folder"
         if (hasher.verify(pin, record(PRIMARY)!!)) return "Choose a different PIN"
-        prefs.edit().putString(DECOY, hasher.create(pin).encode()).putString(DECOY_URI, folder.toString()).commit()
-        // Fingerprint unlock always opens the main gallery, so it is turned off with a decoy.
+        if (primaryLength > 0 && pin.length != primaryLength) return "Use $primaryLength digits, the same as your main PIN"
+        prefs.edit().putString(DECOY, hasher.create(pin).encode()).putInt(DECOY_LENGTH, pin.length).commit()
+        setDecoyFolders(folders)
+        // A fingerprint always opens the main gallery, so it is switched off until chosen again.
         setBiometricUnlock(false)
         return null
+    }
+
+    /** Replaces the folders the decoy may show and gives up access to the ones removed. */
+    fun setDecoyFolders(folders: List<Uri>) {
+        require(folders.isNotEmpty())
+        release(decoyFolders - folders.toSet())
+        prefs.edit().putString(DECOY_URI, folders.distinct().joinToString("\n")).commit()
+    }
+
+    fun release(folders: Collection<Uri>) {
+        for (folder in folders) runCatching {
+            context.contentResolver.releasePersistableUriPermission(folder, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
     }
 
     fun testDecoy(pin: String): Boolean = record(DECOY)?.let { hasher.verify(pin, it) } ?: false
 
     fun disableDecoy() {
-        decoyFolder?.let {
-            runCatching { context.contentResolver.releasePersistableUriPermission(it, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }
-        }
-        prefs.edit().remove(DECOY).remove(DECOY_URI).commit()
+        release(decoyFolders)
+        prefs.edit().remove(DECOY).remove(DECOY_URI).remove(DECOY_LENGTH).commit()
     }
 
     fun saveVaultBiometric(cipher: Cipher, master: ByteArray) {
@@ -248,6 +276,8 @@ class SecurityStore(private val context: Context, fileName: String = "security")
         const val DECOY_URI = "decoy.folder"
         const val APP_LOCK = "lock.app"
         const val BIOMETRIC = "lock.bio"
+        const val PRIMARY_LENGTH = "pin.primary.length"
+        const val DECOY_LENGTH = "pin.decoy.length"
         const val FAILS = "fail.count"
         const val UNTIL = "fail.until"
         const val BOOT = "fail.boot"

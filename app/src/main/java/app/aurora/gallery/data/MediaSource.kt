@@ -105,15 +105,17 @@ class MediaStoreSource(private val context: Context) : MediaSource {
 }
 
 /**
- * The decoy gallery. It can only read the one folder tree the owner granted through the system
+ * The decoy gallery. It can only read the folder trees the owner granted through the system
  * folder picker. It never queries MediaStore.
  */
-class FolderSource(private val context: Context, private val tree: Uri) : MediaSource {
+class FolderSource(private val context: Context, private val trees: List<Uri>) : MediaSource {
     override suspend fun load(quickFirst: Boolean, emit: (List<MediaItem>) -> Unit) {
-        emit(runCatching { read() }.getOrDefault(emptyList()))
+        // A folder that was deleted or lost access does not hide the others. Overlapping choices count once.
+        val all = trees.flatMap { tree -> runCatching { read(tree) }.getOrDefault(emptyList()) }
+        emit(all.distinctBy { it.id }.sortedByDescending { it.dateMs })
     }
 
-    private fun read(): List<MediaItem> {
+    private fun read(tree: Uri): List<MediaItem> {
         val rootId = DocumentsContract.getTreeDocumentId(tree)
         val rootName = rootId.substringAfterLast(':').substringAfterLast('/').ifBlank { "Pictures" }
         val cancel = CancellationSignal()
@@ -146,7 +148,7 @@ class FolderSource(private val context: Context, private val tree: Uri) : MediaS
                 dateMs = node.modified, modifiedMs = node.modified, width = 0, height = 0, durationMs = 0,
                 bucketId = folder.first, bucketName = folder.second, path = "", relativePath = folder.second + "/",
             )
-        }.sortedByDescending { it.dateMs }
+        }
     }
 
     override fun watch(onChange: () -> Unit): () -> Unit = {}

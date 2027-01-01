@@ -68,11 +68,13 @@ class Prefs(context: Context, name: String) {
     val keepVideoPosition = bool("videoPosition", false)
     val lockAfterSeconds = int("lockAfter", 0)
     val confirmWithBiometric = bool("confirmBio", false)
-    val allowPip = bool("allowPip", false)
+    val allowPip = bool("allowPip", true)
 
     // Video
     val videoSpeed = int("speed", 100)
     val videoRepeat = bool("repeat", false)
+    val holdSpeed = int("holdSpeed", 200)
+    val autoNext = bool("autoNext", false)
     val seekSeconds = int("seek", 10)
 
     // Slideshow
