@@ -151,6 +151,8 @@ class UiTest {
         Thread.sleep(1500)
         if (device.findObject(By.desc("Pause")) == null) device.click(device.displayWidth / 2, device.displayHeight / 3)
         shot("06_video_player")
+        // The controls hide while a video plays, so bring them back first.
+        if (!device.hasObject(By.desc("More video options"))) device.click(device.displayWidth / 2, device.displayHeight / 4)
         tapDesc("More video options")
         find(By.text("Jump to time"))
         shot("06_video_options")

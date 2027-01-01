@@ -103,6 +103,8 @@ fun VideoPlayer(
     var boost by remember { mutableIntStateOf(0) }
     var enhancer by remember { mutableStateOf<android.media.audiofx.LoudnessEnhancer?>(null) }
     var menu by remember { mutableStateOf(false) }
+    var speedMenu by remember { mutableStateOf(false) }
+    var choosingTrack by remember { mutableStateOf(false) }
     var jumping by remember { mutableStateOf(false) }
     var listing by remember { mutableStateOf(false) }
     var details by remember { mutableStateOf<List<String>?>(null) }
@@ -216,8 +218,9 @@ fun VideoPlayer(
             delay(200)
         }
     }
-    LaunchedEffect(controls, touched, isPlaying, menu) {
-        if (controls && isPlaying && !menu) {
+    // Controls stay up while one of their menus is open.
+    LaunchedEffect(controls, touched, isPlaying, menu, speedMenu, choosingTrack) {
+        if (controls && isPlaying && !menu && !speedMenu && !choosingTrack) {
             delay(4000)
             controls = false
         }
@@ -428,7 +431,6 @@ fun VideoPlayer(
                     Text(formatDuration(duration), color = Color.White)
                 }
                 Row(Modifier.horizontalScroll(rememberScrollState())) {
-                    var speedMenu by remember { mutableStateOf(false) }
                     Box {
                         TextButton({ speedMenu = true; touch() }) { Text("Speed ${prefs.videoSpeed.value / 100f}×") }
                         DropdownMenu(speedMenu, { speedMenu = false }) {
@@ -456,8 +458,8 @@ fun VideoPlayer(
                         }
                         touch()
                     }) { Text(if (loopA == null) "A-B loop" else if (loopB == null) "Set B" else "Clear A-B") }
-                    TrackMenu("Audio", tracks, C.TRACK_TYPE_AUDIO, player) { touch() }
-                    TrackMenu("Subtitles", tracks, C.TRACK_TYPE_TEXT, player) { touch() }
+                    TrackMenu("Audio", tracks, C.TRACK_TYPE_AUDIO, player) { choosingTrack = it; touch() }
+                    TrackMenu("Subtitles", tracks, C.TRACK_TYPE_TEXT, player) { choosingTrack = it; touch() }
                     if (video.factory == null && actions.session.primary) TextButton({
                         activity.pickDocument(arrayOf("*/*")) { load(it) }
                     }) { Text("Load subtitle file") }
@@ -529,7 +531,7 @@ private fun parseTime(text: String): Long? {
 }
 
 @Composable
-private fun TrackMenu(title: String, tracks: Tracks, type: Int, player: ExoPlayer, onTouch: () -> Unit) {
+private fun TrackMenu(title: String, tracks: Tracks, type: Int, player: ExoPlayer, onOpen: (Boolean) -> Unit) {
     val choices = tracks.groups.filter { it.type == type }.flatMapIndexed { g, group ->
         (0 until group.length).filter { group.isTrackSupported(it) }.map { i ->
             val format = group.getTrackFormat(i)
@@ -538,8 +540,10 @@ private fun TrackMenu(title: String, tracks: Tracks, type: Int, player: ExoPlaye
     }
     if (choices.isEmpty() || (type == C.TRACK_TYPE_AUDIO && choices.size < 2)) return
     var open by remember { mutableStateOf(false) }
+    LaunchedEffect(open) { onOpen(open) }
+    DisposableEffect(Unit) { onDispose { onOpen(false) } }
     Box {
-        TextButton({ open = true; onTouch() }) { Text(title) }
+        TextButton({ open = true }) { Text(title) }
         DropdownMenu(open, { open = false }) {
             if (type == C.TRACK_TYPE_TEXT) DropdownMenuItem({ Text("Off") }, {
                 open = false
