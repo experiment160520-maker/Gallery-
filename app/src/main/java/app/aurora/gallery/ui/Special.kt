@@ -91,6 +91,7 @@ fun SpecialView(kind: Special, item: MediaItem, loader: ImageLoader, onClose: ()
 private fun Note(text: String) = Text(text, Modifier.padding(30.dp), color = Color.White)
 
 /** Plays the clip straight from memory, so no copy is written to disk. */
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
 private fun MotionClip(item: MediaItem) {
     val context = LocalContext.current
