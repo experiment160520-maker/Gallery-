@@ -1,5 +1,14 @@
 package app.aurora.gallery.ui
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
+import androidx.compose.foundation.background
 import android.graphics.Bitmap
 import android.graphics.Canvas as AndroidCanvas
 import android.graphics.ColorMatrix
@@ -40,6 +49,10 @@ private data class Adjust(
 )
 
 private val FILTERS = listOf("None", "Mono", "Noir", "Sepia", "Vivid", "Cool", "Warm", "Fade", "Invert")
+
+private val INKS = listOf(0xFFFF3B30.toInt(), 0xFFFFCC00.toInt(), 0xFF34C759.toInt(), 0xFF0A84FF.toInt(), 0xFFFFFFFF.toInt(), 0xFF000000.toInt())
+private val INK_NAMES = listOf("Red", "Yellow", "Green", "Blue", "White", "Black")
+private val WIDTHS = listOf(0.005f, 0.01f, 0.02f)
 
 private fun colorMatrix(a: Adjust): ColorMatrix {
     val result = ColorMatrix().apply { setSaturation(a.saturation) }
@@ -100,6 +113,11 @@ fun EditorScreen(actions: Actions, item: MediaItem) {
     var adjust by remember { mutableStateOf(Adjust()) }
     var crop by remember { mutableStateOf(Rect(0f, 0f, 1f, 1f)) }
     var tool by remember { mutableIntStateOf(0) }
+    var marks by remember { mutableStateOf(emptyList<Mark>()) }
+    var kind by remember { mutableStateOf(MarkKind.PEN) }
+    var ink by remember { mutableIntStateOf(0) }
+    var thickness by remember { mutableIntStateOf(1) }
+    var textAt by remember { mutableStateOf<Offset?>(null) }
     var saving by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
     val base by produceState<Bitmap?>(null, item.id) {
@@ -115,6 +133,7 @@ fun EditorScreen(actions: Actions, item: MediaItem) {
         val f = flip
         val a = adjust
         val c = crop
+        val drawn = marks
         scope.launch {
             val result = withContext(Dispatchers.IO) {
                 runCatching {
@@ -125,7 +144,9 @@ fun EditorScreen(actions: Actions, item: MediaItem) {
                     val h = (c.height * full.height).toInt().coerceIn(1, full.height - y)
                     val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
                     val paint = Paint(Paint.FILTER_BITMAP_FLAG).apply { colorFilter = ColorMatrixColorFilter(colorMatrix(a)) }
-                    AndroidCanvas(out).drawBitmap(full, -x.toFloat(), -y.toFloat(), paint)
+                    val canvas = AndroidCanvas(out)
+                    canvas.drawBitmap(full, -x.toFloat(), -y.toFloat(), paint)
+                    drawMarks(canvas, drawn, -x.toFloat(), -y.toFloat(), full.width.toFloat(), full.height.toFloat())
                     val png = item.mime == "image/png"
                     val name = item.name.substringBeforeLast('.') + "_edited" + if (png) ".png" else ".jpg"
                     val uri = MediaJobs.insertCopy(activity, name, if (png) "image/png" else "image/jpeg", "Pictures/Aurora Edits/", item.dateMs) {
@@ -153,7 +174,7 @@ fun EditorScreen(actions: Actions, item: MediaItem) {
     }
 
     Page("Edit", activity.state, trailing = {
-        TextButton({ quarters = 0; flip = false; adjust = Adjust(); crop = Rect(0f, 0f, 1f, 1f) }) { Text("Reset") }
+        TextButton({ quarters = 0; flip = false; adjust = Adjust(); crop = Rect(0f, 0f, 1f, 1f); marks = emptyList() }) { Text("Reset") }
         TextButton(::save, enabled = preview != null && !saving) { Text("Save copy") }
     }) {
         Box(Modifier.weight(1f).fillMaxWidth().padding(12.dp), Alignment.Center) {
@@ -165,7 +186,23 @@ fun EditorScreen(actions: Actions, item: MediaItem) {
                 val accent = MaterialTheme.colorScheme.primary
                 val image = remember(bitmap) { bitmap.asImageBitmap() }
                 Canvas(
-                    Modifier.fillMaxSize().pointerInput(bitmap, tool) {
+                    Modifier.fillMaxSize().pointerInput(bitmap, tool, kind, ink, thickness) {
+                        fun spot(at: Offset): Offset {
+                            val s = minOf(size.width / bitmap.width.toFloat(), size.height / bitmap.height.toFloat())
+                            return Offset(
+                                ((at.x - (size.width - bitmap.width * s) / 2) / (bitmap.width * s)).coerceIn(0f, 1f),
+                                ((at.y - (size.height - bitmap.height * s) / 2) / (bitmap.height * s)).coerceIn(0f, 1f),
+                            )
+                        }
+                        if (tool == 3) {
+                            if (kind == MarkKind.TEXT) detectTapGestures { textAt = spot(it) }
+                            else detectDragGestures(onDragStart = {
+                                marks = marks + Mark(kind, listOf(spot(it)), INKS[ink], WIDTHS[thickness])
+                            }) { change, _ ->
+                                change.consume()
+                                marks.lastOrNull()?.let { marks = marks.dropLast(1) + it.copy(points = it.points + spot(change.position)) }
+                            }
+                        }
                         if (tool != 0) return@pointerInput
                         var corner = 4
                         fun area(): Rect {
@@ -205,6 +242,12 @@ fun EditorScreen(actions: Actions, item: MediaItem) {
                     val left = (size.width - w) / 2
                     val top = (size.height - h) / 2
                     drawImage(image, dstOffset = IntOffset(left.toInt(), top.toInt()), dstSize = IntSize(w.toInt(), h.toInt()), colorFilter = filter)
+                    drawContext.canvas.nativeCanvas.let { native ->
+                        val saved = native.save()
+                        native.clipRect(left, top, left + w, top + h)
+                        drawMarks(native, marks, left, top, w, h)
+                        native.restoreToCount(saved)
+                    }
                     val box = Rect(left + crop.left * w, top + crop.top * h, left + crop.right * w, top + crop.bottom * h)
                     val shade = Color.Black.copy(alpha = 0.6f)
                     drawRect(shade, Offset(left, top), Size(w, box.top - top))
@@ -220,7 +263,7 @@ fun EditorScreen(actions: Actions, item: MediaItem) {
             if (saving) Loader()
         }
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly) {
-            listOf("Crop", "Adjust", "Filters").forEachIndexed { i, label -> FilterChip(tool == i, { tool = i }, { Text(label) }) }
+            listOf("Crop", "Adjust", "Filters", "Draw").forEachIndexed { i, label -> FilterChip(tool == i, { tool = i }, { Text(label) }) }
         }
         Panel(Modifier.fillMaxWidth().padding(8.dp).height(200.dp)) {
             Column(Modifier.padding(10.dp)) {
@@ -228,8 +271,8 @@ fun EditorScreen(actions: Actions, item: MediaItem) {
                     0 -> {
                         Text("Drag the corners to crop. Drag inside to move the frame.")
                         Row(Modifier.horizontalScroll(rememberScrollState())) {
-                            TextButton({ quarters = (quarters + 1) % 4; crop = Rect(0f, 0f, 1f, 1f) }) { Text("Rotate 90°") }
-                            TextButton({ flip = !flip; crop = Rect(0f, 0f, 1f, 1f) }) { Text("Flip") }
+                            TextButton({ quarters = (quarters + 1) % 4; crop = Rect(0f, 0f, 1f, 1f); marks = emptyList() }) { Text("Rotate 90°") }
+                            TextButton({ flip = !flip; crop = Rect(0f, 0f, 1f, 1f); marks = emptyList() }) { Text("Flip") }
                             for ((label, ratio) in listOf("Square" to 1f, "4:3" to 4f / 3, "16:9" to 16f / 9)) TextButton({
                                 val bitmap = preview ?: return@TextButton
                                 val image = bitmap.width.toFloat() / bitmap.height
@@ -252,6 +295,27 @@ fun EditorScreen(actions: Actions, item: MediaItem) {
                         Control("Saturation", adjust.saturation, 0f..2f) { adjust = adjust.copy(saturation = it) }
                         Control("Warmth", adjust.warmth, -40f..40f) { adjust = adjust.copy(warmth = it) }
                     }
+                    3 -> {
+                        Row(Modifier.horizontalScroll(rememberScrollState())) {
+                            for (k in MarkKind.entries) FilterChip(kind == k, { kind = k }, { Text(k.label) }, Modifier.padding(end = 6.dp))
+                        }
+                        Row(Modifier.horizontalScroll(rememberScrollState()).padding(vertical = 4.dp)) {
+                            INKS.forEachIndexed { i, color ->
+                                Box(
+                                    Modifier.padding(end = 10.dp).size(34.dp).clip(CircleShape).background(Color(color))
+                                        .border(if (ink == i) 3.dp else 1.dp, MaterialTheme.colorScheme.primary, CircleShape)
+                                        .clickable { ink = i }.semantics { contentDescription = INK_NAMES[i] },
+                                )
+                            }
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            listOf("Thin", "Medium", "Thick").forEachIndexed { i, label ->
+                                FilterChip(thickness == i, { thickness = i }, { Text(label) }, Modifier.padding(end = 6.dp))
+                            }
+                            TextButton({ marks = marks.dropLast(1) }, enabled = marks.isNotEmpty()) { Text("Undo") }
+                        }
+                        if (kind == MarkKind.TEXT) Text("Tap the picture where the text should start.", style = MaterialTheme.typography.bodySmall)
+                    }
                     else -> Row(Modifier.horizontalScroll(rememberScrollState())) {
                         FILTERS.forEachIndexed { i, name ->
                             FilterChip(adjust.filter == i, { adjust = adjust.copy(filter = i) }, { Text(name) }, Modifier.padding(end = 6.dp))
@@ -259,6 +323,12 @@ fun EditorScreen(actions: Actions, item: MediaItem) {
                     }
                 }
             }
+        }
+    }
+    textAt?.let { at ->
+        TextEntry("Text", "", "Add", { textAt = null }) {
+            marks = marks + Mark(MarkKind.TEXT, listOf(at), INKS[ink], WIDTHS[thickness], it)
+            textAt = null
         }
     }
 }

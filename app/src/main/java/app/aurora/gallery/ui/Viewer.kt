@@ -220,6 +220,7 @@ fun ViewerScreen(actions: Actions, initial: List<MediaItem>, start: Int) {
                                 .setPrimaryClip(android.content.ClipData.newPlainText("File name", item.name))
                         }
                         entry("Share without location") { scope.launch { actions.share(listOf(item), true) } }
+                        if (item.isVideo && session.primary) entry("Make GIF from the start") { actions.ask = Ask.Gif(listOf(item)) }
                         entry("Open with another app") {
                             activity.open(Intent(Intent.ACTION_VIEW).setDataAndType(Uri.parse(item.uri), item.mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
                         }

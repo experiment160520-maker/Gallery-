@@ -372,6 +372,12 @@ fun SelectionBar(actions: Actions, visible: List<MediaItem>) {
                             DropdownMenuItem({ Text("Share without location") }, { more = false; scope.launch { actions.share(items, true) } })
                             DropdownMenuItem({ Text("Tags") }, { more = false; actions.ask = Ask.Tag(items) })
                             if (items.size > 1) DropdownMenuItem({ Text("Rename all") }, { more = false; actions.ask = Ask.RenameMany(items) })
+                            if (items.size in 2..MAX_COLLAGE && items.none { it.isVideo }) {
+                                DropdownMenuItem({ Text("Make collage") }, { more = false; actions.ask = Ask.Collage(items) })
+                            }
+                            if (items.size in 2..MAX_GIF_PHOTOS && items.none { it.isVideo }) {
+                                DropdownMenuItem({ Text("Make GIF") }, { more = false; actions.ask = Ask.Gif(items) })
+                            }
                         }
                     }
                 }

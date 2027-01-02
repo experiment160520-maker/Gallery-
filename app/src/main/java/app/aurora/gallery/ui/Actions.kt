@@ -40,6 +40,8 @@ sealed interface Ask {
     data class Rename(val item: MediaItem) : Ask
     data class RenameMany(val items: List<MediaItem>) : Ask
     data class Tag(val items: List<MediaItem>) : Ask
+    data class Collage(val items: List<MediaItem>) : Ask
+    data class Gif(val items: List<MediaItem>, val startMs: Long = 0) : Ask
     data class ToVault(val items: List<MediaItem>) : Ask
     data class TrashOriginals(val items: List<MediaItem>) : Ask
 }
@@ -248,6 +250,8 @@ fun ActionDialogs(actions: Actions) {
         is Ask.Transfer -> DestinationDialog(actions, ask)
         is Ask.RenameMany -> BatchRenameDialog(ask.items, { actions.ask = null }) { actions.renameMany(ask.items, it) }
         is Ask.Tag -> TagDialog(actions, ask.items) { actions.ask = null }
+        is Ask.Collage -> CollageDialog(actions, ask.items) { actions.ask = null }
+        is Ask.Gif -> GifDialog(actions, ask.items, ask.startMs) { actions.ask = null }
         is Ask.ToVault -> VaultUnlockDialog(onDismiss = { actions.ask = null }) { vault -> actions.importToVault(ask.items, vault) }
     }
 }

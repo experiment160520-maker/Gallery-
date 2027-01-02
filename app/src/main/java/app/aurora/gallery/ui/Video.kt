@@ -2,6 +2,10 @@
 
 package app.aurora.gallery.ui
 
+import kotlinx.coroutines.ensureActive
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.draw.alpha
+import androidx.compose.foundation.Image
 import android.content.pm.ActivityInfo
 import android.graphics.Bitmap
 import android.media.AudioManager
@@ -371,6 +375,10 @@ fun VideoPlayer(
                         fun entry(label: String, run: () -> Unit) = DropdownMenuItem({ Text(label) }, { menu = false; touch(); run() })
                         if (playlist.size > 1) entry("Video list") { listing = true }
                         entry("Jump to time") { jumping = true }
+                        if (video.item != null && actions.session.primary) entry("Make GIF from here") {
+                            player.pause()
+                            actions.ask = Ask.Gif(listOf(video.item), player.currentPosition)
+                        }
                         entry(if (prefs.autoNext.value) "Play next automatically: on" else "Play next automatically: off") { prefs.autoNext.value = !prefs.autoNext.value }
                         entry("Hold speed: ${prefs.holdSpeed.value / 100f}×") {
                             prefs.holdSpeed.value = listOf(150, 200, 300).let { it[(it.indexOf(prefs.holdSpeed.value) + 1) % it.size] }
@@ -414,6 +422,10 @@ fun VideoPlayer(
             }
 
             Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Color.Black.copy(alpha = 0.6f)).navigationBarsPadding().padding(horizontal = 10.dp)) {
+                if (video.item != null && duration > 2000) PreviewStrip(actions, video.item, duration, position) {
+                    player.seekTo(it)
+                    touch()
+                }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(formatDuration(position), color = Color.White)
                     Slider(
@@ -556,6 +568,42 @@ private fun TrackMenu(title: String, tracks: Tracks, type: Int, player: ExoPlaye
                     .setOverrideForType(TrackSelectionOverride(choice.group.mediaTrackGroup, choice.index))
                     .build()
             })
+        }
+    }
+}
+
+private const val PREVIEWS = 10
+
+/** Small frames spread over the whole video. Tap one to jump there. */
+@Composable
+private fun PreviewStrip(actions: Actions, item: GalleryItem, duration: Long, position: Long, seek: (Long) -> Unit) {
+    val frames by produceState(emptyList<Bitmap>(), item.id) {
+        withContext(Dispatchers.IO) {
+            runCatching {
+                MediaMetadataRetriever().use { retriever ->
+                    actions.activity.contentResolver.openFileDescriptor(Uri.parse(item.uri), "r")!!.use { retriever.setDataSource(it.fileDescriptor) }
+                    val found = mutableListOf<Bitmap>()
+                    for (i in 0 until PREVIEWS) {
+                        ensureActive()
+                        val at = duration * i / PREVIEWS
+                        retriever.getScaledFrameAtTime(at * 1000, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, 160, 160)?.let {
+                            found += it
+                            value = found.toList()
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Row(Modifier.fillMaxWidth().height(38.dp).padding(top = 4.dp)) {
+        frames.forEachIndexed { i, frame ->
+            val at = duration * i / PREVIEWS
+            val current = position >= at && position < duration * (i + 1) / PREVIEWS
+            Image(
+                frame.asImageBitmap(), "Jump to ${formatDuration(at)}",
+                Modifier.weight(1f).fillMaxHeight().alpha(if (current) 1f else 0.55f).clickable { seek(at) },
+                contentScale = ContentScale.Crop,
+            )
         }
     }
 }
