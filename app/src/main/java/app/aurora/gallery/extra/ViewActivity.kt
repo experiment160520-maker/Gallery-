@@ -94,7 +94,10 @@ class ViewActivity : ComponentActivity() {
     @Composable
     private fun Video(uri: Uri) {
         val player = remember {
-            ExoPlayer.Builder(this).build().apply {
+            ExoPlayer.Builder(this)
+                .setAudioAttributes(androidx.media3.common.AudioAttributes.Builder().setUsage(androidx.media3.common.C.USAGE_MEDIA).build(), true)
+                .setHandleAudioBecomingNoisy(true)
+                .build().apply {
                 setMediaItem(MediaItem.fromUri(uri))
                 prepare()
                 playWhenReady = true

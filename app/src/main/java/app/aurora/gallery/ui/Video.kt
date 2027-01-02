@@ -104,6 +104,7 @@ fun VideoPlayer(
     var holding by remember { mutableStateOf(false) }
     var mirrored by remember { mutableStateOf(false) }
     var turned by remember { mutableIntStateOf(0) }
+    var sphere by remember { mutableStateOf(false) }
     var boost by remember { mutableIntStateOf(0) }
     var enhancer by remember { mutableStateOf<android.media.audiofx.LoudnessEnhancer?>(null) }
     var menu by remember { mutableStateOf(false) }
@@ -223,8 +224,9 @@ fun VideoPlayer(
         }
     }
     // Controls stay up while one of their menus is open.
-    LaunchedEffect(controls, touched, isPlaying, menu, speedMenu, choosingTrack) {
-        if (controls && isPlaying && !menu && !speedMenu && !choosingTrack) {
+    LaunchedEffect(controls, touched, isPlaying, menu, speedMenu, choosingTrack, sphere) {
+        // In the 360° view touches move the picture, so the controls stay on screen.
+        if (controls && isPlaying && !menu && !speedMenu && !choosingTrack && !sphere) {
             delay(4000)
             controls = false
         }
@@ -238,9 +240,14 @@ fun VideoPlayer(
     BackHandler { if (locked) show("Controls are locked") else onClose() }
 
     Box(Modifier.fillMaxSize().background(Color.Black).testTag("player")) {
-        AndroidView(
+        if (sphere) AndroidView(
+            factory = { (LayoutInflater.from(it).inflate(R.layout.player360, null) as PlayerView).also { view -> view.player = player } },
+            onRelease = { it.player = null },
+            modifier = Modifier.fillMaxSize(),
+        ) else AndroidView(
             factory = { (LayoutInflater.from(it).inflate(R.layout.player, null) as PlayerView).also { view -> view.player = player } },
             update = { it.resizeMode = SCALES[scaleMode].second },
+            onRelease = { it.player = null },
             modifier = Modifier.fillMaxSize().graphicsLayer {
                 rotationZ = turned.toFloat()
                 val fit = if (turned % 180 != 0) minOf(this.size.width / this.size.height, this.size.height / this.size.width) else 1f
@@ -250,7 +257,7 @@ fun VideoPlayer(
         )
         // Gesture layer: tap for controls, double-tap to seek or pause, hold for 2x,
         // swipe sideways to seek, swipe up or down for brightness (left) and volume (right).
-        Box(
+        if (!sphere) Box(
             Modifier.fillMaxSize()
                 .pointerInput(locked) {
                     detectTapGestures(
@@ -393,6 +400,10 @@ fun VideoPlayer(
                                 effect.setEnabled(to > 0)
                                 boost = to
                             }.onFailure { show("Volume boost is not available on this phone") }
+                        }
+                        entry(if (sphere) "360° view: on" else "360° view: off") {
+                            sphere = !sphere
+                            controls = true
                         }
                         entry("Reset zoom and picture") { zoom = 1f; mirrored = false; turned = 0; scaleMode = 0 }
                         if (video.item != null) entry("Share") { scope.launch { actions.share(listOf(video.item)) } }

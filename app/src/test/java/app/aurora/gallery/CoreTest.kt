@@ -313,4 +313,22 @@ class MediaTest {
         assertEquals(listOf("a.png", "b.png"), found.map { it.first.name })
         assertTrue(asked.all { it.startsWith("root/chosen") })
     }
+
+    @Test fun motionPhotoClipIsFound() {
+        val still = ByteArray(40) { 1 }
+        val clip = byteArrayOf(0, 0, 0, 24) + "ftypmp42".toByteArray() + ByteArray(12)
+        assertEquals(40, app.aurora.gallery.core.Motion.videoStart(still + clip))
+        assertEquals(-1, app.aurora.gallery.core.Motion.videoStart(ByteArray(200)))
+        // A HEIC picture starts with its own "ftyp" box, which is not a clip.
+        val heic = byteArrayOf(0, 0, 0, 24) + "ftypheic".toByteArray() + ByteArray(40)
+        assertEquals(-1, app.aurora.gallery.core.Motion.videoStart(heic))
+    }
+
+    @Test fun wideShapesAreRecognised() {
+        assertTrue(app.aurora.gallery.core.Motion.isPanorama(6000, 1500))
+        assertFalse(app.aurora.gallery.core.Motion.isPanorama(4000, 3000))
+        assertTrue(app.aurora.gallery.core.Motion.couldBeSphere(4096, 2048))
+        assertFalse(app.aurora.gallery.core.Motion.couldBeSphere(1920, 1080))
+    }
 }
+

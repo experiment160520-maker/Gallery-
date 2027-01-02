@@ -116,6 +116,11 @@ fun ViewerScreen(actions: Actions, initial: List<MediaItem>, start: Int) {
     var jumping by remember { mutableStateOf(false) }
     var converting by remember { mutableStateOf(false) }
     var widget by remember { mutableStateOf(false) }
+    var special by remember(item.id) { mutableStateOf<Special?>(null) }
+    val specials by produceState(emptyList<Special>(), item.id) {
+        value = emptyList()
+        value = withContext(Dispatchers.IO) { specialViews(activity, item) }
+    }
 
     DisposableEffect(bright) {
         val before = activity.window.attributes.screenBrightness
@@ -157,6 +162,11 @@ fun ViewerScreen(actions: Actions, initial: List<MediaItem>, start: Int) {
 
     if (comparing) {
         Compare(actions, item, items.getOrNull(pager.currentPage + 1) ?: items[(pager.currentPage - 1).coerceAtLeast(0)]) { comparing = false }
+        return
+    }
+
+    special?.let {
+        SpecialView(it, item, session.imageLoader) { special = null }
         return
     }
 
@@ -250,6 +260,9 @@ fun ViewerScreen(actions: Actions, initial: List<MediaItem>, start: Int) {
 
         AnimatedVisibility(chrome && !locked, Modifier.align(Alignment.BottomCenter), enter = fadeIn() + slideInVertically { it }, exit = fadeOut() + slideOutVertically { it }) {
             Column(Modifier.fillMaxWidth().background(Color.Black.copy(alpha = 0.55f)).navigationBarsPadding()) {
+                if (specials.isNotEmpty()) Row(Modifier.fillMaxWidth(), Arrangement.Center) {
+                    for (kind in specials) TextButton({ special = kind }) { Text(kind.button, color = Color.White) }
+                }
                 Filmstrip(actions, items, pager.currentPage) { scope.launch { pager.scrollToPage(it) } }
                 Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly) {
                     val favorite = item.id.toString() in session.prefs.favorites.value
