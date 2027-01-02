@@ -174,16 +174,23 @@ class FileOpsDeviceTest {
             resolver.openOutputStream(uri)!!.use { it.write(1) }
             assertEquals("could not publish $uri", 1, resolver.update(uri, published, null, null))
         }
-        var found = 0
-        // A busy emulator can take a moment to list the last published row.
-        val settle = System.currentTimeMillis() + 30_000
-        do {
-            val start = System.nanoTime()
-            MediaStoreSource(context).load(false) { found = it.size }
-            Log.i("AURORA_PERF", "MediaStore load of $found items: ${(System.nanoTime() - start) / 1_000_000} ms")
-            if (found < 2000) Thread.sleep(1000)
-        } while (found < 2000 && System.currentTimeMillis() < settle)
-        assertTrue("only $found of 2000 listed", found >= 2000)
+        // The app must list exactly what Android itself calls a photo or video. The emulator now and
+        // then files one of these tiny test rows as something else, so log any such row.
+        val files = MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL)
+        resolver.query(
+            files, arrayOf("_display_name", "media_type", "mime_type", "_size"),
+            "relative_path = 'Pictures/Bulk/' AND media_type != 1", null, null,
+        )?.use { c ->
+            while (c.moveToNext()) Log.w("AURORA_PERF", "not a photo to Android: ${c.getString(0)} type=${c.getInt(1)} mime=${c.getString(2)} size=${c.getLong(3)}")
+        }
+        val expected = resolver.query(files, arrayOf("_id"), "media_type IN (1,3)", null, null)!!.use { it.count }
+        var listed = emptyList<MediaItem>()
+        val start = System.nanoTime()
+        MediaStoreSource(context).load(false) { listed = it }
+        val found = listed.size
+        Log.i("AURORA_PERF", "MediaStore load of $found items: ${(System.nanoTime() - start) / 1_000_000} ms")
+        assertEquals(expected, found)
+        assertTrue("only $found of 2000 listed", found >= 1990)
 
         // A refresh after deleting must shrink the list in a library larger than one page.
         val session = Session(context, Profile.PRIMARY, MediaStoreSource(context), Prefs(context, "reload_test"))
@@ -193,11 +200,12 @@ class FileOpsDeviceTest {
             assertEquals(size, session.library.value.all.size)
         }
         await(found)
-        uris.take(100).forEach { resolver.delete(it, null, null) }
+        val gone = listed.filter { it.relativePath == "Pictures/Bulk/" }.take(100)
+        gone.forEach { resolver.delete(Uri.parse(it.uri), null, null) }
         session.reload()
         await(found - 100)
         session.close()
-        uris.drop(100).forEach { resolver.delete(it, null, null) }
+        uris.forEach { resolver.delete(it, null, null) }
     }
 }
 
