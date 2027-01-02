@@ -172,13 +172,18 @@ class FileOpsDeviceTest {
         val published = ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }
         uris.forEach { uri ->
             resolver.openOutputStream(uri)!!.use { it.write(1) }
-            resolver.update(uri, published, null, null)
+            assertEquals("could not publish $uri", 1, resolver.update(uri, published, null, null))
         }
-        val start = System.nanoTime()
         var found = 0
-        MediaStoreSource(context).load(false) { found = it.size }
-        Log.i("AURORA_PERF", "MediaStore load of $found items: ${(System.nanoTime() - start) / 1_000_000} ms")
-        assertTrue(found >= 2000)
+        // A busy emulator can take a moment to list the last published row.
+        val settle = System.currentTimeMillis() + 30_000
+        do {
+            val start = System.nanoTime()
+            MediaStoreSource(context).load(false) { found = it.size }
+            Log.i("AURORA_PERF", "MediaStore load of $found items: ${(System.nanoTime() - start) / 1_000_000} ms")
+            if (found < 2000) Thread.sleep(1000)
+        } while (found < 2000 && System.currentTimeMillis() < settle)
+        assertTrue("only $found of 2000 listed", found >= 2000)
 
         // A refresh after deleting must shrink the list in a library larger than one page.
         val session = Session(context, Profile.PRIMARY, MediaStoreSource(context), Prefs(context, "reload_test"))
@@ -193,5 +198,36 @@ class FileOpsDeviceTest {
         await(found - 100)
         session.close()
         uris.drop(100).forEach { resolver.delete(it, null, null) }
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
+class ThumbnailDeviceTest {
+    private fun item(uri: Uri, mime: String, width: Int, height: Int) = MediaItem(
+        id = 1, uri = uri.toString(), name = "thumb", mime = mime, size = 1, dateMs = 0, modifiedMs = 0,
+        width = width, height = height, durationMs = 0, bucketId = "t", bucketName = "t", path = "", relativePath = "",
+    )
+
+    @Test
+    fun thumbnailsAreAsSharpAsTheTile() = runBlocking {
+        shell("pm grant ${context.packageName} android.permission.READ_MEDIA_IMAGES")
+        shell("pm grant ${context.packageName} android.permission.READ_MEDIA_VIDEO")
+        val photo = MediaJobs.insertCopy(context, "sharp.jpg", "image/jpeg", "Pictures/Sharp/", System.currentTimeMillis()) {
+            android.graphics.Bitmap.createBitmap(3000, 4000, android.graphics.Bitmap.Config.ARGB_8888)
+                .compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, it)
+        }
+        val video = MediaJobs.insertCopy(context, "sharp.mp4", "video/mp4", "Movies/Sharp/", System.currentTimeMillis()) { out ->
+            InstrumentationRegistry.getInstrumentation().context.assets.open("sample_clip.mp4").use { it.copyTo(out) }
+        }
+        try {
+            for (px in listOf(384, 720)) {
+                val bitmap = loadThumbnail(context.contentResolver, item(photo, "image/jpeg", 3000, 4000), px)
+                assertTrue("${bitmap.width}x${bitmap.height} for a $px tile", minOf(bitmap.width, bitmap.height) >= px * 3 / 4)
+            }
+            assertTrue(loadThumbnail(context.contentResolver, item(video, "video/mp4", 0, 0), 384).width > 0)
+        } finally {
+            context.contentResolver.delete(photo, null, null)
+            context.contentResolver.delete(video, null, null)
+        }
     }
 }
