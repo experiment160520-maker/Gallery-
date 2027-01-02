@@ -1,0 +1,98 @@
+01-02 10:03:49.650  3734  3851 I TestRunner: started: widgetKeepsOnlyASmallCopy(app.aurora.gallery.NewFeaturesDeviceTest)
+01-02 10:03:49.650   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.651  3734  3851 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+01-02 10:03:49.657   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.665   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.671  1476  1642 W FuseDaemon: Long monitor contention with owner com.android.providers.media.internal.modules.utils.BackgroundThread (1598) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:695) waiters=0 in android.os.Message android.os.MessageQueue.next() for 106ms
+01-02 10:03:49.671  1476  1634 D WM-Processor: Processor cancelling 9cfad4a2-8c05-4f91-8dc7-ff239e9d367c
+01-02 10:03:49.671  1476  1634 D WM-Processor: WorkerWrapper could not be found for 9cfad4a2-8c05-4f91-8dc7-ff239e9d367c
+01-02 10:03:49.672   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.673   556  1936 W InputManager-JNI: Input channel object 'd8b1d3 app.aurora.gallery/app.aurora.gallery.extra.ViewActivity (client)' was disposed without first being removed with the input manager!
+01-02 10:03:49.674  3734  3851 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+01-02 10:03:49.677  1476  1634 D WM-GreedyScheduler: Cancelling work ID 9cfad4a2-8c05-4f91-8dc7-ff239e9d367c
+01-02 10:03:49.678  1476  1634 D WM-SystemJobScheduler: Scheduling work ID 6cdb8109-b055-45a9-9620-45736de7eb9cJob ID 5749
+01-02 10:03:49.683   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.683   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.683   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.683   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.684  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:49.684  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:49.687  1199  1199 I TopTaskTracker: onTaskRemoved: taskId=8
+01-02 10:03:49.687  1199  1199 I TopTaskTracker: onTaskRemoved: taskId=8
+01-02 10:03:49.688   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.690  1476  1649 D WM-Processor: Processor cancelling 6cdb8109-b055-45a9-9620-45736de7eb9c
+01-02 10:03:49.690  1476  1649 D WM-Processor: WorkerWrapper could not be found for 6cdb8109-b055-45a9-9620-45736de7eb9c
+01-02 10:03:49.693  1476  1649 D WM-GreedyScheduler: Cancelling work ID 6cdb8109-b055-45a9-9620-45736de7eb9c
+01-02 10:03:49.696   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.696   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.696  1476  1649 D WM-SystemJobScheduler: Scheduling work ID 1054a87e-a4f6-459a-9451-b71f9293e786Job ID 5750
+01-02 10:03:49.696  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:49.696  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:49.698   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.701   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.704   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.704  1476  1649 D WM-Processor: Processor cancelling 1054a87e-a4f6-459a-9451-b71f9293e786
+01-02 10:03:49.704  1476  1649 D WM-Processor: WorkerWrapper could not be found for 1054a87e-a4f6-459a-9451-b71f9293e786
+01-02 10:03:49.706   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.706  1476  1649 D WM-GreedyScheduler: Cancelling work ID 1054a87e-a4f6-459a-9451-b71f9293e786
+01-02 10:03:49.707  1476  1649 D WM-SystemJobScheduler: Scheduling work ID 841f3535-30d7-4923-9af0-dd0e774ae395Job ID 5751
+01-02 10:03:49.710   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.711  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:49.711  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:49.714   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.714   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.715  1476  1661 W MediaProvider: isAppCloneUserPair for user 0: false
+01-02 10:03:49.716  1476  1649 D WM-Processor: Processor cancelling 841f3535-30d7-4923-9af0-dd0e774ae395
+01-02 10:03:49.716  1476  1649 D WM-Processor: WorkerWrapper could not be found for 841f3535-30d7-4923-9af0-dd0e774ae395
+01-02 10:03:49.719   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.719  1476  1649 D WM-GreedyScheduler: Cancelling work ID 841f3535-30d7-4923-9af0-dd0e774ae395
+01-02 10:03:49.720  1476  1490 I FuseDaemon: Background concurrent mark compact GC freed 6392KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 7154KB/13MB, paused 36.869ms,860us total 216.407ms
+01-02 10:03:49.723  1476  1661 W MediaProvider: isAppCloneUserPair for user 0: false
+01-02 10:03:49.731  1476  1661 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Widget/.pending-1799489029-widget.jpg. Uid: 10209
+01-02 10:03:49.737  1476  1649 D WM-SystemJobScheduler: Scheduling work ID bcf208d2-9d51-4942-8d41-50492a75f71dJob ID 5752
+01-02 10:03:49.738  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:49.738  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:49.738  1476  1649 D WM-Processor: Processor cancelling bcf208d2-9d51-4942-8d41-50492a75f71d
+01-02 10:03:49.738  1476  1649 D WM-Processor: WorkerWrapper could not be found for bcf208d2-9d51-4942-8d41-50492a75f71d
+01-02 10:03:49.739  1476  1649 D WM-GreedyScheduler: Cancelling work ID bcf208d2-9d51-4942-8d41-50492a75f71d
+01-02 10:03:49.740  1476  1649 D WM-SystemJobScheduler: Scheduling work ID eea5f5c4-71b0-444b-97c4-72f41a63b3e6Job ID 5753
+01-02 10:03:49.740  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:49.740  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:49.740  1476  1649 D WM-Processor: Processor cancelling eea5f5c4-71b0-444b-97c4-72f41a63b3e6
+01-02 10:03:49.740  1476  1649 D WM-Processor: WorkerWrapper could not be found for eea5f5c4-71b0-444b-97c4-72f41a63b3e6
+01-02 10:03:49.741  1476  1649 D WM-GreedyScheduler: Cancelling work ID eea5f5c4-71b0-444b-97c4-72f41a63b3e6
+01-02 10:03:49.742  1476  1649 D WM-SystemJobScheduler: Scheduling work ID 86bb73a5-4c93-4bf9-9501-3219547a18b6Job ID 5754
+01-02 10:03:49.743  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:49.743   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.743  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:49.743  1476  1634 D WM-Processor: Processor cancelling 86bb73a5-4c93-4bf9-9501-3219547a18b6
+01-02 10:03:49.743  1476  1634 D WM-Processor: WorkerWrapper could not be found for 86bb73a5-4c93-4bf9-9501-3219547a18b6
+01-02 10:03:49.743  1476  1634 D WM-GreedyScheduler: Cancelling work ID 86bb73a5-4c93-4bf9-9501-3219547a18b6
+01-02 10:03:49.744  1476  1634 D WM-SystemJobScheduler: Scheduling work ID ee47623b-fab9-4681-9ee4-1f409be177dfJob ID 5755
+01-02 10:03:49.744  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:49.744  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:49.745   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.745  1476  1634 D WM-Processor: Processor cancelling ee47623b-fab9-4681-9ee4-1f409be177df
+01-02 10:03:49.745  1476  1634 D WM-Processor: WorkerWrapper could not be found for ee47623b-fab9-4681-9ee4-1f409be177df
+01-02 10:03:49.746  1476  1634 D WM-GreedyScheduler: Cancelling work ID ee47623b-fab9-4681-9ee4-1f409be177df
+01-02 10:03:49.746  1476  1634 D WM-SystemJobScheduler: Scheduling work ID ffdb9dc8-6c29-4912-8eec-3a8ebd6aeeabJob ID 5756
+01-02 10:03:49.747  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:49.747  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:49.750  1476  1661 D MediaProvider: Moving /storage/emulated/0/Pictures/Widget/.pending-1799489029-widget.jpg to /storage/emulated/0/Pictures/Widget/widget.jpg
+01-02 10:03:49.752  1476  1634 D WM-Processor: Processor cancelling ffdb9dc8-6c29-4912-8eec-3a8ebd6aeeab
+01-02 10:03:49.752  1476  1634 D WM-Processor: WorkerWrapper could not be found for ffdb9dc8-6c29-4912-8eec-3a8ebd6aeeab
+01-02 10:03:49.754  1476  1634 D WM-GreedyScheduler: Cancelling work ID ffdb9dc8-6c29-4912-8eec-3a8ebd6aeeab
+01-02 10:03:49.756   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.757  1476  1634 D WM-SystemJobScheduler: Scheduling work ID e5a1bbdc-c448-4541-bea5-c6141721934eJob ID 5757
+01-02 10:03:49.758  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:49.758  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:49.770  1476  1649 D WM-Processor: Processor cancelling e5a1bbdc-c448-4541-bea5-c6141721934e
+01-02 10:03:49.770  1476  1649 D WM-Processor: WorkerWrapper could not be found for e5a1bbdc-c448-4541-bea5-c6141721934e
+01-02 10:03:49.772  1476  1649 D WM-GreedyScheduler: Cancelling work ID e5a1bbdc-c448-4541-bea5-c6141721934e
+01-02 10:03:49.773  1476  1661 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Widget/widget.jpg. Uid: 10209
+01-02 10:03:49.773   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.777   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.783  1476  1661 W MediaProvider: Ignoring param:deletedata post U for external apps
+01-02 10:03:49.785   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.787  1476  1661 I MediaProvider: Deleted 0 1 0 0 0 0 0 items on external due to app.aurora.gallery
+01-02 10:03:49.788  3734  3851 I TestRunner: finished: widgetKeepsOnlyASmallCopy(app.aurora.gallery.NewFeaturesDeviceTest)

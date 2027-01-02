@@ -1,0 +1,10 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=app.aurora.gallery/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: app.aurora.gallery/.MainActivity
+TotalTime: 1394
+WaitTime: 1420
+Complete
+release build starts: OK

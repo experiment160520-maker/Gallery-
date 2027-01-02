@@ -1,0 +1,182 @@
+01-02 10:11:34.793  3734  3851 I TestRunner: started: importVerifyRestoreDelete(app.aurora.gallery.VaultDeviceTest)
+01-02 10:11:34.803  3734  3851 I MonitoringInstr: Unstopped activity count: 1
+01-02 10:11:34.844   556  4413 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+01-02 10:11:34.845   556  4413 I EGL_emulation: Opening libGLESv2_emulation.so
+01-02 10:11:34.850   556  4413 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 10:11:34.853  3734  3851 I MonitoringInstr: Unstopped activity count: 1
+01-02 10:11:34.856  3734  3734 D LifecycleMonitor: Lifecycle status change: app.aurora.gallery.MainActivity@7b0033f in: STOPPED
+01-02 10:11:34.856  1199  2371 I HWUI    : Davey! duration=1009ms; Flags=0, FrameTimelineVsyncId=141589, IntendedVsync=644240151234, Vsync=644940151206, InputEventId=0, HandleInputStart=644940433892, AnimationStart=644940434413, PerformTraversalsStart=644941420714, DrawStart=644941546932, FrameDeadline=644973484538, FrameInterval=644940318020, FrameStartTime=16666666, SyncQueued=644941786870, SyncStart=644953949276, IssueDrawCommandsStart=644955429443, SwapBuffers=645136543402, FrameCompleted=645261526550, DequeueBufferDuration=2584, QueueBufferDuration=259176, GpuCompleted=645261526550, SwapBuffersCompleted=645187493686, DisplayPresentTime=-1, CommandSubmissionCompleted=645136543402, 
+01-02 10:11:34.856  1199  2371 I HWUI    : Davey! duration=788ms; Flags=0, FrameTimelineVsyncId=141589, IntendedVsync=644240151234, Vsync=644940151206, InputEventId=0, HandleInputStart=644940433892, AnimationStart=644940434413, PerformTraversalsStart=644941420714, DrawStart=644954282633, FrameDeadline=644973484538, FrameInterval=644940318020, FrameStartTime=16666666, SyncQueued=644955351036, SyncStart=645187688616, IssueDrawCommandsStart=645198913494, SwapBuffers=645205224521, FrameCompleted=645261479421, DequeueBufferDuration=2734, QueueBufferDuration=511132, GpuCompleted=645261479421, SwapBuffersCompleted=645209391114, DisplayPresentTime=0, CommandSubmissionCompleted=645205224521, 
+01-02 10:11:34.893   556   820 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:11:34.893   556   820 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:11:34.906  3734  3734 D LifecycleMonitor: Lifecycle status change: app.aurora.gallery.MainActivity@7b0033f in: DESTROYED
+01-02 10:11:34.906  3734  3734 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@1b8d8
+01-02 10:11:34.909  3534  3648 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[e91e0daf-e8ec]>Handler" thread_id=61 ]
+01-02 10:11:34.909  3534  3616 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=53 ]
+01-02 10:11:34.911  5436  5436 W JobService: onNetworkChanged() not implemented in androidx.work.impl.background.systemjob.SystemJobService. Must override in a subclass.
+01-02 10:11:34.916  3534  3648 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=61 ]
+01-02 10:11:34.917   556   977 W InputManager-JNI: Input channel object '7bc08cc app.aurora.gallery/app.aurora.gallery.LauncherDefault (client)' was disposed without first being removed with the input manager!
+01-02 10:11:34.930  1158  1461 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+01-02 10:11:34.931  1158  1461 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+01-02 10:11:34.958  1476  4624 W MediaProvider: isAppCloneUserPair for user 0: false
+01-02 10:11:35.000  1476  4624 W MediaProvider: isAppCloneUserPair for user 0: false
+01-02 10:11:35.047  1199  1199 I TopTaskTracker: onTaskRemoved: taskId=9
+01-02 10:11:35.048  1199  1199 I TopTaskTracker: onTaskRemoved: taskId=9
+01-02 10:11:35.090  1476  4624 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/VaultTest/.pending-1799489494-vault_source.jpg. Uid: 10209
+01-02 10:11:35.138  1476  4624 D MediaProvider: Moving /storage/emulated/0/Pictures/VaultTest/.pending-1799489494-vault_source.jpg to /storage/emulated/0/Pictures/VaultTest/vault_source.jpg
+01-02 10:11:35.250  1476  4624 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+01-02 10:11:35.250  1476  4624 W ExifInterface: java.io.IOException: Invalid byte order: ffffb46a
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:4008)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at android.media.ExifInterface.parseTiffHeaders(ExifInterface.java:4015)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at android.media.ExifInterface.getRawAttributes(ExifInterface.java:2974)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:2023)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1640)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1591)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItemImage(ModernMediaScanner.java:1392)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItem(ModernMediaScanner.java:1054)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.-$$Nest$smscanItem(ModernMediaScanner.java:0)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:854)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:351)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:467)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.runInternal(ModernMediaScanner.java:430)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:419)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanFile(ModernMediaScanner.java:285)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at com.android.providers.media.MediaProvider.scanFile(MediaProvider.java:2154)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at com.android.providers.media.MediaProvider.scanFileAsMediaProvider(MediaProvider.java:2160)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at com.android.providers.media.MediaProvider.lambda$updateInternal$34(MediaProvider.java:8429)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at com.android.providers.media.MediaProvider.$r8$lambda$9cVcjIYMAUpxetWYRYkIeyJcb6k(MediaProvider.java:0)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda23.run(R8$$SyntheticClass:0)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at com.android.providers.media.DatabaseHelper.postBlocking(DatabaseHelper.java:996)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at com.android.providers.media.MediaProvider.updateInternal(MediaProvider.java:8428)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at com.android.providers.media.MediaProvider.update(MediaProvider.java:7937)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at android.content.ContentProvider$Transport.update(ContentProvider.java:573)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:243)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+01-02 10:11:35.250  1476  4624 W ExifInterface: 	at android.os.Binder.execTransact(Binder.java:1444)
+01-02 10:11:35.250  1476  4624 D HWUI    : --- Failed to create image decoder with message 'unimplemented'
+01-02 10:11:35.250  1476  4624 D HWUI    : --- Failed to create image decoder with message 'unimplemented'
+01-02 10:11:35.262  1158  5262 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 645 [CONTEXT service_id=218 ]
+01-02 10:11:35.263  1158  5262 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 645 [CONTEXT service_id=218 ]
+01-02 10:11:35.267  1158  5597 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+01-02 10:11:35.267  1158  5597 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+01-02 10:11:35.267  1158  5597 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:170)
+01-02 10:11:35.267  1158  5597 W TapAndPay: 	at dhwn.<init>(:com.google.android.gms@242335041@24.23.35 (190800-646585959):15)
+01-02 10:11:35.267  1158  5597 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+01-02 10:11:35.267  1158  5597 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):32)
+01-02 10:11:35.267  1158  5597 W TapAndPay: 	at bpjj.call(:com.google.android.gms@242335041@24.23.35 (190800-646585959):32)
+01-02 10:11:35.267  1158  5597 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-02 10:11:35.267  1158  5597 W TapAndPay: 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+01-02 10:11:35.267  1158  5597 W TapAndPay: 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):76)
+01-02 10:11:35.267  1158  5597 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-02 10:11:35.267  1158  5597 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-02 10:11:35.267  1158  5597 W TapAndPay: 	at anmg.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+01-02 10:11:35.267  1158  5597 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+01-02 10:11:35.281  1476  4624 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/VaultTest/vault_source.jpg. Uid: 10209
+01-02 10:11:35.282  1158  5597 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 36 uptime_millis: 36 exec_start_elapsed_seconds: 645 [CONTEXT service_id=218 ]
+01-02 10:11:35.301  1476  1649 D WM-SystemJobScheduler: Scheduling work ID d2a3edf3-30af-4918-b79b-21f01bc431d3Job ID 7052
+01-02 10:11:35.306  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:11:35.307  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:11:35.323  1158  5597 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:9 result: 3 elapsed_millis: 48 uptime_millis: 48 exec_start_elapsed_seconds: 645 [CONTEXT service_id=218 ]
+01-02 10:11:35.336  1158  5597 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService started execution. cause:9 exec_start_elapsed_seconds: 645 [CONTEXT service_id=218 ]
+01-02 10:11:35.346  1476  4624 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+01-02 10:11:35.346  1476  4624 W ExifInterface: java.io.IOException: Invalid byte order: ffffb46a
+01-02 10:11:35.346  1476  4624 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:4008)
+01-02 10:11:35.346  1476  4624 W ExifInterface: 	at android.media.ExifInterface.parseTiffHeaders(ExifInterface.java:4015)
+01-02 10:11:35.346  1476  4624 W ExifInterface: 	at android.media.ExifInterface.getRawAttributes(ExifInterface.java:2974)
+01-02 10:11:35.346  1476  4624 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:2023)
+01-02 10:11:35.346  1476  4624 W ExifInterface: 	at android.media.ExifInterface.initForFilename(ExifInterface.java:2583)
+01-02 10:11:35.346  1476  4624 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1502)
+01-02 10:11:35.346  1476  4624 W ExifInterface: 	at android.media.ThumbnailUtils.createImageThumbnail(ThumbnailUtils.java:258)
+01-02 10:11:35.346  1476  4624 W ExifInterface: 	at com.android.providers.media.MediaProvider$10.getThumbnailBitmap(MediaProvider.java:7864)
+01-02 10:11:35.346  1476  4624 W ExifInterface: 	at com.android.providers.media.MediaProvider$Thumbnailer.ensureThumbnail(MediaProvider.java:7816)
+01-02 10:11:35.346  1476  4624 W ExifInterface: 	at com.android.providers.media.MediaProvider.ensureThumbnail(MediaProvider.java:9120)
+01-02 10:11:35.346  1476  4624 W ExifInterface: 	at com.android.providers.media.MediaProvider.openTypedAssetFileCommon(MediaProvider.java:9082)
+01-02 10:11:35.346  1476  4624 W ExifInterface: 	at com.android.providers.media.MediaProvider.openTypedAssetFile(MediaProvider.java:9020)
+01-02 10:11:35.346  1476  4624 W ExifInterface: 	at android.content.ContentProvider$Transport.openTypedAssetFile(ContentProvider.java:672)
+01-02 10:11:35.346  1476  4624 W ExifInterface: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:341)
+01-02 10:11:35.346  1476  4624 W ExifInterface: 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+01-02 10:11:35.346  1476  4624 W ExifInterface: 	at android.os.Binder.execTransact(Binder.java:1444)
+01-02 10:11:35.352  3734  3742 I .aurora.gallery: Background concurrent mark compact GC freed 3458KB AllocSpace bytes, 14(13MB) LOS objects, 49% free, 21MB/42MB, paused 230us,7.553ms total 68.375ms
+01-02 10:11:35.356  1476  4624 W MediaProvider: android.graphics.ImageDecoder$DecodeException: Failed to create image decoder with message 'unimplemented'Input contained an error.
+01-02 10:11:35.356  1476  4624 W MediaProvider: 	at android.graphics.ImageDecoder.nCreate(Native Method)
+01-02 10:11:35.356  1476  4624 W MediaProvider: 	at android.graphics.ImageDecoder.createFromFile(ImageDecoder.java:330)
+01-02 10:11:35.356  1476  4624 W MediaProvider: 	at android.graphics.ImageDecoder.-$$Nest$smcreateFromFile(Unknown Source:0)
+01-02 10:11:35.356  1476  4624 W MediaProvider: 	at android.graphics.ImageDecoder$FileSource.createImageDecoder(ImageDecoder.java:588)
+01-02 10:11:35.356  1476  4624 W MediaProvider: 	at android.graphics.ImageDecoder.decodeBitmapImpl(ImageDecoder.java:1856)
+01-02 10:11:35.356  1476  4624 W MediaProvider: 	at android.graphics.ImageDecoder.decodeBitmap(ImageDecoder.java:1848)
+01-02 10:11:35.356  1476  4624 W MediaProvider: 	at android.media.ThumbnailUtils.createImageThumbnail(ThumbnailUtils.java:302)
+01-02 10:11:35.356  1476  4624 W MediaProvider: 	at com.android.providers.media.MediaProvider$10.getThumbnailBitmap(MediaProvider.java:7864)
+01-02 10:11:35.356  1476  4624 W MediaProvider: 	at com.android.providers.media.MediaProvider$Thumbnailer.ensureThumbnail(MediaProvider.java:7816)
+01-02 10:11:35.356  1476  4624 W MediaProvider: 	at com.android.providers.media.MediaProvider.ensureThumbnail(MediaProvider.java:9120)
+01-02 10:11:35.356  1476  4624 W MediaProvider: 	at com.android.providers.media.MediaProvider.openTypedAssetFileCommon(MediaProvider.java:9082)
+01-02 10:11:35.356  1476  4624 W MediaProvider: 	at com.android.providers.media.MediaProvider.openTypedAssetFile(MediaProvider.java:9020)
+01-02 10:11:35.356  1476  4624 W MediaProvider: 	at android.content.ContentProvider$Transport.openTypedAssetFile(ContentProvider.java:672)
+01-02 10:11:35.356  1476  4624 W MediaProvider: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:341)
+01-02 10:11:35.356  1476  4624 W MediaProvider: 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+01-02 10:11:35.356  1476  4624 W MediaProvider: 	at android.os.Binder.execTransact(Binder.java:1444)
+01-02 10:11:35.358  1476  4624 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/VaultTest/vault_source.jpg. Uid: 10209
+01-02 10:11:35.379  5436  5469 D SharedPreferencesImpl: Time required to fsync /data/user/0/com.google.android.apps.messaging/shared_prefs/gms_icing_mdd_shared_files.xml: [<1: 249, <2: 297, <4: 137, <8: 131, <16: 71, <32: 56, <64: 66, <128: 14, <256: 2, <512: 1, <1024: 0, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+01-02 10:11:35.485  1476  4624 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/VaultTest/vault_source.jpg. Uid: 10209
+01-02 10:11:35.491   358  5601 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+01-02 10:11:35.492  2278  4269 D TrafficStats: tagSocket(117) with statsTag=0x1809, statsUid=-1
+01-02 10:11:35.504  2278  4269 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-02 10:11:35.504  2278  4269 W libc    : Access denied finding property "service.adb.tls.port"
+01-02 10:11:35.500  2278  2278 W binder:2278_8: type=1400 audit(0.0:401): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=318 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+01-02 10:11:35.500  2278  2278 W binder:2278_8: type=1400 audit(0.0:402): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=63 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+01-02 10:11:35.534   556  1589 D FileUtils: Rounded bytes from 2593198080 to 4000000000
+01-02 10:11:35.586  1158  1429 W GmsUrlRequestImpl: Content-Type header is overwritten.
+01-02 10:11:35.598   358  5602 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+01-02 10:11:35.599   358  5603 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+01-02 10:11:35.599   358  5604 I resolv  : res_nmkquery: (QUERY, IN, A)
+01-02 10:11:35.603  3734  3742 I .aurora.gallery: Background concurrent mark compact GC freed 844KB AllocSpace bytes, 24(31MB) LOS objects, 50% free, 22MB/44MB, paused 1.575ms,6.939ms total 108.060ms
+01-02 10:11:35.605  1476  4624 W MediaProvider: isAppCloneUserPair for user 0: false
+01-02 10:11:35.606  1476  4624 W MediaProvider: isAppCloneUserPair for user 0: false
+01-02 10:11:35.611   358  5603 I resolv  : res_nsend: used send_dg 264 terrno: 0
+01-02 10:11:35.611   358  5603 I resolv  : doQuery: rcode=0, ancount=8, return value=264
+01-02 10:11:35.612  1476  1501 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Restored/.pending-1799489495-vault_source.jpg. Uid: 10209
+01-02 10:11:35.625  1476  1501 D MediaProvider: Moving /storage/emulated/0/Pictures/Restored/.pending-1799489495-vault_source.jpg to /storage/emulated/0/Pictures/Restored/vault_source.jpg
+01-02 10:11:35.625   358  5604 I resolv  : res_nsend: used send_dg 168 terrno: 0
+01-02 10:11:35.625   358  5604 I resolv  : doQuery: rcode=0, ancount=8, return value=168
+01-02 10:11:35.626  1158  2523 D TrafficStats: tagSocket(239) with statsTag=0x401, statsUid=10143
+01-02 10:11:35.632  1476  1501 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+01-02 10:11:35.632  1476  1501 W ExifInterface: java.io.IOException: Invalid byte order: ffffb46a
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at android.media.ExifInterface.readByteOrder(ExifInterface.java:4008)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at android.media.ExifInterface.parseTiffHeaders(ExifInterface.java:4015)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at android.media.ExifInterface.getRawAttributes(ExifInterface.java:2974)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:2023)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1640)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1591)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItemImage(ModernMediaScanner.java:1392)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanItem(ModernMediaScanner.java:1054)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.-$$Nest$smscanItem(ModernMediaScanner.java:0)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:854)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.visitFile(ModernMediaScanner.java:351)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2670)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at java.nio.file.Files.walkFileTree(Files.java:2742)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.walkFileTree(ModernMediaScanner.java:467)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.runInternal(ModernMediaScanner.java:430)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner$Scan.run(ModernMediaScanner.java:419)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at com.android.providers.media.scan.ModernMediaScanner.scanFile(ModernMediaScanner.java:285)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at com.android.providers.media.MediaProvider.scanFile(MediaProvider.java:2154)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at com.android.providers.media.MediaProvider.scanFileAsMediaProvider(MediaProvider.java:2160)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at com.android.providers.media.MediaProvider.lambda$updateInternal$34(MediaProvider.java:8429)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at com.android.providers.media.MediaProvider.$r8$lambda$9cVcjIYMAUpxetWYRYkIeyJcb6k(MediaProvider.java:0)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at com.android.providers.media.MediaProvider$$ExternalSyntheticLambda23.run(R8$$SyntheticClass:0)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at com.android.providers.media.DatabaseHelper.postBlocking(DatabaseHelper.java:996)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at com.android.providers.media.MediaProvider.updateInternal(MediaProvider.java:8428)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at com.android.providers.media.MediaProvider.update(MediaProvider.java:7937)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at android.content.ContentProvider$Transport.update(ContentProvider.java:573)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:243)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+01-02 10:11:35.632  1476  1501 W ExifInterface: 	at android.os.Binder.execTransact(Binder.java:1444)
+01-02 10:11:35.632  1476  1501 D HWUI    : --- Failed to create image decoder with message 'unimplemented'
+01-02 10:11:35.633  1476  1501 D HWUI    : --- Failed to create image decoder with message 'unimplemented'
+01-02 10:11:35.634  1476  1634 D WM-Processor: Processor cancelling d2a3edf3-30af-4918-b79b-21f01bc431d3
+01-02 10:11:35.634  1476  1634 D WM-Processor: WorkerWrapper could not be found for d2a3edf3-30af-4918-b79b-21f01bc431d3
+01-02 10:11:35.638  1476  4624 W MediaProvider: Ignoring param:deletedata post U for external apps
+01-02 10:11:35.638  1476  1634 D WM-GreedyScheduler: Cancelling work ID d2a3edf3-30af-4918-b79b-21f01bc431d3
+01-02 10:11:35.642  1476  1634 D WM-SystemJobScheduler: Scheduling work ID f83fca45-cb21-4e84-b88f-3d0da2b371acJob ID 7053
+01-02 10:11:35.643  1476  4624 I MediaProvider: Deleted 0 1 0 0 0 0 0 items on external due to app.aurora.gallery
+01-02 10:11:35.643  3734  3851 I TestRunner: finished: importVerifyRestoreDelete(app.aurora.gallery.VaultDeviceTest)

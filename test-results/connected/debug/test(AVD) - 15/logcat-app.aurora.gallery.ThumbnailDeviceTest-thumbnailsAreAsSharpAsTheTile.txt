@@ -1,0 +1,191 @@
+01-02 10:04:17.697  3734  3851 I TestRunner: started: thumbnailsAreAsSharpAsTheTile(app.aurora.gallery.ThumbnailDeviceTest)
+01-02 10:04:17.699  3734  3851 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+01-02 10:04:17.708  3734  3851 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+01-02 10:04:17.718  1476  1499 W MediaProvider: isAppCloneUserPair for user 0: false
+01-02 10:04:17.718  1476  1499 W MediaProvider: isAppCloneUserPair for user 0: false
+01-02 10:04:17.721  1476  1499 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Sharp/.pending-1799489057-sharp.jpg. Uid: 10209
+01-02 10:04:17.747  1158  4273 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 208 [CONTEXT service_id=218 ]
+01-02 10:04:17.749  1158  4472 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 23 uptime_millis: 23 exec_start_elapsed_seconds: 208 [CONTEXT service_id=218 ]
+01-02 10:04:17.780  1158  4273 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.stats.PlatformStatsCollectorService started execution. cause:5 exec_start_elapsed_seconds: 208 [CONTEXT service_id=218 ]
+01-02 10:04:17.785  1476  1499 D MediaProvider: Moving /storage/emulated/0/Pictures/Sharp/.pending-1799489057-sharp.jpg to /storage/emulated/0/Pictures/Sharp/sharp.jpg
+01-02 10:04:17.785  1158  4489 I PlatformStatsUtil: canLog says can't log [CONTEXT service_id=254 ]
+01-02 10:04:17.789  1158  4273 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.stats.PlatformStatsCollectorService finished executing. cause:5 result: 1 elapsed_millis: 22 uptime_millis: 22 exec_start_elapsed_seconds: 208 [CONTEXT service_id=218 ]
+01-02 10:04:17.793  1476  1649 D WM-SystemJobScheduler: Scheduling work ID ff52407b-26a5-4b3e-9840-3697a2e765fcJob ID 7015
+01-02 10:04:17.794  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:04:17.794  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:04:17.795  1476  1499 W MediaProvider: isAppCloneUserPair for user 0: false
+01-02 10:04:17.795  1476  1499 W MediaProvider: isAppCloneUserPair for user 0: false
+01-02 10:04:17.797  1476  1499 I MediaProvider: Open with lower FS for /storage/emulated/0/Movies/Sharp/.pending-1799489057-sharp.mp4. Uid: 10209
+01-02 10:04:17.801  1476  1499 D MediaProvider: Moving /storage/emulated/0/Movies/Sharp/.pending-1799489057-sharp.mp4 to /storage/emulated/0/Movies/Sharp/sharp.mp4
+01-02 10:04:17.803  1476  1649 D WM-Processor: Processor cancelling ff52407b-26a5-4b3e-9840-3697a2e765fc
+01-02 10:04:17.803  1476  1649 D WM-Processor: WorkerWrapper could not be found for ff52407b-26a5-4b3e-9840-3697a2e765fc
+01-02 10:04:17.806  1476  1649 D WM-GreedyScheduler: Cancelling work ID ff52407b-26a5-4b3e-9840-3697a2e765fc
+01-02 10:04:17.809  1476  1649 D WM-SystemJobScheduler: Scheduling work ID 1f4e4bf4-c196-4548-9905-dddb868844b4Job ID 7016
+01-02 10:04:17.809  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:04:17.809  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:04:17.816  1158  4273 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 208 [CONTEXT service_id=218 ]
+01-02 10:04:17.818  1158  4489 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 5 uptime_millis: 5 exec_start_elapsed_seconds: 208 [CONTEXT service_id=218 ]
+01-02 10:04:17.833   488  2676 I SampleTable: There are reordered frames present.
+01-02 10:04:17.839   488  2676 I SampleTable: There are reordered frames present.
+01-02 10:04:17.854  1158  4488 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 208 [CONTEXT service_id=218 ]
+01-02 10:04:17.856  1158  4273 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 4 uptime_millis: 4 exec_start_elapsed_seconds: 208 [CONTEXT service_id=218 ]
+01-02 10:04:17.863  1476  1499 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Sharp/sharp.jpg. Uid: 10209
+01-02 10:04:17.880   488  2676 I SampleTable: There are reordered frames present.
+01-02 10:04:17.881   490   976 E MetadataRetrieverClient: failed to extract an album art
+01-02 10:04:17.882  1476  1499 E MediaMetadataRetrieverJNI: getEmbeddedPicture: Call to getEmbeddedPicture failed.
+01-02 10:04:17.890   490  4493 D CCodec  : allocate(c2.android.avc.decoder)
+01-02 10:04:17.901   490  4493 I CCodec  : setting up 'default' as default (vendor) store
+01-02 10:04:17.920   898  1086 D EGL_emulation: app_time_stats: avg=17877.04ms min=17877.04ms max=17877.04ms count=1
+01-02 10:04:17.941   490  4493 I CCodec  : Created component [c2.android.avc.decoder]
+01-02 10:04:17.948   490  4493 D CCodecConfig: read media type: video/avc
+01-02 10:04:17.949   490  4493 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+01-02 10:04:17.949   490  4493 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+01-02 10:04:17.949   490  4493 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+01-02 10:04:17.949   490  4493 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+01-02 10:04:17.949   490  4493 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+01-02 10:04:17.949   490  4493 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+01-02 10:04:17.950   490  4493 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+01-02 10:04:17.951   490  4493 D ReflectedParamUpdater: ignored struct field coded.color-format.locations
+01-02 10:04:17.951   490  4493 D CCodecConfig: ignoring local param raw.size (0xd2001800) as it is already supported
+01-02 10:04:17.953   490  4493 D CCodecConfig: ignoring local param default.color (0x5200180b) as it is already supported
+01-02 10:04:17.953   490  4493 D ReflectedParamUpdater: ignored struct field raw.hdr-static-info.mastering
+01-02 10:04:17.959   490  4493 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+01-02 10:04:17.959   490  4493 D CCodecConfig: c2 config diff is Dict {
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 coded.pl.level = 20496
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 coded.pl.profile = 20481
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 coded.vui.color.matrix = 0
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 coded.vui.color.primaries = 0
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 coded.vui.color.range = 2
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 coded.vui.color.transfer = 0
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 default.color.matrix = 0
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 default.color.primaries = 0
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 default.color.range = 0
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 default.color.transfer = 0
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 2097152
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 input.delay.value = 0
+01-02 10:04:17.959   490  4493 D CCodecConfig:   string input.media-type.value = "video/avc"
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 output.delay.value = 8
+01-02 10:04:17.959   490  4493 D CCodecConfig:   string output.media-type.value = "video/raw"
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 raw.color.matrix = 0
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 raw.color.primaries = 0
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 raw.color.range = 2
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 raw.color.transfer = 0
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 raw.max-size.height = 240
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 raw.max-size.width = 320
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 raw.pixel-format.value = 35
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::i32 raw.rotation.flip = 0
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::i32 raw.rotation.value = 0
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 raw.sar.height = 1
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 raw.sar.width = 1
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 raw.size.height = 240
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2::u32 raw.size.width = 320
+01-02 10:04:17.959   490  4493 D CCodecConfig:   c2:
+01-02 10:04:17.959   490  4493 W ColorUtils: expected specified color aspects (2:0:0:0)
+01-02 10:04:17.960   490  4493 D CCodec  : [c2.android.avc.decoder] buffers are bound to CCodec for this session
+01-02 10:04:17.960   490  4493 D CCodecConfig: no c2 equivalents for thumbnail-time
+01-02 10:04:17.960   490  4493 D CCodecConfig: no c2 equivalents for durationUs
+01-02 10:04:17.960   490  4493 D CCodecConfig: no c2 equivalents for frame-count
+01-02 10:04:17.960   490  4493 D CCodecConfig: no c2 equivalents for track-id
+01-02 10:04:17.960   490  4493 D CCodecConfig: no c2 equivalents for language
+01-02 10:04:17.960   490  4493 D CCodecConfig: no c2 equivalents for display-width
+01-02 10:04:17.960   490  4493 D CCodecConfig: no c2 equivalents for display-height
+01-02 10:04:17.960   490  4493 D CCodecConfig: no c2 equivalents for csd-1
+01-02 10:04:17.960   490  4493 D CCodecConfig: no c2 equivalents for color-format
+01-02 10:04:17.960   490  4493 D CCodecConfig: no c2 equivalents for android._num-input-buffers
+01-02 10:04:17.960   490  4493 D CCodecConfig: no c2 equivalents for android._num-output-buffers
+01-02 10:04:17.960   490  4493 D CCodecConfig: no c2 equivalents for importance
+01-02 10:04:17.960   490  4493 D CCodecConfig: no c2 equivalents for flags
+01-02 10:04:17.961   490  4493 D CCodecConfig: c2 config diff is   c2::u32 coded.pl.level = 20488
+01-02 10:04:17.961   490  4493 D CCodecConfig:   c2::u32 coded.pl.profile = 20484
+01-02 10:04:17.961   490  4493 D CCodecConfig:   c2::u32 raw.size.height = 360
+01-02 10:04:17.961   490  4493 D CCodecConfig:   c2::u32 raw.size.width = 640
+01-02 10:04:17.961   490  4493 W ColorUtils: expected specified color aspects (2:0:0:0)
+01-02 10:04:17.961   490  4493 W Codec2Client: query -- param skipped: index = 1107298332.
+01-02 10:04:17.961   490  4493 D CCodec  : client requested max input size 8899, which is smaller than what component recommended (2097152); overriding with component recommendation.
+01-02 10:04:17.961   490  4493 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+01-02 10:04:17.961   490  4493 D CCodec  : encoding statistics level = 0
+01-02 10:04:17.961   490  4493 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t height = 360
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t level = 256
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t max-input-size = 2097152
+01-02 10:04:17.961   490  4493 D CCodec  :   string mime = "video/avc"
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t profile = 8
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t width = 640
+01-02 10:04:17.961   490  4493 D CCodec  :   Rect crop(0, 0, 639, 359)
+01-02 10:04:17.961   490  4493 D CCodec  : }
+01-02 10:04:17.961   490  4493 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t android._color-format = 2135033992
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t android._video-scaling = 1
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t rotation-degrees = 0
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t color-standard = 0
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t color-range = 2
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t color-transfer = 0
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t sar-height = 1
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t sar-width = 1
+01-02 10:04:17.961   490  4493 D CCodec  :   Rect crop(0, 0, 639, 359)
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t width = 640
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t height = 360
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t max-height = 240
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t max-width = 320
+01-02 10:04:17.961   490  4493 D CCodec  :   string mime = "video/raw"
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t android._dataspace = 268435456
+01-02 10:04:17.961   490  4493 D CCodec  :   int32_t color-format = 2135033992
+01-02 10:04:17.961   490  4493 D CCodec  : }
+01-02 10:04:17.961   490  4493 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+01-02 10:04:17.962   490  4493 D CCodecConfig: c2 config diff is   c2::u32 raw.max-size.height = 360
+01-02 10:04:17.962   490  4493 D CCodecConfig:   c2::u32 raw.max-size.width = 640
+01-02 10:04:17.963   490  4493 W ColorUtils: expected specified color aspects (2:0:0:0)
+01-02 10:04:17.968   490  4493 W Codec2Client: query -- param skipped: index = 1342179345.
+01-02 10:04:17.968   490  4493 W Codec2Client: query -- param skipped: index = 2415921170.
+01-02 10:04:17.968   490  4493 W Codec2Client: query -- param skipped: index = 1610614798.
+01-02 10:04:17.969   490  4493 D C2Store : Using DMABUF Heaps
+01-02 10:04:17.970   490  4493 D CCodecBufferChannel: [c2.android.avc.decoder#516] Created input block pool with allocatorID 16 => poolID 17 - OK (0)
+01-02 10:04:17.970   490  4493 D CCodecBufferChannel: [c2.android.avc.decoder#516] Configured output block pool ids 1 => OK
+01-02 10:04:17.971   490  4493 I DMABUFHEAPS: Using DMA-BUF heap named: system
+01-02 10:04:17.972   490  4492 W ResourceManagerServiceUtils: Ignoring request to add new resource entry with value <= 0
+01-02 10:04:17.972   488  2676 D MediaBufferGroup: creating MemoryDealer
+01-02 10:04:17.974   556  1000 D BufferPoolAccessor2.0: bufferpool2 0x7d8194894138 : 0(0 size) total buffers - 0(0 size) used buffers - 2/7 (recycle/alloc) - 5/18 (fetch/transfer)
+01-02 10:04:17.975   556  1000 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7d8194894138 cached: 0/0M, 0/0% in use; allocs: 7, 29% recycled; transfers: 18, 72% unfetched
+01-02 10:04:17.975   556  1000 D BufferPoolAccessor2.0: bufferpool2 0x7d819489bbc8 : 0(0 size) total buffers - 0(0 size) used buffers - 2/7 (recycle/alloc) - 5/24 (fetch/transfer)
+01-02 10:04:17.975   556  1000 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7d819489bbc8 cached: 0/0M, 0/0% in use; allocs: 7, 29% recycled; transfers: 24, 79% unfetched
+01-02 10:04:17.975   556  1000 D BufferPoolAccessor2.0: bufferpool2 0x7d8194899478 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/26 (fetch/transfer)
+01-02 10:04:17.975   556  1000 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7d8194899478 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 26, 77% unfetched
+01-02 10:04:17.975   556  1000 D BufferPoolAccessor2.0: bufferpool2 0x7d8194892c68 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/24 (fetch/transfer)
+01-02 10:04:17.975   556  1000 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7d8194892c68 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 24, 75% unfetched
+01-02 10:04:17.976   556  1000 D BufferPoolAccessor2.0: bufferpool2 0x7d819489b038 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/34 (fetch/transfer)
+01-02 10:04:17.976   556  1000 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7d819489b038 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 34, 82% unfetched
+01-02 10:04:17.976   556  1000 D BufferPoolAccessor2.0: bufferpool2 0x7d8194894828 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/34 (fetch/transfer)
+01-02 10:04:17.976   556  1000 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7d8194894828 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 34, 82% unfetched
+01-02 10:04:17.976   898  1288 D BufferPoolAccessor2.0: bufferpool2 0x7d819482f568 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/36 (fetch/transfer)
+01-02 10:04:17.976   898  1288 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7d819482f568 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 36, 83% unfetched
+01-02 10:04:17.977   898  1288 D BufferPoolAccessor2.0: bufferpool2 0x7d8194831128 : 0(0 size) total buffers - 0(0 size) used buffers - 2/7 (recycle/alloc) - 5/38 (fetch/transfer)
+01-02 10:04:17.977   898  1288 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7d8194831128 cached: 0/0M, 0/0% in use; allocs: 7, 29% recycled; transfers: 38, 87% unfetched
+01-02 10:04:17.977   898  1288 D BufferPoolAccessor2.0: bufferpool2 0x7d81948300f8 : 0(0 size) total buffers - 0(0 size) used buffers - 2/7 (recycle/alloc) - 5/18 (fetch/transfer)
+01-02 10:04:17.977   898  1288 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7d81948300f8 cached: 0/0M, 0/0% in use; allocs: 7, 29% recycled; transfers: 18, 72% unfetched
+01-02 10:04:17.977   503  4499 D SimpleC2Component: Using output block pool with poolID 1 => got 1 - 0
+01-02 10:04:17.984   149   149 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-02 10:04:17.984   503  4499 I Gralloc4: mapper 4.x is not supported
+01-02 10:04:18.001   490  4498 D CCodecBufferChannel: [c2.android.avc.decoder#516] Ignoring stale input buffer done callback: last flush index = 0, frameIndex = 0
+01-02 10:04:18.003   490  4493 D CCodecConfig: c2 config diff is   c2::u32 output.delay.value = 5
+01-02 10:04:18.007   490  4493 W ColorUtils: expected specified color aspects (2:0:0:0)
+01-02 10:04:18.007   490  4493 D Codec2-OutputBufferQueue: set max dequeue count 15 from update
+01-02 10:04:18.012   490  4493 D CCodecConfig: c2 config diff is   c2::u32 raw.crop.height = 360
+01-02 10:04:18.012   490  4493 D CCodecConfig:   c2::u32 raw.crop.left = 0
+01-02 10:04:18.012   490  4493 D CCodecConfig:   c2::u32 raw.crop.top = 0
+01-02 10:04:18.012   490  4493 D CCodecConfig:   c2::u32 raw.crop.width = 640
+01-02 10:04:18.012   490  4493 W ColorUtils: expected specified color aspects (2:0:0:0)
+01-02 10:04:18.016   149   149 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-02 10:04:18.016   490  4493 I Gralloc4: mapper 4.x is not supported
+01-02 10:04:18.035   490  4493 D CCodecBuffers: [c2.android.avc.decoder#516:2D-BB-Output] updating image-data
+01-02 10:04:18.035   490  4493 D CCodecBuffers: [c2.android.avc.decoder#516:2D-BB-Output] updating stride = 640, width: 640, height: 360
+01-02 10:04:18.035   490  4493 D CCodecBuffers: [c2.android.avc.decoder#516:2D-BB-Output] updating vstride = 450
+01-02 10:04:18.043   490  4492 D CCodecBufferChannel: [c2.android.avc.decoder#516] MediaCodec discarded an unknown buffer
+01-02 10:04:18.043   490  4492 D CCodecBufferChannel: [c2.android.avc.decoder#516] MediaCodec discarded an unknown buffer
+01-02 10:04:18.045   503   951 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 10:04:18.045   490  4493 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+01-02 10:04:18.051  1476  1499 D CompatChangeReporter: Compat change id reported: 279646685; UID 10201; state: ENABLED
+01-02 10:04:18.059  1476  1499 W MediaProvider: Ignoring param:deletedata post U for external apps
+01-02 10:04:18.061  1476  1499 I MediaProvider: Deleted 0 1 0 0 0 0 0 items on external due to app.aurora.gallery
+01-02 10:04:18.064  1476  1499 W MediaProvider: Ignoring param:deletedata post U for external apps
+01-02 10:04:18.066  1476  1499 I MediaProvider: Deleted 0 0 0 1 0 0 0 items on external due to app.aurora.gallery
+01-02 10:04:18.068  3734  3851 I TestRunner: finished: thumbnailsAreAsSharpAsTheTile(app.aurora.gallery.ThumbnailDeviceTest)

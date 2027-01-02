@@ -1,0 +1,7 @@
+--------- beginning of main
+01-02 10:02:36.166  3734  3851 I AURORA_PERF: MediaStore load of 1999 items: 37 ms
+01-02 10:02:58.626  3734  3851 I AURORA_PERF: move 3000 files: 4933 ms
+01-02 10:03:15.189  3734  3851 I AURORA_PERF: copy 3000 files: 16532 ms
+01-02 10:03:20.096  3734  3851 I AURORA_PERF: trash 3000 files: 4907 ms
+01-02 10:03:25.410  3734  3851 I AURORA_PERF: restore 3000 files: 5190 ms
+01-02 10:03:30.876  3734  3851 I AURORA_PERF: trash-again 3000 files: 5464 ms

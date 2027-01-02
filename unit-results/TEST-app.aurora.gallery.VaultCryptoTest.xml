@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.aurora.gallery.VaultCryptoTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2027-01-02T09:57:30.858Z" hostname="runnervmtxfie" time="0.1">
+  <properties/>
+  <testcase name="roundTripAtChunkBoundaries" classname="app.aurora.gallery.VaultCryptoTest" time="0.057"/>
+  <testcase name="wrongKeyTamperingAndTruncationFail" classname="app.aurora.gallery.VaultCryptoTest" time="0.011"/>
+  <testcase name="keyWrapping" classname="app.aurora.gallery.VaultCryptoTest" time="0.015"/>
+  <testcase name="seeking" classname="app.aurora.gallery.VaultCryptoTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

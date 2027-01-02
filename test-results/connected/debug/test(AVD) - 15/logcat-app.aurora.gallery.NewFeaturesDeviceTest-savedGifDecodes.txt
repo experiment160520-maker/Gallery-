@@ -1,0 +1,166 @@
+01-02 10:03:44.851  3734  3851 I TestRunner: started: savedGifDecodes(app.aurora.gallery.NewFeaturesDeviceTest)
+01-02 10:03:44.851  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.851  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.852  3734  3851 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+01-02 10:03:44.853  1476  1649 D WM-Processor: Processor cancelling eacca3ee-f56a-492f-b3d3-61b8340f39df
+01-02 10:03:44.853  1476  1649 D WM-Processor: WorkerWrapper could not be found for eacca3ee-f56a-492f-b3d3-61b8340f39df
+01-02 10:03:44.853  1476  1649 D WM-GreedyScheduler: Cancelling work ID eacca3ee-f56a-492f-b3d3-61b8340f39df
+01-02 10:03:44.855  1476  1649 D WM-SystemJobScheduler: Scheduling work ID 17848340-05e4-4038-b9f2-cb7cb5fab198Job ID 5320
+01-02 10:03:44.855  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.855  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.855  1476  1634 D WM-Processor: Processor cancelling 17848340-05e4-4038-b9f2-cb7cb5fab198
+01-02 10:03:44.855  1476  1634 D WM-Processor: WorkerWrapper could not be found for 17848340-05e4-4038-b9f2-cb7cb5fab198
+01-02 10:03:44.856  1476  1634 D WM-GreedyScheduler: Cancelling work ID 17848340-05e4-4038-b9f2-cb7cb5fab198
+01-02 10:03:44.859  1476  1634 D WM-SystemJobScheduler: Scheduling work ID 33ae8321-b419-4bf4-bb83-175ef49e2f7dJob ID 5321
+01-02 10:03:44.859  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.859  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.860  1476  1634 D WM-Processor: Processor cancelling 33ae8321-b419-4bf4-bb83-175ef49e2f7d
+01-02 10:03:44.860  1476  1634 D WM-Processor: WorkerWrapper could not be found for 33ae8321-b419-4bf4-bb83-175ef49e2f7d
+01-02 10:03:44.860  1476  1634 D WM-GreedyScheduler: Cancelling work ID 33ae8321-b419-4bf4-bb83-175ef49e2f7d
+01-02 10:03:44.861  1476  1634 D WM-SystemJobScheduler: Scheduling work ID 368dc33b-e462-46a3-9ccf-aeb99edf0a0dJob ID 5322
+01-02 10:03:44.862  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.862  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.862  1476  1634 D WM-Processor: Processor cancelling 368dc33b-e462-46a3-9ccf-aeb99edf0a0d
+01-02 10:03:44.863  1476  1634 D WM-Processor: WorkerWrapper could not be found for 368dc33b-e462-46a3-9ccf-aeb99edf0a0d
+01-02 10:03:44.863  3734  3851 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+01-02 10:03:44.863  1476  1634 D WM-GreedyScheduler: Cancelling work ID 368dc33b-e462-46a3-9ccf-aeb99edf0a0d
+01-02 10:03:44.864  1476  1634 D WM-SystemJobScheduler: Scheduling work ID 3bfc95f0-85a1-4ff7-b084-487a69cf2c74Job ID 5323
+01-02 10:03:44.865  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.865  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.865  1476  1649 D WM-Processor: Processor cancelling 3bfc95f0-85a1-4ff7-b084-487a69cf2c74
+01-02 10:03:44.865  1476  1649 D WM-Processor: WorkerWrapper could not be found for 3bfc95f0-85a1-4ff7-b084-487a69cf2c74
+01-02 10:03:44.866  1476  1649 D WM-GreedyScheduler: Cancelling work ID 3bfc95f0-85a1-4ff7-b084-487a69cf2c74
+01-02 10:03:44.866  1476  1649 D WM-SystemJobScheduler: Scheduling work ID 3b771ce8-3bc0-4116-917a-94252225c036Job ID 5324
+01-02 10:03:44.868  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.868  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.868  1476  1634 D WM-Processor: Processor cancelling 3b771ce8-3bc0-4116-917a-94252225c036
+01-02 10:03:44.868  1476  1634 D WM-Processor: WorkerWrapper could not be found for 3b771ce8-3bc0-4116-917a-94252225c036
+01-02 10:03:44.868  1476  1634 D WM-GreedyScheduler: Cancelling work ID 3b771ce8-3bc0-4116-917a-94252225c036
+01-02 10:03:44.869  1476  1634 D WM-SystemJobScheduler: Scheduling work ID 6b09c962-6095-4187-8af7-dac8eb268b1dJob ID 5325
+01-02 10:03:44.870  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.870  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.871  1476  1634 D WM-Processor: Processor cancelling 6b09c962-6095-4187-8af7-dac8eb268b1d
+01-02 10:03:44.871  1476  1634 D WM-Processor: WorkerWrapper could not be found for 6b09c962-6095-4187-8af7-dac8eb268b1d
+01-02 10:03:44.872  1476  1634 D WM-GreedyScheduler: Cancelling work ID 6b09c962-6095-4187-8af7-dac8eb268b1d
+01-02 10:03:44.879  1476  1634 D WM-SystemJobScheduler: Scheduling work ID 25a5211f-ac1c-477b-936d-9f5a36986529Job ID 5326
+01-02 10:03:44.886  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.886  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.887  1476  1634 D WM-Processor: Processor cancelling 25a5211f-ac1c-477b-936d-9f5a36986529
+01-02 10:03:44.887  1476  1634 D WM-Processor: WorkerWrapper could not be found for 25a5211f-ac1c-477b-936d-9f5a36986529
+01-02 10:03:44.888  1476  1634 D WM-GreedyScheduler: Cancelling work ID 25a5211f-ac1c-477b-936d-9f5a36986529
+01-02 10:03:44.888  1476  1634 D WM-SystemJobScheduler: Scheduling work ID f64e25a7-8e96-4a61-9878-2974800e8846Job ID 5327
+01-02 10:03:44.889  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.889  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.889  1476  1634 D WM-Processor: Processor cancelling f64e25a7-8e96-4a61-9878-2974800e8846
+01-02 10:03:44.889  1476  1634 D WM-Processor: WorkerWrapper could not be found for f64e25a7-8e96-4a61-9878-2974800e8846
+01-02 10:03:44.890  1476  1634 D WM-GreedyScheduler: Cancelling work ID f64e25a7-8e96-4a61-9878-2974800e8846
+01-02 10:03:44.891  1476  1634 D WM-SystemJobScheduler: Scheduling work ID f6b9081f-8d67-419a-86ac-31f33183a30aJob ID 5328
+01-02 10:03:44.891  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.891  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.892  1476  1634 D WM-Processor: Processor cancelling f6b9081f-8d67-419a-86ac-31f33183a30a
+01-02 10:03:44.892  1476  1634 D WM-Processor: WorkerWrapper could not be found for f6b9081f-8d67-419a-86ac-31f33183a30a
+01-02 10:03:44.892  1476  1634 D WM-GreedyScheduler: Cancelling work ID f6b9081f-8d67-419a-86ac-31f33183a30a
+01-02 10:03:44.893  1476  1634 D WM-SystemJobScheduler: Scheduling work ID 2c141b04-087d-493f-a3a2-2ad051704e8dJob ID 5329
+01-02 10:03:44.893  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.893  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.893  1476  1634 D WM-Processor: Processor cancelling 2c141b04-087d-493f-a3a2-2ad051704e8d
+01-02 10:03:44.893  1476  1634 D WM-Processor: WorkerWrapper could not be found for 2c141b04-087d-493f-a3a2-2ad051704e8d
+01-02 10:03:44.894  1476  1634 D WM-GreedyScheduler: Cancelling work ID 2c141b04-087d-493f-a3a2-2ad051704e8d
+01-02 10:03:44.895  1476  1634 D WM-SystemJobScheduler: Scheduling work ID 315b8b08-240e-47a9-951f-1258489f50f6Job ID 5330
+01-02 10:03:44.895  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.895  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.895  1476  1634 D WM-Processor: Processor cancelling 315b8b08-240e-47a9-951f-1258489f50f6
+01-02 10:03:44.895  1476  1634 D WM-Processor: WorkerWrapper could not be found for 315b8b08-240e-47a9-951f-1258489f50f6
+01-02 10:03:44.896  1476  1634 D WM-GreedyScheduler: Cancelling work ID 315b8b08-240e-47a9-951f-1258489f50f6
+01-02 10:03:44.896  1158  4273 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 175 [CONTEXT service_id=218 ]
+01-02 10:03:44.897  1476  1634 D WM-SystemJobScheduler: Scheduling work ID c6d9a1cc-e759-4e81-b9eb-c6a1205edbe7Job ID 5331
+01-02 10:03:44.897  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.897  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.898  1476  1649 D WM-Processor: Processor cancelling c6d9a1cc-e759-4e81-b9eb-c6a1205edbe7
+01-02 10:03:44.898  1476  1649 D WM-Processor: WorkerWrapper could not be found for c6d9a1cc-e759-4e81-b9eb-c6a1205edbe7
+01-02 10:03:44.898  1476  1649 D WM-GreedyScheduler: Cancelling work ID c6d9a1cc-e759-4e81-b9eb-c6a1205edbe7
+01-02 10:03:44.899  1476  1649 D WM-SystemJobScheduler: Scheduling work ID fd309346-b82b-4a57-b641-2d6e5cba1306Job ID 5332
+01-02 10:03:44.900  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.900  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.900  1476  1634 D WM-Processor: Processor cancelling fd309346-b82b-4a57-b641-2d6e5cba1306
+01-02 10:03:44.900  1476  1634 D WM-Processor: WorkerWrapper could not be found for fd309346-b82b-4a57-b641-2d6e5cba1306
+01-02 10:03:44.901  1476  1634 D WM-GreedyScheduler: Cancelling work ID fd309346-b82b-4a57-b641-2d6e5cba1306
+01-02 10:03:44.901  1476  1634 D WM-SystemJobScheduler: Scheduling work ID c5210c18-869b-451d-8a60-e84f5938e0fdJob ID 5333
+01-02 10:03:44.902  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.902  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.902  1476  1649 D WM-Processor: Processor cancelling c5210c18-869b-451d-8a60-e84f5938e0fd
+01-02 10:03:44.902  1476  1649 D WM-Processor: WorkerWrapper could not be found for c5210c18-869b-451d-8a60-e84f5938e0fd
+01-02 10:03:44.902  1476  1649 D WM-GreedyScheduler: Cancelling work ID c5210c18-869b-451d-8a60-e84f5938e0fd
+01-02 10:03:44.903  1476  1649 D WM-SystemJobScheduler: Scheduling work ID a9c59a01-5b53-4321-99c4-02bcb32445ecJob ID 5334
+01-02 10:03:44.903  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.904  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.904  1476  1634 D WM-Processor: Processor cancelling a9c59a01-5b53-4321-99c4-02bcb32445ec
+01-02 10:03:44.904  1476  1634 D WM-Processor: WorkerWrapper could not be found for a9c59a01-5b53-4321-99c4-02bcb32445ec
+01-02 10:03:44.904  1476  1634 D WM-GreedyScheduler: Cancelling work ID a9c59a01-5b53-4321-99c4-02bcb32445ec
+01-02 10:03:44.905  1476  1634 D WM-SystemJobScheduler: Scheduling work ID 989e84ca-4e28-4c7e-b7cb-84f6d20fb976Job ID 5335
+01-02 10:03:44.905  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.905  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.906  1476  1649 D WM-Processor: Processor cancelling 989e84ca-4e28-4c7e-b7cb-84f6d20fb976
+01-02 10:03:44.906  1476  1649 D WM-Processor: WorkerWrapper could not be found for 989e84ca-4e28-4c7e-b7cb-84f6d20fb976
+01-02 10:03:44.906  1476  1649 D WM-GreedyScheduler: Cancelling work ID 989e84ca-4e28-4c7e-b7cb-84f6d20fb976
+01-02 10:03:44.907  1476  1649 D WM-SystemJobScheduler: Scheduling work ID 732e35c2-f779-4c40-b9b2-8ede73367615Job ID 5336
+01-02 10:03:44.907  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.907  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.908  1476  1634 D WM-Processor: Processor cancelling 732e35c2-f779-4c40-b9b2-8ede73367615
+01-02 10:03:44.908  1476  1634 D WM-Processor: WorkerWrapper could not be found for 732e35c2-f779-4c40-b9b2-8ede73367615
+01-02 10:03:44.908  1476  1634 D WM-GreedyScheduler: Cancelling work ID 732e35c2-f779-4c40-b9b2-8ede73367615
+01-02 10:03:44.909  1476  1634 D WM-SystemJobScheduler: Scheduling work ID 655a41dc-eb58-4d51-b1d4-e40f0c44588bJob ID 5337
+01-02 10:03:44.909  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.909  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.909  1476  1649 D WM-Processor: Processor cancelling 655a41dc-eb58-4d51-b1d4-e40f0c44588b
+01-02 10:03:44.909  1476  1649 D WM-Processor: WorkerWrapper could not be found for 655a41dc-eb58-4d51-b1d4-e40f0c44588b
+01-02 10:03:44.910  1476  1649 D WM-GreedyScheduler: Cancelling work ID 655a41dc-eb58-4d51-b1d4-e40f0c44588b
+01-02 10:03:44.911  1476  1649 D WM-SystemJobScheduler: Scheduling work ID 2901e741-3ac1-447e-b79c-e98fce5f2b39Job ID 5338
+01-02 10:03:44.912  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.912  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.912  1476  1649 D WM-Processor: Processor cancelling 2901e741-3ac1-447e-b79c-e98fce5f2b39
+01-02 10:03:44.912  1476  1649 D WM-Processor: WorkerWrapper could not be found for 2901e741-3ac1-447e-b79c-e98fce5f2b39
+01-02 10:03:44.913  1476  1649 D WM-GreedyScheduler: Cancelling work ID 2901e741-3ac1-447e-b79c-e98fce5f2b39
+01-02 10:03:44.913  1476  1649 D WM-SystemJobScheduler: Scheduling work ID a8de915b-02e1-4190-a5e9-eddfe30339f2Job ID 5339
+01-02 10:03:44.914  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.914  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.914  1476  1634 D WM-Processor: Processor cancelling a8de915b-02e1-4190-a5e9-eddfe30339f2
+01-02 10:03:44.914  1476  1634 D WM-Processor: WorkerWrapper could not be found for a8de915b-02e1-4190-a5e9-eddfe30339f2
+01-02 10:03:44.914  1476  1634 D WM-GreedyScheduler: Cancelling work ID a8de915b-02e1-4190-a5e9-eddfe30339f2
+01-02 10:03:44.915  1476  1634 D WM-SystemJobScheduler: Scheduling work ID 530b1060-4451-45b4-b64b-9c3229d8af7eJob ID 5340
+01-02 10:03:44.916  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.916  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.916  1476  1634 D WM-Processor: Processor cancelling 530b1060-4451-45b4-b64b-9c3229d8af7e
+01-02 10:03:44.916  1476  1634 D WM-Processor: WorkerWrapper could not be found for 530b1060-4451-45b4-b64b-9c3229d8af7e
+01-02 10:03:44.916  1476  1634 D WM-GreedyScheduler: Cancelling work ID 530b1060-4451-45b4-b64b-9c3229d8af7e
+01-02 10:03:44.917  1476  1634 D WM-SystemJobScheduler: Scheduling work ID cb147f78-e828-4943-a803-41462decab22Job ID 5341
+01-02 10:03:44.917  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.917  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.918  1476  1649 D WM-Processor: Processor cancelling cb147f78-e828-4943-a803-41462decab22
+01-02 10:03:44.918  1476  1649 D WM-Processor: WorkerWrapper could not be found for cb147f78-e828-4943-a803-41462decab22
+01-02 10:03:44.918  1476  1649 D WM-GreedyScheduler: Cancelling work ID cb147f78-e828-4943-a803-41462decab22
+01-02 10:03:44.919  1476  1649 D WM-SystemJobScheduler: Scheduling work ID 348e440a-29f3-4af9-9303-09a726ddbc45Job ID 5342
+01-02 10:03:44.919  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.919  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.920  1476  1649 D WM-Processor: Processor cancelling 348e440a-29f3-4af9-9303-09a726ddbc45
+01-02 10:03:44.920  1476  1649 D WM-Processor: WorkerWrapper could not be found for 348e440a-29f3-4af9-9303-09a726ddbc45
+01-02 10:03:44.920  1476  1649 D WM-GreedyScheduler: Cancelling work ID 348e440a-29f3-4af9-9303-09a726ddbc45
+01-02 10:03:44.921  1476  1649 D WM-SystemJobScheduler: Scheduling work ID 56bce89f-8235-44da-b5b2-05aa73b307f0Job ID 5343
+01-02 10:03:44.921  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.921  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.922  1476  1634 D WM-Processor: Processor cancelling 56bce89f-8235-44da-b5b2-05aa73b307f0
+01-02 10:03:44.922  1476  1634 D WM-Processor: WorkerWrapper could not be found for 56bce89f-8235-44da-b5b2-05aa73b307f0
+01-02 10:03:44.922  1476  1634 D WM-GreedyScheduler: Cancelling work ID 56bce89f-8235-44da-b5b2-05aa73b307f0
+01-02 10:03:44.923  1476  1634 D WM-SystemJobScheduler: Scheduling work ID 77fae346-d960-4739-804a-cce8df96a5c4Job ID 5344
+01-02 10:03:44.923  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.923  1476  1634 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.924  1476  1649 D WM-Processor: Processor cancelling 77fae346-d960-4739-804a-cce8df96a5c4
+01-02 10:03:44.924  1476  1649 D WM-Processor: WorkerWrapper could not be found for 77fae346-d960-4739-804a-cce8df96a5c4
+01-02 10:03:44.924  1476  1649 D WM-GreedyScheduler: Cancelling work ID 77fae346-d960-4739-804a-cce8df96a5c4
+01-02 10:03:44.925  1476  1649 D WM-SystemJobScheduler: Scheduling work ID 9c900f08-099f-4337-a92b-6b3587769a80Job ID 5345
+01-02 10:03:44.925  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: c2e651cb-7c82-40ce-8455-fd7c38a1d137}. Requires device idle.
+01-02 10:03:44.925  1476  1649 D WM-GreedyScheduler: Ignoring {WorkSpec: e522ddcc-2a6e-4f00-a834-0a2bdb9d2e88}. Requires device idle.
+01-02 10:03:44.926  1476  1634 D WM-Processor: Processor cancelling 9c900f08-099f-4337-a92b-6b3587769a80
+01-02 10:03:44.926  1476  1634 D WM-Processor: WorkerWrapper could not be found for 9c900f08-099f-4337-a92b-6b3587769a80
+01-02 10:03:44.927  1476  1634 D WM-GreedyScheduler: Cancelling work ID 9c900f08-099f-4337-a92b-6b3587769a80
+01-02 10:03:44.927  3734  3851 I TestRunner: finished: savedGifDecodes(app.aurora.gallery.NewFeaturesDeviceTest)

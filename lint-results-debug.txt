@@ -1,0 +1,431 @@
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:124: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+            if (clears(result)) prefs.edit().remove(FAILS).remove(UNTIL).remove(BOOT).commit()
+                                                                                      ~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:128: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+        prefs.edit().putInt(FAILS, next.failures).putLong(UNTIL, next.lockedUntilMs).putInt(BOOT, next.bootId).commit()
+                                                                                                               ~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:236: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+        prefs.edit().putString(DECOY, hasher.create(pin).encode()).putInt(DECOY_LENGTH, pin.length).commit()
+                                                                                                    ~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:247: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+        prefs.edit().putString(DECOY_URI, folders.distinct().joinToString("\n")).commit()
+                                                                                 ~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:260: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+        prefs.edit().remove(DECOY).remove(DECOY_URI).remove(DECOY_LENGTH).commit()
+                                                                          ~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:264: Warning: Consider using apply() instead; commit writes its data to persistent storage immediately, whereas apply will handle it in the background [ApplySharedPref]
+        prefs.edit().putString(VAULT_BIO, b64(cipher.iv + cipher.doFinal(master))).commit()
+                                                                                   ~~~~~~~~
+
+   Explanation for issues of type "ApplySharedPref":
+   Consider using apply() instead of commit on shared preferences. Whereas
+   commit blocks and writes its data to persistent storage immediately, apply
+   will handle it in the background.
+
+/home/runner/work/Gallery-/Gallery-/app/src/main/res/xml/photo_widget_info.xml:5: Warning: Attribute targetCellWidth is only used in API level 31 and higher (current min is 30) [UnusedAttribute]
+    android:targetCellWidth="2"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/res/xml/photo_widget_info.xml:6: Warning: Attribute targetCellHeight is only used in API level 31 and higher (current min is 30) [UnusedAttribute]
+    android:targetCellHeight="2"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/res/xml/photo_widget_info.xml:10: Warning: Attribute previewLayout is only used in API level 31 and higher (current min is 30) [UnusedAttribute]
+    android:previewLayout="@layout/photo_widget"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedAttribute":
+   This check finds attributes set in XML files that were introduced in a
+   version newer than the oldest version targeted by your application (with
+   the minSdkVersion attribute).
+
+   This is not an error; the application will simply ignore the attribute.
+   However, if the attribute is important to the appearance or functionality
+   of your application, you should consider finding an alternative way to
+   achieve the same result with only available attributes, and then you can
+   optionally create a copy of the layout in a layout-vNN folder which will be
+   used on API NN or higher where you can take advantage of the newer
+   attribute.
+
+   Note: This check does not only apply to attributes. For example, some tags
+   can be unused too, such as the new <tag> element in layouts introduced in
+   API 21.
+
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Special.kt:131: Warning: Avoid passing null as the view root (needed to resolve layout parameters on the inflated layout's root element) [InflateParams]
+        factory = { (LayoutInflater.from(it).inflate(R.layout.player, null) as PlayerView).also { view -> view.player = player } },
+                                                                      ~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Video.kt:244: Warning: Avoid passing null as the view root (needed to resolve layout parameters on the inflated layout's root element) [InflateParams]
+            factory = { (LayoutInflater.from(it).inflate(R.layout.player360, null) as PlayerView).also { view -> view.player = player } },
+                                                                             ~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Video.kt:248: Warning: Avoid passing null as the view root (needed to resolve layout parameters on the inflated layout's root element) [InflateParams]
+            factory = { (LayoutInflater.from(it).inflate(R.layout.player, null) as PlayerView).also { view -> view.player = player } },
+                                                                          ~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/extra/ViewActivity.kt:117: Warning: Avoid passing null as the view root (needed to resolve layout parameters on the inflated layout's root element) [InflateParams]
+                (LayoutInflater.from(it).inflate(R.layout.player, null) as PlayerView).also { view ->
+                                                                  ~~~~
+
+   Explanation for issues of type "InflateParams":
+   When inflating a layout, avoid passing in null as the parent view, since
+   otherwise any layout parameters on the root of the inflated layout will be
+   ignored.
+
+   https://www.bignerdranch.com/blog/understanding-androids-layoutinflater-inflate/
+
+/home/runner/work/Gallery-/Gallery-/app/src/main/AndroidManifest.xml:22: Warning: An activity in this app supports picture-in-picture and the targetSdkVersion is 31 or above; it is therefore strongly recommended to call both setAutoEnterEnabled(true) and setSourceRectHint(...) [PictureInPictureIssue]
+    <application
+     ~~~~~~~~~~~
+
+   Explanation for issues of type "PictureInPictureIssue":
+   Starting in Android 12, the recommended approach for enabling
+   picture-in-picture (PiP) has changed. If your app does not use the new
+   approach, your app's transition animations will be of poor quality compared
+   to other apps. The new approach requires calling setAutoEnterEnabled(true)
+   and setSourceRectHint(...).
+
+   https://developer.android.com/develop/ui/views/picture-in-picture#smoother-transition
+
+/home/runner/work/Gallery-/Gallery-/app/src/main/AndroidManifest.xml:86: Warning: Redundant label can be removed [RedundantLabel]
+            android:label="Aurora Gallery"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "RedundantLabel":
+   When an activity does not have a label attribute, it will use the one from
+   the application tag. Since the application has already specified the same
+   label, the label on this activity can be omitted.
+
+/home/runner/work/Gallery-/Gallery-/app/src/main/AndroidManifest.xml:25: Warning: The attribute android:dataExtractionRules only applies for Android 12 and higher; since minSdkVersion is API 30 you should also set android:fullBackupContent [DataExtractionRules]
+        android:dataExtractionRules="@xml/data_extraction_rules"
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/MainActivity.kt:33: Hint: Prefer mutableIntStateOf instead of mutableStateOf [AutoboxingStateCreation from androidx.compose.runtime]
+    var permissionTick by mutableStateOf(0)
+                          ~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/Prefs.kt:30: Hint: Prefer mutableIntStateOf instead of mutableStateOf [AutoboxingStateCreation from androidx.compose.runtime]
+        Value(mutableStateOf(store.getInt(key, default))) { store.edit().putInt(key, it).apply() }
+              ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "AutoboxingStateCreation":
+   Calling mutableStateOf<T>() when T is either backed by a primitive type on
+   the JVM or is a value class results in a state implementation that requires
+   all state values to be boxed. This usually causes an additional allocation
+   for each state write, and adds some additional work to auto-unbox values
+   when reading the value of the state. Instead, prefer to use a specialized
+   primitive state implementation for Int, Long, Float, and Double when the
+   state does not need to track null values and does not override the default
+   SnapshotMutationPolicy. See mutableIntStateOf(), mutableLongStateOf(),
+   mutableFloatStateOf(), and mutableDoubleStateOf() for more information.
+
+   Vendor: Jetpack Compose
+   Identifier: androidx.compose.runtime
+   Feedback: https://issuetracker.google.com/issues/new?component=612128
+
+/home/runner/work/Gallery-/Gallery-/app/src/main/res/layout/photo_widget.xml:6: Warning: Possible overdraw: Root element paints background @color/ink with a theme that also paints a background (inferred theme is @style/AppTheme) [Overdraw]
+    android:background="@color/ink">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "Overdraw":
+   If you set a background drawable on a root view, then you should use a
+   custom theme where the theme background is null. Otherwise, the theme
+   background will be painted first, only to have your custom background
+   completely cover it; this is called "overdraw".
+
+   NOTE: This detector relies on figuring out which layouts are associated
+   with which activities based on scanning the Java code, and it's currently
+   doing that using an inexact pattern matching algorithm. Therefore, it can
+   incorrectly conclude which activity the layout is associated with and then
+   wrongly complain that a background-theme is hidden.
+
+   If you want your custom background on multiple pages, then you should
+   consider making a custom theme with your custom background and just using
+   that theme instead of a root element background.
+
+   Of course it's possible that your custom drawable is translucent and you
+   want it to be mixed with the background. However, you will get better
+   performance if you pre-mix the background with your drawable and use that
+   resulting image or color as a custom theme background instead.
+
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/core/FileEngine.kt:116: Warning: Consider also using StorageManager#getAllocatableBytes and allocateBytes which will consider clearable cached data [UsableSpace]
+        if (needed > 0 && needed >= destination.usableSpace) {
+                                                ~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/Vault.kt:99: Warning: Consider also using StorageManager#getAllocatableBytes and allocateBytes which will consider clearable cached data [UsableSpace]
+        check(context.noBackupFilesDir.usableSpace > item.size + (64L shl 20)) { "Not enough free space" }
+                                       ~~~~~~~~~~~
+
+   Explanation for issues of type "UsableSpace":
+   When you need to allocate disk space for large files, consider using the
+   new allocateBytes(FileDescriptor, long) API, which will automatically clear
+   cached files belonging to other apps (as needed) to meet your request.
+
+   When deciding if the device has enough disk space to hold your new data,
+   call getAllocatableBytes(UUID) instead of using getUsableSpace(), since the
+   former will consider any cached data that the system is willing to clear on
+   your behalf.
+
+   Note that these methods require API level 26. If your app is running on
+   older devices, you will probably need to use both APIs, conditionally
+   switching on Build.VERSION.SDK_INT. Lint only looks in the same compilation
+   unit to see if you are already using both APIs, so if it warns even though
+   you are already using the new API, consider moving the calls to the same
+   file or suppressing the warning.
+
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Actions.kt:65: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+        val uris = if (!removeLocation) items.map { Uri.parse(it.uri) } else {
+                                                    ~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Actions.kt:78: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                        activity.contentResolver.openInputStream(Uri.parse(item.uri))!!.use { input ->
+                                                                 ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Actions.kt:113: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+        } else trashBatches(items.map { Uri.parse(it.uri) }.chunked(MediaJobs.BATCH))
+                                        ~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Actions.kt:130: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+            return moveWithPermission(items.map { Uri.parse(it.uri) }.chunked(MediaJobs.BATCH), relativePath!!)
+                                                  ~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Actions.kt:154: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+            val uri = Uri.parse(item.uri)
+                      ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Actions.kt:185: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+        } else renameBatches(items.map { Uri.parse(it.uri) }.zip(names).chunked(MediaJobs.BATCH))
+                                         ~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Create.kt:38: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+    ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, Uri.parse(uri))) { decoder, info, _ ->
+                                                                                 ~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Create.kt:58: Warning: Use the KTX function createBitmap instead? [UseKtx]
+    val out = Bitmap.createBitmap(width / shrink, height / shrink, Bitmap.Config.ARGB_8888)
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Create.kt:86: Warning: Use the KTX function createBitmap instead? [UseKtx]
+        val frame = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Create.kt:107: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+        context.contentResolver.openFileDescriptor(Uri.parse(item.uri), "r")!!.use { retriever.setDataSource(it.fileDescriptor) }
+                                                   ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Editor.kt:125: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+            runCatching { decode(activity, Uri.parse(item.uri), 2_500_000) }.onFailure { failed = true }.getOrNull()
+                                           ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Editor.kt:140: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                    val full = turn(decode(activity, Uri.parse(item.uri), 24_000_000), q, f)
+                                                     ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Editor.kt:145: Warning: Use the KTX function createBitmap instead? [UseKtx]
+                    val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Editor.kt:157: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                        val from = activity.contentResolver.openInputStream(Uri.parse(item.uri))!!.use { ExifInterface(it) }
+                                                                            ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Editor.kt:246: Warning: Use the KTX extension function Canvas.withClip instead? [UseKtx]
+                        val saved = native.save()
+                                    ~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Home.kt:70: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+                activity.getSharedPreferences("primary", 0).edit().putBoolean("skippedPin", true).apply()
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/MainActivity.kt:153: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+        startActivity(Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:$packageName")))
+                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/MainActivity.kt:158: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/Ops.kt:155: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+    var uri = Uri.parse(item.uri)
+              ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/Prefs.kt:27: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        Value(mutableStateOf(store.getBoolean(key, default))) { store.edit().putBoolean(key, it).apply() }
+                                                                ~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/Prefs.kt:30: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        Value(mutableStateOf(store.getInt(key, default))) { store.edit().putInt(key, it).apply() }
+                                                            ~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/Prefs.kt:33: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        Value(mutableStateOf(store.getString(key, default) ?: default)) { store.edit().putString(key, it).apply() }
+                                                                          ~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/Prefs.kt:36: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        Value(mutableStateOf(store.getStringSet(key, emptySet())!!.toSet())) { store.edit().putStringSet(key, it).apply() }
+                                                                               ~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/Prefs.kt:40: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            store.edit().putString(key, it.name).apply()
+            ~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/Prefs.kt:146: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        if (keepVideoPosition.value) positions.edit().putLong(id.toString(), ms).apply()
+                                     ~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/Prefs.kt:152: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        positions.edit().clear().apply()
+        ~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:96: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+    val decoyFolders: List<Uri> get() = prefs.getString(DECOY_URI, null)?.split('\n')?.filter { it.isNotEmpty() }?.map { Uri.parse(it) }.orEmpty()
+                                                                                                                         ~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:106: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+    fun setAppLock(enabled: Boolean) = prefs.edit().putBoolean(APP_LOCK, enabled).apply()
+                                       ~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:107: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+    fun setBiometricUnlock(enabled: Boolean) = prefs.edit().putBoolean(BIOMETRIC, enabled).apply()
+                                               ~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:124: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            if (clears(result)) prefs.edit().remove(FAILS).remove(UNTIL).remove(BOOT).commit()
+                                ~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:128: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        prefs.edit().putInt(FAILS, next.failures).putLong(UNTIL, next.lockedUntilMs).putInt(BOOT, next.bootId).commit()
+        ~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:146: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        if (prefs.getInt(key, 0) != pin.length) prefs.edit().putInt(key, pin.length).apply()
+                                                ~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:163: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            prefs.edit()
+            ~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:186: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            prefs.edit()
+            ~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:202: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            prefs.edit()
+            ~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:236: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        prefs.edit().putString(DECOY, hasher.create(pin).encode()).putInt(DECOY_LENGTH, pin.length).commit()
+        ~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:247: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        prefs.edit().putString(DECOY_URI, folders.distinct().joinToString("\n")).commit()
+        ~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:260: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        prefs.edit().remove(DECOY).remove(DECOY_URI).remove(DECOY_LENGTH).commit()
+        ~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:264: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        prefs.edit().putString(VAULT_BIO, b64(cipher.iv + cipher.doFinal(master))).commit()
+        ~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:270: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+    fun clearVaultBiometric() = prefs.edit().remove(VAULT_BIO).apply()
+                                ~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Special.kt:60: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+    val uri = Uri.parse(item.uri)
+              ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Special.kt:79: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                model = Uri.parse(item.uri), contentDescription = item.name, imageLoader = loader, modifier = Modifier.fillMaxSize(),
+                        ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Special.kt:101: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                val all = read(context, Uri.parse(item.uri), 0, item.size.toInt())
+                                        ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Special.kt:117: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+            setMediaSource(ProgressiveMediaSource.Factory(factory).createMediaSource(PlayerItem.fromUri(Uri.parse(item.uri))))
+                                                                                                        ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Special.kt:142: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, Uri.parse(item.uri))) { decoder, info, _ ->
+                                                                                             ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/TextIndex.kt:72: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+        ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, Uri.parse(item.uri))) { decoder, info, _ ->
+                                                                                     ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/Thumbs.kt:54: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+    val uri = Uri.parse(item.uri)
+              ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/Thumbs.kt:94: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+        resolver.openFileDescriptor(Uri.parse(item.uri), "r")!!.use { retriever.setDataSource(it.fileDescriptor) }
+                                    ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Tools.kt:234: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+    resolver.openFileDescriptor(Uri.parse(item.uri), "r")!!.use { fd ->
+                                ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/VaultUi.kt:71: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+    override fun getUri(): Uri = Uri.parse("vault://${entry.id}")
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/VaultUi.kt:321: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+        VideoPlayer(actions, PlayItem(entry.id.hashCode().toLong(), entry.name, Uri.parse("vault://${entry.id}"), null, factory), onClose = { playing = null })
+                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Video.kt:595: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                    actions.activity.contentResolver.openFileDescriptor(Uri.parse(item.uri), "r")!!.use { retriever.setDataSource(it.fileDescriptor) }
+                                                                        ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Video.kt:625: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+        activity.contentResolver.openFileDescriptor(Uri.parse(item.uri), "r")!!.use { retriever.setDataSource(it.fileDescriptor) }
+                                                    ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Viewer.kt:152: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                actions, PlayItem(item.id, item.name, Uri.parse(item.uri), item),
+                                                      ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Viewer.kt:191: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                    model = Uri.parse(shown.uri),
+                            ~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Viewer.kt:237: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                            activity.open(Intent(Intent.ACTION_VIEW).setDataAndType(Uri.parse(item.uri), item.mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+                                                                                    ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Viewer.kt:240: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                            activity.open(Intent.createChooser(Intent(Intent.ACTION_ATTACH_DATA).setDataAndType(Uri.parse(item.uri), item.mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "Set as"))
+                                                                                                                ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Viewer.kt:303: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+            val done = withContext(Dispatchers.IO) { runCatching { PhotoWidget.choose(activity, Uri.parse(item.uri)) }.isSuccess }
+                                                                                                ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Viewer.kt:319: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                ZoomableAsyncImage(Uri.parse(photo.uri), photo.name, Modifier.fillMaxSize(), imageLoader = actions.session.imageLoader)
+                                   ~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Viewer.kt:367: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+    val source = android.graphics.ImageDecoder.createSource(activity.contentResolver, Uri.parse(item.uri))
+                                                                                      ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Viewer.kt:448: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+                Uri.parse(photos[at].value.uri), photos[at].value.name, actions.session.imageLoader,
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Viewer.kt:481: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+    var uri = Uri.parse(item.uri)
+              ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Viewer.kt:486: Warning: Use the KTX extension function String.toUri instead? [UseKtx]
+            activity.contentResolver.openFileDescriptor(Uri.parse(item.uri), "r")!!.use { r.setDataSource(it.fileDescriptor) }
+                                                        ~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseKtx":
+   The Android KTX libraries decorates the Android platform SDK as well as
+   various libraries with more convenient extension functions available from
+   Kotlin, allowing you to use default parameters, named parameters, and
+   more.
+
+   Available options:
+
+   **remove-defaults** (default is true):
+   Whether to skip arguments that match the defaults provided by the extension.
+
+   Extensions often provide default values for some of the parameters. For example:
+   ```kotlin
+   fun Path.readLines(charset: Charset = Charsets.UTF_8): List<String> { return Files.readAllLines(this, charset) }
+   ```
+   This lint check will by default automatically omit parameters that match the default, so if your code was calling
+
+   ```kotlin
+   Files.readAllLines(file, Charset.UTF_8)
+   ```
+   lint would replace this with
+   ```kotlin
+   file.readLines()
+   ```
+   rather than
+
+   ```kotlin
+   file.readLines(Charset.UTF_8
+   ```
+   You can turn this behavior off using this option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="remove-defaults" value="true" />
+       </issue>
+   </lint>
+   ```
+
+   **require-present** (default is true):
+   Whether to only offer extensions already available.
+
+   This option lets you only have lint suggest extension replacements if those extensions are already available on the class path (in other words, you're already depending on the library containing the extension method.)
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="require-present" value="true" />
+       </issue>
+   </lint>
+   ```
+
+0 errors, 82 warnings, 2 hints

@@ -1,0 +1,16 @@
+01-02 10:03:49.595  3734  3851 I TestRunner: started: exactlyOneHomeScreenIconAtATime(app.aurora.gallery.NewFeaturesDeviceTest)
+01-02 10:03:49.596  3734  3734 D LifecycleMonitor: Lifecycle status change: app.aurora.gallery.extra.ViewActivity@41d073b in: DESTROYED
+01-02 10:03:49.596  3734  3734 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@35a84bd
+01-02 10:03:49.599  3734  3851 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+01-02 10:03:49.607  1344  1344 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+01-02 10:03:49.628  3734  3851 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+01-02 10:03:49.639   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.641   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.641   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.641   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.642   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.642   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.642   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.643   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.643   556   585 W IPCThreadState: Sending oneway calls to frozen process.
+01-02 10:03:49.647  3734  3851 I TestRunner: finished: exactlyOneHomeScreenIconAtATime(app.aurora.gallery.NewFeaturesDeviceTest)

@@ -1,0 +1,5 @@
+01-02 10:04:12.318  3734  3851 I TestRunner: started: pinsCannotMatch(app.aurora.gallery.SecurityDeviceTest)
+01-02 10:04:17.297   556   820 D ConnectivityService: releasing NetworkRequest [ REQUEST id=139, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Forbidden: LOCAL_NETWORK Uid: 10144 RequestorUid: 10144 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ] (release request)
+01-02 10:04:17.298   556   820 I ConnectivityService: Update capabilities for net 101 : -FOREGROUND
+01-02 10:04:17.304   358   412 I netd    : networkSetPermissionForNetwork(101, 1) <5.84ms>
+01-02 10:04:17.696  3734  3851 I TestRunner: finished: pinsCannotMatch(app.aurora.gallery.SecurityDeviceTest)

@@ -1,0 +1,189 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:processDebugNavigationResources
+> Task :app:javaPreCompileDebug FROM-CACHE
+> Task :app:parseDebugLocalResources
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:compileDebugNavigationResources FROM-CACHE
+> Task :app:generateDebugRFile
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug FROM-CACHE
+> Task :app:mergeDebugResources
+
+> Task :app:processDebugMainManifest
+/home/runner/work/Gallery-/Gallery-/app/src/main/AndroidManifest.xml:20:5-87 Warning:
+	uses-permission#android.permission.INTERNET was tagged at AndroidManifest.xml:20 to remove other declarations but no other declaration present
+
+> Task :app:processDebugManifest
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:extractProguardFiles
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseNativeLibs
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:generateReleaseResources FROM-CACHE
+> Task :app:packageReleaseResources
+> Task :app:processReleaseNavigationResources FROM-CACHE
+> Task :app:parseReleaseLocalResources FROM-CACHE
+> Task :app:generateReleaseRFile FROM-CACHE
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libjpeg.so, libleptonica.so, libpngx.so, libtesseract.so. Run with --info option to learn more.
+
+> Task :app:processDebugResources
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:mergeReleaseArtProfile
+> Task :app:checkReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:compileReleaseNavigationResources FROM-CACHE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease FROM-CACHE
+
+> Task :app:processReleaseMainManifest
+/home/runner/work/Gallery-/Gallery-/app/src/main/AndroidManifest.xml:20:5-87 Warning:
+	uses-permission#android.permission.INTERNET was tagged at AndroidManifest.xml:20 to remove other declarations but no other declaration present
+
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseStartupProfile
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:mergeReleaseResources
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:processReleaseResources
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:generateDebugGlobalSynthetics FROM-CACHE
+> Task :app:checkDebugDuplicateClasses
+> Task :app:desugarDebugFileDependencies FROM-CACHE
+> Task :app:compressDebugAssets
+> Task :app:mergeLibDexDebug FROM-CACHE
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libjpeg.so, libleptonica.so, libpngx.so, libtesseract.so. Run with --info option to learn more.
+
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeExtDexDebug
+> Task :app:compileDebugKotlin
+> Task :app:compileReleaseKotlin
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/MainActivity.kt:56:9 Unused return value of 'runCatching'.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/MainActivity.kt:211:55 Unused return value of 'runCatching'.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/core/FileEngine.kt:376:17 Java type mismatch: inferred type is 'File?', but 'File' was expected.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/Ops.kt:77:9 Unused return value of 'runCatching'.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/TextIndex.kt:26:9 Unused return value of 'runCatching'.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/Vault.kt:115:13 Unused return value of 'runCatching'.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/extra/ViewActivity.kt:88:21 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:251:33 Unused return value of 'runCatching'.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Actions.kt:306:29 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Actions.kt:346:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Editor.kt:290:33 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Home.kt:290:86 'val Icons.Rounded.ViewList: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.ViewList.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Home.kt:567:13 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Special.kt:51:72 Expression is unused.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Tools.kt:116:13 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Tools.kt:210:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Tools.kt:388:13 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Video.kt:190:13 Unused return value of 'runCatching'.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Video.kt:442:21 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Video.kt:536:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Video.kt:593:13 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Viewer.kt:154:105 Expression is unused.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Viewer.kt:155:100 Expression is unused.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Viewer.kt:484:23 Unused return value of 'runCatching'.
+
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/MainActivity.kt:56:9 Unused return value of 'runCatching'.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/MainActivity.kt:211:55 Unused return value of 'runCatching'.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/core/FileEngine.kt:376:17 Java type mismatch: inferred type is 'File?', but 'File' was expected.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/Ops.kt:77:9 Unused return value of 'runCatching'.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/TextIndex.kt:26:9 Unused return value of 'runCatching'.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/data/Vault.kt:115:13 Unused return value of 'runCatching'.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/extra/ViewActivity.kt:88:21 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/security/SecurityStore.kt:251:33 Unused return value of 'runCatching'.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Actions.kt:306:29 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Actions.kt:346:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Editor.kt:290:33 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Home.kt:290:86 'val Icons.Rounded.ViewList: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.ViewList.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Home.kt:567:13 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Special.kt:51:72 Expression is unused.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Tools.kt:116:13 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Tools.kt:210:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Tools.kt:388:13 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Video.kt:190:13 Unused return value of 'runCatching'.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Video.kt:442:21 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Video.kt:536:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Video.kt:593:13 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Viewer.kt:154:105 Expression is unused.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Viewer.kt:155:100 Expression is unused.
+w: file:///home/runner/work/Gallery-/Gallery-/app/src/main/java/app/aurora/gallery/ui/Viewer.kt:484:23 Unused return value of 'runCatching'.
+
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:compressDebugJavaRes
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:generateDebugLintReportModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compressDebugUnitTestJavaRes FROM-CACHE
+> Task :app:extractDebugUnitTestJavaRes
+> Task :app:testDebugUnitTest
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:compressReleaseJavaRes FROM-CACHE
+> Task :app:mergeReleaseJavaResource
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:mergeDebugJavaResource
+> Task :app:lintAnalyzeDebug
+> Task :app:produceReleaseComposeMapping
+> Task :app:minifyReleaseWithR8
+> Task :app:dexBuilderDebug
+> Task :app:reportReleaseComposeMappingErrors
+> Task :app:mergeProjectDexDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:mergeReleaseComposeMapping
+> Task :app:convertShrunkResourcesToBinaryRelease
+> Task :app:optimizeReleaseResources
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+
+> Task :app:lintReportDebug
+Wrote HTML report to file:///home/runner/work/Gallery-/Gallery-/app/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///home/runner/work/Gallery-/Gallery-/app/build/reports/lint-results-debug.sarif
+
+> Task :app:lintDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798883786338.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Gallery-/Gallery-/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 3m 16s
+97 actionable tasks: 81 executed, 16 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html

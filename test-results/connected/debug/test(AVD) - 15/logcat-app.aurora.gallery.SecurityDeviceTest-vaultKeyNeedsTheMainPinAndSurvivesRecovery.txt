@@ -1,0 +1,4 @@
+01-02 10:04:01.131  3734  3851 I TestRunner: started: vaultKeyNeedsTheMainPinAndSurvivesRecovery(app.aurora.gallery.SecurityDeviceTest)
+01-02 10:04:04.015   358   412 I netd    : tetherGetStats() -> {[]} <0.31ms>
+01-02 10:04:04.884  1158  1158 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.scheduler.ACTION_PROXY_SCHEDULE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+01-02 10:04:07.805  3734  3851 I TestRunner: finished: vaultKeyNeedsTheMainPinAndSurvivesRecovery(app.aurora.gallery.SecurityDeviceTest)

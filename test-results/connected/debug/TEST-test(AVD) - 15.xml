@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="16" failures="0" errors="0" skipped="0" time="0.000" timestamp="2027-01-02T10:11:35" hostname="localhost">
+  <testsuite name="app.aurora.gallery.FileOpsDeviceTest" tests="2" failures="0" errors="0" skipped="0" time="108.721" timestamp="2027-01-02T10:11:35" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="loadLargeLibraryFromMediaStore" classname="app.aurora.gallery.FileOpsDeviceTest" time="48.571" />
+    <testcase name="moveCopyTrashRestoreManyFiles" classname="app.aurora.gallery.FileOpsDeviceTest" time="60.150" />
+  </testsuite>
+  <testsuite name="app.aurora.gallery.NewFeaturesDeviceTest" tests="6" failures="0" errors="0" skipped="0" time="4.055" timestamp="2027-01-02T10:11:35" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="lockedAlbumStaysOutOfTheLibraryUntilUnlocked" classname="app.aurora.gallery.NewFeaturesDeviceTest" time="0.399" />
+    <testcase name="savedGifDecodes" classname="app.aurora.gallery.NewFeaturesDeviceTest" time="0.075" />
+    <testcase name="textInsidePicturesIsReadAndStoredEncrypted" classname="app.aurora.gallery.NewFeaturesDeviceTest" time="0.380" />
+    <testcase name="otherAppsCanOpenOnePhoto" classname="app.aurora.gallery.NewFeaturesDeviceTest" time="3.028" />
+    <testcase name="exactlyOneHomeScreenIconAtATime" classname="app.aurora.gallery.NewFeaturesDeviceTest" time="0.035" />
+    <testcase name="widgetKeepsOnlyASmallCopy" classname="app.aurora.gallery.NewFeaturesDeviceTest" time="0.138" />
+  </testsuite>
+  <testsuite name="app.aurora.gallery.SecurityDeviceTest" tests="5" failures="0" errors="0" skipped="0" time="27.896" timestamp="2027-01-02T10:11:35" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="twoPinsOpenTwoProfiles" classname="app.aurora.gallery.SecurityDeviceTest" time="6.038" />
+    <testcase name="decoyPinDoesNotResetTheGuessCounter" classname="app.aurora.gallery.SecurityDeviceTest" time="5.296" />
+    <testcase name="vaultKeyNeedsTheMainPinAndSurvivesRecovery" classname="app.aurora.gallery.SecurityDeviceTest" time="6.673" />
+    <testcase name="pinsAreNotStoredAndAttemptsAreLimited" classname="app.aurora.gallery.SecurityDeviceTest" time="4.511" />
+    <testcase name="pinsCannotMatch" classname="app.aurora.gallery.SecurityDeviceTest" time="5.378" />
+  </testsuite>
+  <testsuite name="app.aurora.gallery.ThumbnailDeviceTest" tests="1" failures="0" errors="0" skipped="0" time="0.371" timestamp="2027-01-02T10:11:35" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="thumbnailsAreAsSharpAsTheTile" classname="app.aurora.gallery.ThumbnailDeviceTest" time="0.371" />
+  </testsuite>
+  <testsuite name="app.aurora.gallery.UiTest" tests="1" failures="0" errors="0" skipped="0" time="434.686" timestamp="2027-01-02T10:11:35" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="fullJourney" classname="app.aurora.gallery.UiTest" time="434.686" />
+  </testsuite>
+  <testsuite name="app.aurora.gallery.VaultDeviceTest" tests="1" failures="0" errors="0" skipped="0" time="0.848" timestamp="2027-01-02T10:11:35" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="importVerifyRestoreDelete" classname="app.aurora.gallery.VaultDeviceTest" time="0.848" />
+  </testsuite>
+</testsuites>
