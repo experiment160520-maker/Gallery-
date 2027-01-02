@@ -1,5 +1,6 @@
 package app.aurora.gallery.ui
 
+import app.aurora.gallery.data.TextIndex
 import android.content.ContentResolver
 import android.content.ContentUris
 import android.graphics.Bitmap
@@ -45,13 +46,20 @@ fun SearchScreen(actions: Actions, library: Library) = Page("Search", actions.ac
     var query by remember { mutableStateOf("") }
     var filter by remember { mutableStateOf(Filter.ALL) }
     var includeHidden by remember { mutableStateOf(false) }
-    val results by produceState<List<MediaItem>?>(null, query, filter, includeHidden, library.items, prefs.tags.value) {
+    // Words read from inside pictures. Only the main gallery has them.
+    val activity = actions.activity
+    val job by OpsCenter.status.collectAsState()
+    var deleted by remember { mutableIntStateOf(0) }
+    val words by produceState(emptyMap<Long, String>(), job?.finished, deleted) {
+        value = if (actions.session.primary) withContext(Dispatchers.IO) { TextIndex.texts(activity) } else emptyMap()
+    }
+    val results by produceState<List<MediaItem>?>(null, query, filter, includeHidden, library.items, prefs.tags.value, words) {
         delay(180)
         val source = if (includeHidden) library.all.sortedByDescending { it.dateMs } else library.items
         val favorites = prefs.favoriteIds()
         val tags = prefs.tagMap()
         value = withContext(Dispatchers.Default) {
-            MediaQueries.search(source, query, filter, favorites, System.currentTimeMillis(), tags = tags)
+            MediaQueries.search(source, query, filter, favorites, System.currentTimeMillis(), tags = tags, text = words)
         }
     }
     LaunchedEffect(query) {
@@ -60,8 +68,24 @@ fun SearchScreen(actions: Actions, library: Library) = Page("Search", actions.ac
     }
     OutlinedTextField(
         query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp).testTag("search"),
-        singleLine = true, label = { Text("Name, folder, date or type") },
+        singleLine = true, label = { Text(if (words.isEmpty()) "Name, folder, date or type" else "Name, date, type or words in a photo") },
     )
+    if (actions.session.primary) Row(Modifier.padding(horizontal = 8.dp)) {
+        TextButton({
+            val app = activity.applicationContext
+            val items = library.all
+            val started = OpsCenter.run(activity, "Reading text in pictures") { cancelled, progress ->
+                val (read, failed) = TextIndex.update(app, items, cancelled, progress)
+                "Read $read photos" + (if (failed > 0) ", $failed could not be read" else "") to emptyList<String>()
+            }
+            if (!started) activity.toast("Another job is running")
+        }) { Text("Read text in pictures") }
+        if (words.isNotEmpty()) TextButton({
+            TextIndex.delete(activity)
+            deleted++
+        }) { Text("Delete text index") }
+    }
+    if (actions.session.primary) OpsBanner()
     Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
         for (f in Filter.entries) FilterChip(filter == f, { filter = f }, { Text(f.label) }, Modifier.padding(end = 6.dp))
         if (actions.session.primary && prefs.hiddenAlbums.value.isNotEmpty()) {
