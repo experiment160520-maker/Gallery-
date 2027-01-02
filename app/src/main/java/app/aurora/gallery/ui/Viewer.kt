@@ -227,6 +227,7 @@ fun ViewerScreen(actions: Actions, initial: List<MediaItem>, start: Int) {
                             activity.open(Intent.createChooser(Intent(Intent.ACTION_ATTACH_DATA).setDataAndType(Uri.parse(item.uri), item.mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "Set as"))
                         }
                         if (session.primary) {
+                            entry("Tags") { actions.ask = Ask.Tag(listOf(item)) }
                             entry("Rename") { actions.ask = Ask.Rename(item) }
                             if (!item.isVideo && !item.isGif) entry("Save as another format or size") { converting = true }
                             entry("Move") { actions.ask = Ask.Transfer(listOf(item), true) }

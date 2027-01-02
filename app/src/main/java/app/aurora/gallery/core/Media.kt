@@ -61,7 +61,13 @@ object MediaQueries {
     }
 
     /** Every word must appear in the name, folder, type or date (for example "march 2026 video"). */
-    fun search(items: List<MediaItem>, query: String, filter: Filter, favorites: Set<Long>, now: Long, zone: TimeZone = TimeZone.getDefault()): List<MediaItem> {
+    fun search(
+        items: List<MediaItem>, query: String, filter: Filter, favorites: Set<Long>, now: Long,
+        zone: TimeZone = TimeZone.getDefault(),
+        tags: Map<Long, Set<String>> = emptyMap(),
+        /** Words found inside a picture, lower case. */
+        text: Map<Long, String> = emptyMap(),
+    ): List<MediaItem> {
         val words = query.lowercase(Locale.ROOT).split(' ').filter { it.isNotBlank() }
         if (words.isEmpty()) return if (filter == Filter.ALL) items else items.filter { matches(it, filter, favorites, now) }
         val format = SimpleDateFormat("d MMMM yyyy yyyy-MM-dd EEEE", Locale.ENGLISH).apply { timeZone = zone }
@@ -73,7 +79,9 @@ object MediaQueries {
                 item.name.lowercase(Locale.ROOT).contains(w) ||
                     item.bucketName.lowercase(Locale.ROOT).contains(w) ||
                     item.relativePath.lowercase(Locale.ROOT).contains(w) ||
-                    item.mime.contains(w) || date.contains(w)
+                    item.mime.contains(w) || date.contains(w) ||
+                    tags[item.id]?.any { it.lowercase(Locale.ROOT).contains(w) } == true ||
+                    text[item.id]?.contains(w) == true
             }
         }
     }

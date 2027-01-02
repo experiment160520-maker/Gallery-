@@ -38,6 +38,8 @@ sealed interface Ask {
     data class Delete(val items: List<MediaItem>) : Ask
     data class Transfer(val items: List<MediaItem>, val move: Boolean) : Ask
     data class Rename(val item: MediaItem) : Ask
+    data class RenameMany(val items: List<MediaItem>) : Ask
+    data class Tag(val items: List<MediaItem>) : Ask
     data class ToVault(val items: List<MediaItem>) : Ask
     data class TrashOriginals(val items: List<MediaItem>) : Ask
 }
@@ -158,6 +160,41 @@ class Actions(val activity: MainActivity, val session: Session) {
         }
     }
 
+    /** [names] match [items] one to one. A taken name is reported, never overwritten. */
+    fun renameMany(items: List<MediaItem>, names: List<String>) {
+        ask = null
+        if (hasAllFiles && items.all { it.path.isNotEmpty() }) {
+            val started = OpsCenter.run(activity, "Renaming", ::finished) { cancelled, progress ->
+                val engine = fileEngine(activity)
+                val problems = mutableListOf<String>()
+                val changed = mutableListOf<String>()
+                var done = 0
+                for ((i, item) in items.withIndex()) {
+                    if (cancelled()) break
+                    progress(i, items.size, item.name)
+                    runCatching { engine.rename(File(item.path), names[i]) }
+                        .onSuccess { done++; changed += item.path; changed += it.path }
+                        .onFailure { problems += "${item.name}: ${it.message}" }
+                }
+                rescan(activity, changed)
+                "Renamed $done" to problems
+            }
+            if (!started) activity.toast("Another job is still running") else session.selected = emptySet()
+        } else renameBatches(items.map { Uri.parse(it.uri) }.zip(names).chunked(MediaJobs.BATCH))
+    }
+
+    private fun renameBatches(batches: List<List<Pair<Uri, String>>>) {
+        if (batches.isEmpty()) return finished()
+        val request = MediaStore.createWriteRequest(activity.contentResolver, batches[0].map { it.first })
+        activity.askSystem(request.intentSender) {
+            val failed = batches[0].count { (uri, name) ->
+                MediaJobs.update(activity, listOf(uri), MediaStore.MediaColumns.DISPLAY_NAME, name) == 0
+            }
+            if (failed > 0) activity.toast("$failed could not be renamed")
+            renameBatches(batches.drop(1))
+        }
+    }
+
     fun importToVault(items: List<MediaItem>, vault: Vault) {
         val done = java.util.Collections.synchronizedList(mutableListOf<MediaItem>())
         val started = OpsCenter.run(activity, "Encrypting into vault", {
@@ -209,6 +246,8 @@ fun ActionDialogs(actions: Actions) {
         ) { actions.trash(ask.items) }
         is Ask.Rename -> TextEntry("Rename", ask.item.name, "Rename", { actions.ask = null }) { actions.rename(ask.item, it.trim()) }
         is Ask.Transfer -> DestinationDialog(actions, ask)
+        is Ask.RenameMany -> BatchRenameDialog(ask.items, { actions.ask = null }) { actions.renameMany(ask.items, it) }
+        is Ask.Tag -> TagDialog(actions, ask.items) { actions.ask = null }
         is Ask.ToVault -> VaultUnlockDialog(onDismiss = { actions.ask = null }) { vault -> actions.importToVault(ask.items, vault) }
     }
 }

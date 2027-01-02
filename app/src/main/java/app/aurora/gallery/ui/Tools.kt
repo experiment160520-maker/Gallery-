@@ -25,6 +25,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.aurora.gallery.Screen
+import app.aurora.gallery.core.Organize
 import app.aurora.gallery.core.*
 import app.aurora.gallery.data.*
 import coil3.compose.AsyncImage
@@ -44,11 +45,14 @@ fun SearchScreen(actions: Actions, library: Library) = Page("Search", actions.ac
     var query by remember { mutableStateOf("") }
     var filter by remember { mutableStateOf(Filter.ALL) }
     var includeHidden by remember { mutableStateOf(false) }
-    val results by produceState<List<MediaItem>?>(null, query, filter, includeHidden, library.items) {
+    val results by produceState<List<MediaItem>?>(null, query, filter, includeHidden, library.items, prefs.tags.value) {
         delay(180)
         val source = if (includeHidden) library.all.sortedByDescending { it.dateMs } else library.items
         val favorites = prefs.favoriteIds()
-        value = withContext(Dispatchers.Default) { MediaQueries.search(source, query, filter, favorites, System.currentTimeMillis()) }
+        val tags = prefs.tagMap()
+        value = withContext(Dispatchers.Default) {
+            MediaQueries.search(source, query, filter, favorites, System.currentTimeMillis(), tags = tags)
+        }
     }
     LaunchedEffect(query) {
         delay(1500)
@@ -66,6 +70,10 @@ fun SearchScreen(actions: Actions, library: Library) = Page("Search", actions.ac
     }
     if (query.isEmpty() && prefs.keepSearchHistory.value) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
         for (past in prefs.searches()) AssistChip({ query = past }, { Text(past) }, Modifier.padding(end = 6.dp))
+    }
+    val labels = remember(prefs.tags.value) { Organize.labels(prefs.tags.value) }
+    if (labels.isNotEmpty()) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
+        for (label in labels) AssistChip({ query = label }, { Text("# $label") }, Modifier.padding(end = 6.dp))
     }
     val found = results
     if (found == null) Box(Modifier.fillMaxSize(), Alignment.Center) { Loader() }

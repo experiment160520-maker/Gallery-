@@ -103,6 +103,7 @@ fun MainScreen(session: Session) {
             else Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background.copy(alpha = 0.55f))) {
                 val key = when (screen) {
                     is Screen.AlbumView -> "album:${screen.bucketId}"
+                    is Screen.Group -> "group:${screen.name}"
                     Screen.Videos, Screen.Favorites, Screen.Recent, Screen.Settings -> screen.toString()
                     is Screen.Files -> "dual"
                     else -> null
@@ -152,6 +153,14 @@ private fun ScreenContent(actions: Actions, library: Library, screen: Screen) {
         Screen.Duplicates -> if (primary) DuplicatesScreen(actions, library)
         Screen.Storage -> if (primary) StorageScreen(actions, library)
         Screen.Hidden -> if (primary) HiddenScreen(actions, library)
+        is Screen.Group -> Page(screen.name, state) {
+            val albums = library.albums.filter { prefs.groupOf(it.id) == screen.name }
+            if (albums.isEmpty()) Empty("No albums in this group")
+            else LazyVerticalGrid(
+                GridCells.Adaptive(150.dp), contentPadding = PaddingValues(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) { items(albums, key = { it.id }) { AlbumCard(actions, it) } }
+        }
     }
 }
 
@@ -407,6 +416,7 @@ private fun AlbumCard(actions: Actions, album: Album, modifier: Modifier = Modif
     val state = actions.activity.state
     val prefs = actions.session.prefs
     var menu by remember { mutableStateOf(false) }
+    var grouping by remember { mutableStateOf(false) }
     Box(modifier) {
         Panel(
             Modifier.fillMaxWidth().combinedClickable(
@@ -430,6 +440,26 @@ private fun AlbumCard(actions: Actions, album: Album, modifier: Modifier = Modif
                 prefs.hiddenAlbums.value = if (hidden) prefs.hiddenAlbums.value - album.id else prefs.hiddenAlbums.value + album.id
                 actions.session.refreshView()
             })
+            if (actions.session.primary) {
+                DropdownMenuItem({ Text("Add to group") }, { menu = false; grouping = true })
+                if (prefs.groupOf(album.id) != null) DropdownMenuItem({ Text("Remove from group") }, {
+                    menu = false
+                    prefs.setGroup(album.id, null)
+                })
+                DropdownMenuItem({ Text(if (album.id in prefs.lockedAlbums.value) "Remove album lock" else "Lock album") }, {
+                    menu = false
+                    if (!state.security.hasPin) actions.activity.toast("Create a PIN first, under Settings")
+                    else if (album.id in prefs.lockedAlbums.value) {
+                        prefs.lockedAlbums.value = prefs.lockedAlbums.value - album.id
+                        actions.session.refreshView()
+                    } else {
+                        prefs.lockedAlbums.value = prefs.lockedAlbums.value + album.id
+                        actions.session.relockAlbums()
+                        actions.session.refreshView()
+                        actions.activity.toast("Locked. It now needs your PIN in this app.")
+                    }
+                })
+            }
             DropdownMenuItem({ Text("Select everything inside") }, {
                 menu = false
                 state.push(Screen.AlbumView(album.id, album.name))
@@ -443,6 +473,41 @@ private fun AlbumCard(actions: Actions, album: Album, modifier: Modifier = Modif
                 menu = false
                 state.push(Screen.Files(java.io.File(album.cover.path).parentFile))
             })
+        }
+    }
+    if (grouping) GroupDialog(actions, album.id) { grouping = false }
+}
+
+/** A locked album shows its name only: no cover, no count. */
+@Composable
+private fun LockedCard(actions: Actions, album: Album) {
+    var asking by remember { mutableStateOf(false) }
+    Panel(Modifier.fillMaxWidth().clickable { asking = true }) {
+        Box(Modifier.fillMaxWidth().aspectRatio(1f), Alignment.Center) {
+            Icon(Icons.Rounded.Lock, "Locked album ${album.name}", Modifier.size(48.dp), tint = MaterialTheme.colorScheme.primary)
+        }
+        Column(Modifier.padding(10.dp)) {
+            Text(album.name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleSmall)
+            Text("Locked", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+    if (asking) PinCheck(actions, "Open ${album.name}", { asking = false }) {
+        asking = false
+        actions.session.unlockAlbum(album.id)
+        actions.activity.state.push(Screen.AlbumView(album.id, album.name))
+    }
+}
+
+@Composable
+private fun GroupCard(actions: Actions, name: String, albums: List<Album>) {
+    Panel(Modifier.fillMaxWidth().clickable { actions.activity.state.push(Screen.Group(name)) }) {
+        AsyncImage(
+            Thumb(albums.maxBy { it.newest }.cover, 384), "Group $name", actions.session.imageLoader,
+            Modifier.fillMaxWidth().aspectRatio(1f), contentScale = ContentScale.Crop,
+        )
+        Column(Modifier.padding(10.dp)) {
+            Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleSmall)
+            Text("${albums.size} albums", style = MaterialTheme.typography.bodySmall)
         }
     }
 }
@@ -468,11 +533,19 @@ private fun AlbumsGrid(actions: Actions, library: Library) {
             TextButton({ prefs.albumSort.value = (sort + 1) % 4 }) { Text(listOf("Newest", "Name", "Count", "Size")[sort.coerceIn(0, 3)]) }
             if (actions.session.primary) IconButton({ creating = true }) { Icon(Icons.Rounded.CreateNewFolder, "New album") }
         }
-        if (albums.isEmpty()) Empty("No albums")
+        // Searching looks through every album; otherwise grouped albums sit inside their group.
+        val grouped = if (query.isNotEmpty()) emptyMap() else albums.filter { prefs.groupOf(it.id) != null }.groupBy { prefs.groupOf(it.id)!! }
+        val loose = if (query.isNotEmpty()) albums else albums.filter { prefs.groupOf(it.id) == null }
+        val locked = library.locked.filter { it.name.contains(query, ignoreCase = true) }
+        if (albums.isEmpty() && locked.isEmpty()) Empty("No albums")
         else LazyVerticalGrid(
             GridCells.Adaptive(150.dp), contentPadding = PaddingValues(12.dp, 12.dp, 12.dp, 96.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) { items(albums, key = { it.id }) { AlbumCard(actions, it) } }
+        ) {
+            items(grouped.keys.sortedBy { it.lowercase() }, key = { "group $it" }) { GroupCard(actions, it, grouped.getValue(it)) }
+            items(loose, key = { it.id }) { AlbumCard(actions, it) }
+            items(locked, key = { "locked ${it.id}" }) { LockedCard(actions, it) }
+        }
     }
     // An Android album exists once it holds a file, so creating one means choosing what goes in it.
     if (creating) AlertDialog(

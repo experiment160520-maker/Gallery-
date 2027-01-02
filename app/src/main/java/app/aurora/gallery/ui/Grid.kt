@@ -370,6 +370,8 @@ fun SelectionBar(actions: Actions, visible: List<MediaItem>) {
                                 session.selected = emptySet()
                             })
                             DropdownMenuItem({ Text("Share without location") }, { more = false; scope.launch { actions.share(items, true) } })
+                            DropdownMenuItem({ Text("Tags") }, { more = false; actions.ask = Ask.Tag(items) })
+                            if (items.size > 1) DropdownMenuItem({ Text("Rename all") }, { more = false; actions.ask = Ask.RenameMany(items) })
                         }
                     }
                 }

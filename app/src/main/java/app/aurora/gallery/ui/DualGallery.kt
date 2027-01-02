@@ -93,7 +93,8 @@ fun DualGalleryScreen(actions: Actions, start: File?) {
     }
 
     Page("Dual gallery", state, trailing = {
-        if (hasAllFiles) IconButton({ folderView = true }) { Icon(Icons.Rounded.Folder, "Folder view") }
+        // Folder view browses files directly, so it stays closed while an album is locked.
+        if (hasAllFiles && library.locked.isEmpty()) IconButton({ folderView = true }) { Icon(Icons.Rounded.Folder, "Folder view") }
         IconButton({ sideBySide = !sideBySide }) { Icon(if (sideBySide) Icons.Rounded.HorizontalSplit else Icons.Rounded.VerticalSplit, "Change panel layout") }
     }) {
         @Composable

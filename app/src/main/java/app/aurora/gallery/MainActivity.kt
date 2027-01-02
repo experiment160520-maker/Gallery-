@@ -115,7 +115,10 @@ class MainActivity : FragmentActivity() {
 
     override fun onStop() {
         super.onStop()
-        if (!isChangingConfigurations) state.onBackground()
+        if (!isChangingConfigurations) {
+            state.onBackground()
+            state.relockAlbums()
+        }
     }
 
     val hasMediaAccess: Boolean

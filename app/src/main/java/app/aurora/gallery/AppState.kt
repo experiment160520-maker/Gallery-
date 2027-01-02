@@ -35,6 +35,7 @@ sealed interface Screen {
     data object Storage : Screen
     data object Hidden : Screen
     data object Recent : Screen
+    data class Group(val name: String) : Screen
 }
 
 /** Lock state and the unlocked session. It lives only in memory, so a killed app starts locked. */
@@ -90,6 +91,15 @@ class AppState(private val context: Context, val security: SecurityStore) {
         leftAt = SystemClock.elapsedRealtime()
         // The vault closes as soon as the app leaves the screen.
         if (!external) closeVault()
+    }
+
+    /** Leaving the app closes opened locked albums, unless the app itself opened a system screen. */
+    fun relockAlbums() {
+        if (external) return
+        val current = session ?: return
+        if (current.prefs.lockedAlbums.value.isEmpty()) return
+        screens.clear()
+        current.relockAlbums()
     }
 
     fun closeVault() {

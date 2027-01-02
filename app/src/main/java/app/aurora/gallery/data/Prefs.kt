@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import app.aurora.gallery.core.GroupBy
+import app.aurora.gallery.core.Organize
 import app.aurora.gallery.core.SortBy
 
 /**
@@ -58,6 +59,10 @@ class Prefs(context: Context, name: String) {
     val showHidden = bool("showHidden", false)
     val covers = set("covers") // "bucketId=mediaId"
 
+    val tags = set("tags") // "mediaId<TAB>tag"
+    val groups = set("groups") // "bucketId<TAB>group"
+    val lockedAlbums = set("locked")
+
     // Privacy
     val blockScreenshots = bool("blockScreenshots", true)
     val showMetadata = bool("showMetadata", true)
@@ -105,6 +110,21 @@ class Prefs(context: Context, name: String) {
 
     fun setCover(bucket: String, id: Long) {
         covers.value = covers.value.filterNot { it.startsWith("$bucket=") }.toSet() + "$bucket=$id"
+    }
+
+    fun tagMap(): Map<Long, Set<String>> =
+        Organize.byKey(tags.value).mapNotNull { (key, labels) -> key.toLongOrNull()?.let { it to labels } }.toMap()
+
+    fun tag(ids: Collection<Long>, label: String, on: Boolean) {
+        val entries = ids.map { Organize.entry(it.toString(), label) }.toSet()
+        tags.value = if (on) tags.value + entries else tags.value - entries
+    }
+
+    fun groupOf(bucket: String): String? = Organize.byKey(groups.value)[bucket]?.firstOrNull()
+
+    fun setGroup(bucket: String, group: String?) {
+        val others = groups.value.filterNot { it.startsWith("$bucket\t") }.toSet()
+        groups.value = if (group == null) others else others + Organize.entry(bucket, group)
     }
 
     fun recordView(id: Long) {

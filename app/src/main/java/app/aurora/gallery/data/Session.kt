@@ -22,11 +22,14 @@ data class Library(
     val rows: List<Row> = emptyList(),
     val albums: List<Album> = emptyList(),
     val hidden: List<Album> = emptyList(),
+    /** Albums that stay closed until the PIN is typed. Their items are in none of the lists above. */
+    val locked: List<Album> = emptyList(),
 )
 
 private data class ViewSettings(
     val sort: SortBy, val ascending: Boolean, val group: GroupBy,
     val hidden: Set<String>, val showHidden: Boolean, val covers: Map<String, Long>,
+    val locked: Set<String>,
 )
 
 /**
@@ -74,14 +77,32 @@ class Session(
     private fun settings() = ViewSettings(
         prefs.sortBy.value, prefs.ascending.value, prefs.groupBy.value,
         prefs.hiddenAlbums.value, prefs.showHidden.value, prefs.coverMap(),
+        prefs.lockedAlbums.value - unlockedAlbums,
     )
+
+    /** Locked albums opened with the PIN, until the app leaves the screen. Never saved. */
+    private var unlockedAlbums = emptySet<String>()
+
+    fun unlockAlbum(id: String) {
+        unlockedAlbums = unlockedAlbums + id
+        refreshView()
+    }
+
+    fun relockAlbums() {
+        if (unlockedAlbums.isEmpty()) return
+        unlockedAlbums = emptySet()
+        selected = emptySet()
+        refreshView()
+    }
 
     /** Call after a sort, group or hidden-album setting changes. */
     fun refreshView() {
         view.value = settings()
     }
 
-    private fun build(all: List<MediaItem>, v: ViewSettings): Library {
+    private fun build(everything: List<MediaItem>, v: ViewSettings): Library {
+        // Locked albums are removed first, so search, tools and counts never see inside them.
+        val all = if (v.locked.isEmpty()) everything else everything.filter { it.bucketId !in v.locked }
         val visible = if (v.showHidden) all else all.filter { it.bucketId !in v.hidden }
         val sorted = MediaQueries.sort(visible, v.sort, v.ascending)
         return Library(
@@ -92,6 +113,7 @@ class Session(
             rows = MediaQueries.rows(sorted, v.sort, v.group),
             albums = MediaQueries.albums(visible, v.covers),
             hidden = MediaQueries.albums(all.filter { it.bucketId in v.hidden }, v.covers),
+            locked = if (v.locked.isEmpty()) emptyList() else MediaQueries.albums(everything.filter { it.bucketId in v.locked }),
         )
     }
 
