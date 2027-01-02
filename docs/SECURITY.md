@@ -49,6 +49,13 @@
 
 There is no internet permission. The build fails if one appears. Sharing hands the file to the app you pick, which may use the internet.
 
+## Newer features
+
+- **Locked albums** are left out of the library, search and tools until you enter the main PIN, and lock again when the app leaves the screen. This is not encryption.
+- **Open with** is a separate screen that receives one item from another app and never loads your library. It does not ask for the PIN, because the other app already has that item.
+- **Text search** runs Tesseract on the phone. The words are stored encrypted in the app's private storage (key wrapped by Android Keystore), only for the main gallery. "Delete text index" removes them. Vault items are never read. The library is downloaded from JitPack when the app is built; the language file is the `eng.traineddata` from the tesseract-ocr `tessdata_fast` project (SHA-256 `7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2`).
+- **Widget:** the app keeps a small copy of the chosen photo. Remove it under Privacy dashboard.
+
 ## Other limits
 - No app can protect you from spyware, a rooted or compromised phone, or someone who knows your PIN.
 - Android and other gallery apps may keep their own thumbnails of ordinary photos.

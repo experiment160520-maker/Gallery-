@@ -58,10 +58,12 @@ object TextIndex {
     private fun prepare(context: Context): File {
         val root = File(context.filesDir, "tesseract")
         val data = File(root, "tessdata/eng.traineddata")
-        val size = context.assets.openFd("tessdata/eng.traineddata").use { it.length }
-        if (data.length() != size) {
+        if (!data.exists()) {
             data.parentFile?.mkdirs()
-            context.assets.open("tessdata/eng.traineddata").use { from -> data.outputStream().use { from.copyTo(it) } }
+            // Copied under another name first, so a half-written file is never used.
+            val part = File(data.path + ".part")
+            context.assets.open("tessdata/eng.traineddata").use { from -> part.outputStream().use { from.copyTo(it) } }
+            check(part.renameTo(data)) { "Could not set up the text reader" }
         }
         return root
     }
