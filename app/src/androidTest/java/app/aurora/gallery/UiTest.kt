@@ -203,8 +203,10 @@ class UiTest {
         enterPin("Repeat the decoy PIN", "135790")
         tap("Add a folder")
         pickDecoyFolder("DecoyFolder")
+        find(By.text("Pictures/DecoyFolder"))
         tap("Add a folder")
         pickDecoyFolder("DecoyTwo")
+        find(By.text("Pictures/DecoyTwo"))
         tap("Continue")
         find(By.text("Review"), 20_000)
         find(By.text("8 photos and videos will be visible"), 30_000)
@@ -278,6 +280,8 @@ class UiTest {
 
     private fun pickDecoyFolder(folder: String) {
         val use = Pattern.compile("(?i)use this folder")
+        // A tap made while the screen is still coming back can be lost, so ask again once.
+        if (!device.wait(Until.hasObject(By.text(use)), 15_000)) tap("Add a folder")
         device.wait(Until.hasObject(By.text(use)), 15_000)
         // Open Pictures, then the test folder. The picker may start in different places.
         for (name in listOf("Pictures", folder)) {
