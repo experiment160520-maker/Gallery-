@@ -1,5 +1,6 @@
 package app.aurora.gallery.ui
 
+import app.aurora.gallery.extra.PhotoWidget
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -114,6 +115,7 @@ fun ViewerScreen(actions: Actions, initial: List<MediaItem>, start: Int) {
     var comparing by remember { mutableStateOf(false) }
     var jumping by remember { mutableStateOf(false) }
     var converting by remember { mutableStateOf(false) }
+    var widget by remember { mutableStateOf(false) }
 
     DisposableEffect(bright) {
         val before = activity.window.attributes.screenBrightness
@@ -229,6 +231,7 @@ fun ViewerScreen(actions: Actions, initial: List<MediaItem>, start: Int) {
                         }
                         if (session.primary) {
                             entry("Tags") { actions.ask = Ask.Tag(listOf(item)) }
+                            if (!item.isVideo) entry("Show on home screen widget") { widget = true }
                             entry("Rename") { actions.ask = Ask.Rename(item) }
                             if (!item.isVideo && !item.isGif) entry("Save as another format or size") { converting = true }
                             entry("Move") { actions.ask = Ask.Transfer(listOf(item), true) }
@@ -277,6 +280,20 @@ fun ViewerScreen(actions: Actions, initial: List<MediaItem>, start: Int) {
         text.trim().toIntOrNull()?.let { n -> scope.launch { pager.scrollToPage((n - 1).coerceIn(0, items.lastIndex)) } }
     }
     if (converting) ConvertDialog(actions, item) { converting = false }
+    if (widget) Confirm(
+        "Show on your home screen?",
+        "A small copy of this photo will be visible to anyone who sees your home screen, without the PIN.",
+        "Show it", { widget = false },
+    ) {
+        widget = false
+        scope.launch {
+            val done = withContext(Dispatchers.IO) { runCatching { PhotoWidget.choose(activity, Uri.parse(item.uri)) }.isSuccess }
+            if (!done) activity.toast("Could not use this photo")
+            else if (!PhotoWidget.isPlaced(activity) && !PhotoWidget.place(activity)) {
+                activity.toast("Add the “Favorite photo” widget from your home screen")
+            } else activity.toast("Widget updated")
+        }
+    }
 }
 
 /** Two photos at once, each zoomed on its own. */

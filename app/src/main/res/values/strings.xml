@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_hint">Pick a photo in the app</string>
+    <string name="widget_name">Favorite photo</string>
+</resources>

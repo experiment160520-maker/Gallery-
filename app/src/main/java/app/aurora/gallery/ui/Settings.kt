@@ -1,5 +1,7 @@
 package app.aurora.gallery.ui
 
+import app.aurora.gallery.extra.Disguise
+import app.aurora.gallery.extra.PhotoWidget
 import android.Manifest
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -184,6 +186,12 @@ fun PrivacyScreen(actions: Actions) = Scroll("Privacy dashboard", actions) {
             }
         }
     }
+    Section("Home screen widget") {
+        Link("Remove the widget picture", "Deletes the copy the widget shows") {
+            PhotoWidget.clear(activity)
+            activity.toast("Widget picture removed")
+        }
+    }
     Section("Sharing") {
         Toggle("Remove location when sharing", "Shares a cleaned copy. Works for JPEG, PNG and WebP; other types are not shared while this is on.", prefs.stripOnShare.value) { prefs.stripOnShare.value = it }
         Toggle("Allow pop-out video (picture in picture)", "A popped-out video stays visible over other apps, outside the app lock.", prefs.allowPip.value) { prefs.allowPip.value = it }
@@ -259,6 +267,18 @@ fun SecurityScreen(actions: Actions) = Scroll("Security", actions) {
                 ) { security.setBiometricUnlock(it); changed++ }
                 Choice("Lock after leaving the app", listOf(0 to "Immediately", 30 to "30 s", 120 to "2 min", 600 to "10 min"), prefs.lockAfterSeconds.value) { prefs.lockAfterSeconds.value = it }
             }
+        }
+        Section("Home screen icon (optional)") {
+            var icon by remember { mutableStateOf(Disguise.current(activity)) }
+            Choice("Show this app as", Disguise.choices, icon) {
+                Disguise.set(activity, it)
+                icon = it
+                activity.toast("The icon changes in a few seconds")
+            }
+            Text(
+                "Only the home screen icon and name change. Android's settings still say Aurora Gallery, and opening it still shows the gallery's lock screen. You may need to add the new icon to your home screen again.",
+                Modifier.padding(14.dp, 0.dp, 14.dp, 12.dp), style = MaterialTheme.typography.bodySmall,
+            )
         }
         Section("Decoy gallery") {
             Link(
