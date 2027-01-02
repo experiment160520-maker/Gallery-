@@ -151,8 +151,17 @@ class UiTest {
         Thread.sleep(1500)
         if (device.findObject(By.desc("Pause")) == null) device.click(device.displayWidth / 2, device.displayHeight / 3)
         shot("06_video_player")
-        // The controls hide while a video plays, so bring them back first.
-        if (!device.hasObject(By.desc("More video options"))) device.click(device.displayWidth / 2, device.displayHeight / 4)
+        // The controls fade out while a video plays; pausing keeps them on screen.
+        for (attempt in 1..6) {
+            val pause = device.findObject(By.desc("Pause"))
+            if (pause != null) {
+                // It can fade between being found and being tapped, so look again afterwards.
+                runCatching { pause.click() }
+            } else if (!device.hasObject(By.desc("Play"))) {
+                device.click(device.displayWidth / 2, device.displayHeight / 4)
+            }
+            if (device.wait(Until.hasObject(By.desc("Play")), 1500)) break
+        }
         tapDesc("More video options")
         find(By.text("Jump to time"))
         shot("06_video_options")

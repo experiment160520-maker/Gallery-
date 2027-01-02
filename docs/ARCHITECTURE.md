@@ -9,7 +9,7 @@ Kotlin, Jetpack Compose and Material 3. One app module.
 | `data/` | Media loading, per-profile sessions, background file jobs, vault storage |
 | `ui/` | Screens, themes and layouts |
 
-**Profiles:** a PIN check creates a `Session` with its own media source, settings and image cache. Locking destroys it. The primary session reads Android's MediaStore; the decoy session can only walk the chosen folder.
+**Profiles:** a PIN check creates a `Session` with its own media source, settings and image cache. Locking destroys it. The primary session reads Android's MediaStore; the decoy session can only walk the chosen folders.
 
 **No database:** MediaStore already indexes media, so a second copy of your file list is not stored. Small settings use SharedPreferences; each vault item has an encrypted metadata file.
 

@@ -65,7 +65,7 @@ private fun listFolder(dir: File, showHidden: Boolean): List<FileRow> =
 fun DualPanelScreen(actions: Actions, start: File?) {
     val activity = actions.activity
     if (!hasAllFiles) {
-        Page("File panels", activity.state) { AllFilesNotice(activity) }
+        Page("Folder view", activity.state) { AllFilesNotice(activity) }
         return
     }
     val roots = remember { storageRoots(activity) }
@@ -103,7 +103,7 @@ fun DualPanelScreen(actions: Actions, start: File?) {
         }
     }
 
-    Page("File panels", activity.state, trailing = {
+    Page("Folder view", activity.state, trailing = {
         IconButton({ showHidden = !showHidden; version++ }) { Icon(if (showHidden) Icons.Rounded.Visibility else Icons.Rounded.VisibilityOff, "Show hidden files") }
         IconButton({ sideBySide = !sideBySide }) { Icon(if (sideBySide) Icons.Rounded.HorizontalSplit else Icons.Rounded.VerticalSplit, "Change panel layout") }
     }) {

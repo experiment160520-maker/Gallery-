@@ -3,9 +3,9 @@
 A private, offline photo and video gallery for Android 11 and newer.
 
 - No internet permission, so the app itself cannot upload anything. No ads, accounts or analytics.
-- App PIN, encrypted private vault, and an optional **decoy PIN** that shows only one folder you choose.
-- 8 animated themes, 4 layouts, many ways to multi-select, two-folder file panels.
-- A photo viewer with zoom, filmstrip, slideshow and editor, and a video player with gestures, speed, A-B loop and more.
+- App PIN, encrypted private vault, and an optional **decoy PIN** that shows only the folders you choose.
+- 14 animated themes, 4 layouts, many ways to multi-select, and a dual gallery (two galleries on one screen).
+- A photo viewer with zoom, filmstrip, slideshow and editor, and a video player with gestures, speed, A-B loop, picture in picture and more.
 
 ## Install it using only your phone
 
@@ -37,7 +37,7 @@ base64 -w0 aurora.p12
 
 1. Allow access to photos and videos.
 2. Create a PIN and **write the recovery code on paper**. It is shown once.
-3. Optional: **More → Settings → Security → All files access**. This makes moves instant and turns on the restorable Trash and File panels. It is a powerful permission; read [Security](docs/SECURITY.md) first.
+3. Optional: **More → Settings → Security → All files access**. This makes moves instant and turns on the restorable Trash and the dual gallery's Folder view. It is a powerful permission; read [Security](docs/SECURITY.md) first.
 4. Try file actions on a few unimportant copies before using them on important files, and keep a backup somewhere else. No app can replace a backup.
 
 ## Updating

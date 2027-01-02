@@ -270,8 +270,8 @@ fun SecurityScreen(actions: Actions) = Scroll("Security", actions) {
             Link("Photos and videos", if (activity.hasMediaAccess) "Allowed" else "Not allowed — tap to allow") { activity.requestMediaAccess() }
             Link(
                 "All files access (optional)",
-                if (hasAllFiles) "On: instant moves, restorable Trash and file panels. Tap to turn off."
-                else "Off. Tap to turn on for instant moves, a restorable Trash and file panels.",
+                if (hasAllFiles) "On: instant moves, restorable Trash and folder view. Tap to turn off."
+                else "Off. Tap to turn on for instant moves, a restorable Trash and folder view.",
             ) { activity.openAllFilesSettings() }
             Link("Notifications", "Lets long file jobs show progress") { requestNotifications(activity) }
         }
