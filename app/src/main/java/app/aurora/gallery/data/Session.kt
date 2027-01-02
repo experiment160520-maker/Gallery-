@@ -57,6 +57,9 @@ class Session(
         .build()
 
     private val raw = MutableStateFlow<List<MediaItem>?>(null)
+    // Declared before [view], which reads it while the session is being built.
+    /** Locked albums opened with the PIN, until the app leaves the screen. Never saved. */
+    private var unlockedAlbums = emptySet<String>()
     private val view = MutableStateFlow(settings())
     private val _library = MutableStateFlow(Library())
     val library: StateFlow<Library> = _library
@@ -79,9 +82,6 @@ class Session(
         prefs.hiddenAlbums.value, prefs.showHidden.value, prefs.coverMap(),
         prefs.lockedAlbums.value - unlockedAlbums,
     )
-
-    /** Locked albums opened with the PIN, until the app leaves the screen. Never saved. */
-    private var unlockedAlbums = emptySet<String>()
 
     fun unlockAlbum(id: String) {
         unlockedAlbums = unlockedAlbums + id
