@@ -200,12 +200,15 @@ class FileOpsDeviceTest {
             assertEquals(size, session.library.value.all.size)
         }
         await(found)
-        val gone = listed.filter { it.relativePath == "Pictures/Bulk/" }.take(100)
+        // Only rows this test still owns: the emulator can re-file one under no owner.
+        val ours = uris.map { android.content.ContentUris.parseId(it) }.toSet()
+        val gone = listed.filter { it.id in ours }.take(100)
+        assertEquals(100, gone.size)
         gone.forEach { resolver.delete(Uri.parse(it.uri), null, null) }
         session.reload()
         await(found - 100)
         session.close()
-        uris.forEach { resolver.delete(it, null, null) }
+        uris.forEach { runCatching { resolver.delete(it, null, null) } }
     }
 }
 
